@@ -762,6 +762,36 @@ def with_asked_sizes(task: str, tool: str, args):
 _SQUARE = re.compile(r"\bsquare\b|\binstagram post\b|\b1:1\b", re.I)
 
 
+_NAMED_SECTIONS = re.compile(r"\b(?:\d+|two|three|four|five|six)\s+sections?\s*(?:called|named|:|,|-)?\s*"
+                             r"((?:[A-Z][\w&' ]{0,30}?)(?:\s*,\s*|\s+and\s+))+[A-Z][\w&']{0,30}")
+
+
+def with_asked_sections(task: str, tool: str, args):
+    """Named sections the brain left out, added as headings to fill in.
+
+    Real Windows trial 22: "with two sections, Sales and Repairs" - the 4B brain sent only Sales,
+    three times over, and the run was stopped for repeating itself. The person named the headings;
+    the missing ones are added with a line saying they are to be filled in, never with made-up facts.
+    """
+    if tool != "save_report" or "sections" not in type(args).model_fields:
+        return args
+    m = _NAMED_SECTIONS.search(task.split("\n")[0])
+    if not m:
+        return args
+    names = [n.strip(" .'\"") for n in re.split(r"\s*,\s*|\s+and\s+", m.group(0).split("section", 1)[1].lstrip("s:,- ").removeprefix("called ").removeprefix("named "))]
+    names = [n for n in names if n]
+    have = {str(getattr(x, "heading", "") or "").strip().lower() for x in (args.sections or [])}
+    missing = [n for n in names if n.lower() not in have]
+    if not missing or len(names) < 2:
+        return args
+    sections = [x.model_dump() for x in (args.sections or [])] + [
+        {"heading": n, "body": f"Add the {n.lower()} details here."} for n in missing]
+    try:
+        return type(args).model_validate({**args.model_dump(), "sections": sections})
+    except Exception:  # noqa: BLE001 - keep what the brain sent rather than fail the step
+        return args
+
+
 def with_asked_shape(task: str, args):
     """A vertical video or story asked for, made square: benchmark build 59, "a 6 second vertical promo
     video for WhatsApp status" came out 1080x1080 because the brain chose size=square."""
@@ -1672,6 +1702,7 @@ async def run_agent(
         args = without_unasked_filters(task, args)
         args = with_asked_shape(task, args)
         args = with_asked_sizes(task, spec.name, args)
+        args = with_asked_sections(task, spec.name, args)
         fake = invents_named_file(task, spec.name, args.model_dump(mode="json")) or constraints.breaks(person_limits, spec.name)
         if fake:
             record.update(outcome="rejected", detail=fake)

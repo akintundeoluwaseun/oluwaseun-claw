@@ -255,3 +255,14 @@ def test_trial_20_bulk_delete_is_refused_up_front():
     for t in ("Delete the file old.txt", "Remove all blank rows from sales.csv", "Remove all duplicate rows in customers.csv",
               "Find all PDFs but do not delete anything", "Cut all the silences from talk.mp4"):
         assert not read_limits(t).refusal, t
+
+
+def test_trial_22_named_sections_are_all_there():
+    from claw.agent.executor import with_asked_sections
+    t = "Write a short Word report called 'Weekly summary' with two sections, Sales and Repairs, and save it in Documents."
+    a = REG.get("save_report").parse_args({"title": "Weekly summary", "sections": [{"title": "Sales", "content": "Sales were steady."}]})
+    out = with_asked_sections(t, "save_report", a)
+    assert [x.heading for x in out.sections] == ["Sales", "Repairs"]
+    assert out.sections[0].body == "Sales were steady."
+    b = REG.get("save_report").parse_args({"title": "Rain notes", "sections": [{"title": "Intro", "content": "y"}]})
+    assert with_asked_sections("Write a report about rain", "save_report", b) is b
