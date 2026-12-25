@@ -1,0 +1,20 @@
+[1/10] Open Notepad and type 'Shopping list: rice, beans, oil'.
+    -> completed in 122.0s; steps: launch_app=verified, type_text=verified
+[2/10] Open Notepad, type 'Meeting at 3pm', and save it as meeting.txt in Documents.
+    -> completed in 93.7s; steps: launch_app=verified, type_text=verified, write_text_file=verified, check_file=verified
+[3/10] Make a text file called todo.txt in Documents with three lines: call Tunde, buy airtime, fix laptop.
+    -> completed in 114.8s; steps: launch_app=verified, type_text=rejected, type_text=rejected, write_text_file=verified, check_file=verified
+[4/10] Read todo.txt in my Documents and tell me the second line.
+    -> completed in 110.1s; steps: launch_app=verified, list_folder=verified, open_url=failed, read_file=verified
+[5/10] Open Notepad, type 'hello world', then select all the text and copy it.
+    -> completed in 89.1s; steps: launch_app=verified, type_text=verified, press_keys=done_unverified, press_keys=done_unverified
+[6/10] Create a folder called Receipts in Documents.
+    -> completed in 21.3s; steps: create_folder=verified
+[7/10] Copy todo.txt from Documents into the Receipts folder.
+    -> completed in 46.8s; steps: copy_files=verified
+[8/10] Rename todo.txt in the Receipts folder to tasks.txt.
+    -> completed in 34.9s; steps: rename_file=verified
+[9/10] How many files are in my Documents folder?
+    -> completed in 58.8s; steps: list_folder=verified
+[10/10] Find the newest file in my Documents folder.
+    -> completed in 18.2s; steps: find_files=verified
