@@ -1,0 +1,144 @@
+{"ts": "2026-12-25T22:17:37.859+00:00", "level": "INFO", "logger": "claw.main", "msg": "backend starting", "fields": {"version": "0.5.0", "port": 18765, "data_dir": "D:\\a\\oluwaseun-claw\\oluwaseun-claw\\trial-data", "log_file": "D:\\a\\oluwaseun-claw\\oluwaseun-claw\\trial-data\\logs\\claw.log"}}
+{"ts": "2026-12-25T22:17:37.933+00:00", "level": "INFO", "logger": "claw.api", "msg": "starter folders added", "fields": {"count": 3}}
+{"ts": "2026-12-25T22:17:37.991+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Started server process [9396]"}
+{"ts": "2026-12-25T22:17:37.993+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Waiting for application startup."}
+{"ts": "2026-12-25T22:17:37.993+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Application startup complete."}
+{"ts": "2026-12-25T22:17:37.995+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Uvicorn running on http://127.0.0.1:18765 (Press CTRL+C to quit)"}
+{"ts": "2026-12-25T22:17:38.798+00:00", "level": "INFO", "logger": "claw.runtime", "msg": "engine starting", "fields": {"model": "qwen3-vl-4b", "port": 50123, "need_gb": 4.2}}
+{"ts": "2026-12-25T22:17:38.972+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:39.279+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:39.614+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:39.928+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:40.226+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:40.542+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:40.845+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:41.158+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:41.486+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:41.798+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:42.117+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:42.433+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:42.747+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:43.064+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T22:17:43.362+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/health \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:17:43.364+00:00", "level": "INFO", "logger": "claw.runtime", "msg": "engine ready", "fields": {"model": "qwen3-vl-4b", "seconds": 4.6}}
+{"ts": "2026-12-25T22:17:43.521+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:19:05.058+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:19:05.062+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 1593, "cached_tokens": 0, "prompt_s": 52.09, "reply_tokens": 107, "reply_s": 29.3}}
+{"ts": "2026-12-25T22:19:06.691+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "create_spreadsheet", "outcome": "verified", "detail": "Created states.xlsx with 5 row(s) and 2 column(s)."}}
+{"ts": "2026-12-25T22:19:06.694+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "c51072e7ae294dda93535ef582be0454", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T22:19:08.129+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:19:48.495+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:19:48.496+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 216, "cached_tokens": 1391, "prompt_s": 7.64, "reply_tokens": 118, "reply_s": 32.58}}
+{"ts": "2026-12-25T22:19:48.780+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "create_spreadsheet", "outcome": "verified", "detail": "Created repairs.xlsx with 4 row(s) and 3 column(s)."}}
+{"ts": "2026-12-25T22:19:48.782+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "c96154ee17f746638b6ed8d7d904c6f4", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T22:19:50.502+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:20:25.842+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:20:25.845+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 290, "cached_tokens": 1333, "prompt_s": 10.11, "reply_tokens": 91, "reply_s": 25.08}}
+{"ts": "2026-12-25T22:20:26.962+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "save_report", "outcome": "verified", "detail": "Saved the report 'Weekly summary' as Weekly summary.docx with 1 section(s) and 0 source(s)."}}
+{"ts": "2026-12-25T22:20:26.974+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "f91269f14d444a6e9a8550d88e27c792", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T22:20:28.436+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:21:23.303+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:21:23.305+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 272, "cached_tokens": 1333, "prompt_s": 10.45, "reply_tokens": 155, "reply_s": 44.26}}
+{"ts": "2026-12-25T22:21:24.530+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "make_presentation", "outcome": "verified", "detail": "Saved Laptop Repair Shop.pptx with 4 slides (title slide included); reopened: 4 slides, titles match, speaker notes match. No PDF: Saving as PDF needs LibreOffi"}}
+{"ts": "2026-12-25T22:21:24.534+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "6d3dea525bf348a7937deb74532c1cdd", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T22:21:25.998+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:22:22.595+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:22:22.597+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 420, "cached_tokens": 1334, "prompt_s": 14.44, "reply_tokens": 147, "reply_s": 42.01}}
+{"ts": "2026-12-25T22:22:24.033+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "make_flyer", "outcome": "verified", "detail": "Made the flyer with Claw's built-in image editor (Photoshop was not used): Seun_Laptop_Repair_Flyer.png (1748×2480 PNG); OCR read 100% of the headline words bac"}}
+{"ts": "2026-12-25T22:22:24.035+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "7e792f642f7246408052f3d28f1ef65d", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T22:22:25.057+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:23:12.605+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:23:12.607+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 662, "cached_tokens": 6, "prompt_s": 19.03, "reply_tokens": 128, "reply_s": 28.34}}
+{"ts": "2026-12-25T22:23:12.609+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 505}}
+{"ts": "2026-12-25T22:23:12.749+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:24:39.592+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:24:39.596+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 1737, "cached_tokens": 1334, "prompt_s": 70.9, "reply_tokens": 34, "reply_s": 15.44}}
+{"ts": "2026-12-25T22:24:39.598+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "read_document_pages", "outcome": "failed", "detail": "'Weekly summary' is not a PDF file."}}
+{"ts": "2026-12-25T22:25:03.987+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:25:03.989+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 59, "cached_tokens": 3072, "prompt_s": 15.31, "reply_tokens": 20, "reply_s": 8.89}}
+{"ts": "2026-12-25T22:25:03.991+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "read_file", "outcome": "failed", "detail": "'C:\\Users\\runneradmin\\Documents\\Weekly summary' is not a file."}}
+{"ts": "2026-12-25T22:25:56.820+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:25:56.822+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 140, "cached_tokens": 3132, "prompt_s": 7.65, "reply_tokens": 112, "reply_s": 45.03}}
+{"ts": "2026-12-25T22:26:07.622+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:26:07.624+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 96, "cached_tokens": 3192, "prompt_s": 4.32, "reply_tokens": 17, "reply_s": 6.33}}
+{"ts": "2026-12-25T22:26:07.628+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "list_folder", "outcome": "verified", "detail": "8 file(s) and 4 folder(s) in C:\\Users\\runneradmin\\Documents."}}
+{"ts": "2026-12-25T22:26:38.145+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:26:38.149+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 418, "cached_tokens": 3289, "prompt_s": 18.85, "reply_tokens": 28, "reply_s": 11.5}}
+{"ts": "2026-12-25T22:26:38.258+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "export_pdf", "outcome": "failed", "detail": "Saving as PDF needs LibreOffice (free), which is not installed. The file itself was saved."}}
+{"ts": "2026-12-25T22:26:54.876+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:26:54.880+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 64, "cached_tokens": 3708, "prompt_s": 2.99, "reply_tokens": 32, "reply_s": 13.49}}
+{"ts": "2026-12-25T22:26:56.128+00:00", "level": "INFO", "logger": "claw.browser", "msg": "browser started", "fields": {"channel": "msedge", "headless": false, "override": false}}
+{"ts": "2026-12-25T22:26:57.238+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "open_url", "outcome": "verified", "detail": "Opened Download — LibreOffice"}}
+{"ts": "2026-12-25T22:27:38.361+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:27:38.363+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 53, "cached_tokens": 3773, "prompt_s": 13.2, "reply_tokens": 65, "reply_s": 27.75}}
+{"ts": "2026-12-25T22:27:38.367+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "a2b9d05db8054dd4ba6782c7b81ee72c", "status": "completed", "steps": 5}}
+{"ts": "2026-12-25T22:27:38.650+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:28:43.009+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:28:43.013+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 550, "cached_tokens": 1334, "prompt_s": 20.92, "reply_tokens": 151, "reply_s": 43.21}}
+{"ts": "2026-12-25T22:28:54.885+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "make_motion_video", "outcome": "verified", "detail": "Made the video with Claw's built-in video maker (After Effects was not used): promo video.mp4 (1080×1920, 6.0 s, 180 frames); OCR read 100% of the headline word"}}
+{"ts": "2026-12-25T22:28:54.888+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "fedc138bd7e9418f8fd4f0852de2eca4", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T22:28:55.768+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:29:23.405+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:29:23.407+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 16, "cached_tokens": 651, "prompt_s": 0.95, "reply_tokens": 118, "reply_s": 26.46}}
+{"ts": "2026-12-25T22:29:23.408+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 486}}
+{"ts": "2026-12-25T22:29:23.544+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:29:40.732+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:29:40.734+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 329, "cached_tokens": 1333, "prompt_s": 10.97, "reply_tokens": 23, "reply_s": 5.92}}
+{"ts": "2026-12-25T22:29:40.738+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "list_folder", "outcome": "verified", "detail": "9 file(s) and 4 folder(s) in C:\\Users\\runneradmin\\Documents."}}
+{"ts": "2026-12-25T22:30:05.081+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:30:05.084+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 452, "cached_tokens": 1663, "prompt_s": 15.78, "reply_tokens": 29, "reply_s": 8.41}}
+{"ts": "2026-12-25T22:30:05.086+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "open_url", "outcome": "failed", "detail": "Only http:// and https:// web addresses can be opened (got 'file:///C:/Users/runneradmin/Documents/repairs.xlsx')."}}
+{"ts": "2026-12-25T22:30:16.975+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:30:16.977+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 79, "cached_tokens": 2116, "prompt_s": 3.24, "reply_tokens": 27, "reply_s": 8.5}}
+{"ts": "2026-12-25T22:30:17.436+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "open_url", "outcome": "verified", "detail": "Opened Google"}}
+{"ts": "2026-12-25T22:30:33.733+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:30:33.736+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 46, "cached_tokens": 2196, "prompt_s": 6.44, "reply_tokens": 30, "reply_s": 9.52}}
+{"ts": "2026-12-25T22:30:34.739+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'how to open Excel file in Google Chrome' on DuckDuckGo (1000 ms)."}}
+{"ts": "2026-12-25T22:31:23.277+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:31:23.279+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 978, "cached_tokens": 2243, "prompt_s": 38.63, "reply_tokens": 26, "reply_s": 9.75}}
+{"ts": "2026-12-25T22:31:24.060+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'how to open Excel file locally in Chrome without extensions' on DuckDuckGo (781 ms)."}}
+{"ts": "2026-12-25T22:32:17.999+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:32:18.003+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 951, "cached_tokens": 3222, "prompt_s": 41.9, "reply_tokens": 27, "reply_s": 11.87}}
+{"ts": "2026-12-25T22:32:18.469+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 6, "tool": "open_url", "outcome": "verified", "detail": "Opened Google"}}
+{"ts": "2026-12-25T22:32:48.036+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:32:48.039+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 46, "cached_tokens": 4174, "prompt_s": 13.18, "reply_tokens": 34, "reply_s": 16.13}}
+{"ts": "2026-12-25T22:32:48.827+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 7, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'how to open Excel file in Chrome from local drive without extensions' on DuckDuckGo (781 ms)."}}
+{"ts": "2026-12-25T22:33:48.164+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:33:48.167+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 935, "cached_tokens": 4221, "prompt_s": 45.95, "reply_tokens": 26, "reply_s": 13.23}}
+{"ts": "2026-12-25T22:33:48.481+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 8, "tool": "open_url", "outcome": "verified", "detail": "Opened Google"}}
+{"ts": "2026-12-25T22:34:23.357+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:34:23.359+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 46, "cached_tokens": 5157, "prompt_s": 16.03, "reply_tokens": 34, "reply_s": 18.56}}
+{"ts": "2026-12-25T22:34:24.263+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 9, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'how to open Excel file in Chrome without extensions from local drive' on DuckDuckGo (906 ms)."}}
+{"ts": "2026-12-25T22:35:30.827+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:35:30.830+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 948, "cached_tokens": 5204, "prompt_s": 51.35, "reply_tokens": 26, "reply_s": 15.06}}
+{"ts": "2026-12-25T22:35:31.138+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 10, "tool": "open_url", "outcome": "verified", "detail": "Opened Google"}}
+{"ts": "2026-12-25T22:36:12.860+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:36:12.863+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 46, "cached_tokens": 6153, "prompt_s": 18.6, "reply_tokens": 37, "reply_s": 22.89}}
+{"ts": "2026-12-25T22:36:13.771+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 11, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'how to open Excel file in Chrome from local drive without extensions step by step' on DuckDuckGo (907 ms)."}}
+{"ts": "2026-12-25T22:39:21.082+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:39:21.085+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 3977, "cached_tokens": 1660, "prompt_s": 172.43, "reply_tokens": 27, "reply_s": 14.57}}
+{"ts": "2026-12-25T22:39:21.396+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 12, "tool": "open_url", "outcome": "verified", "detail": "Opened Google"}}
+{"ts": "2026-12-25T22:40:00.596+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:40:00.599+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 46, "cached_tokens": 5638, "prompt_s": 17.23, "reply_tokens": 37, "reply_s": 21.74}}
+{"ts": "2026-12-25T22:40:01.370+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 13, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'how to open Excel file in Chrome from local drive without extensions step by step' on DuckDuckGo (765 ms)."}}
+{"ts": "2026-12-25T22:43:06.800+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:43:06.803+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 3956, "cached_tokens": 1665, "prompt_s": 171.1, "reply_tokens": 26, "reply_s": 14.0}}
+{"ts": "2026-12-25T22:43:07.109+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 14, "tool": "open_url", "outcome": "verified", "detail": "Opened Google"}}
+{"ts": "2026-12-25T22:43:46.211+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:43:46.213+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 46, "cached_tokens": 5622, "prompt_s": 17.21, "reply_tokens": 37, "reply_s": 21.65}}
+{"ts": "2026-12-25T22:43:47.009+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 15, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'how to open Excel file in Chrome from local drive without extensions step by step' on DuckDuckGo (797 ms)."}}
+{"ts": "2026-12-25T22:43:57.253+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:45:31.788+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:45:31.793+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 18, "cached_tokens": 649, "prompt_s": 1.13, "reply_tokens": 112, "reply_s": 23.92}}
+{"ts": "2026-12-25T22:45:31.793+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 422}}
+{"ts": "2026-12-25T22:45:31.930+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:45:56.679+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:45:56.683+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 256, "cached_tokens": 1333, "prompt_s": 8.17, "reply_tokens": 63, "reply_s": 16.32}}
+{"ts": "2026-12-25T22:46:08.962+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:46:08.963+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 111, "cached_tokens": 1590, "prompt_s": 4.02, "reply_tokens": 31, "reply_s": 8.08}}
+{"ts": "2026-12-25T22:46:08.968+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "5891923eb10f4b01acbbdab80b0d12ee", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T22:46:10.343+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:50123/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:46:37.680+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:50123/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T22:46:37.682+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 334, "cached_tokens": 1333, "prompt_s": 11.14, "reply_tokens": 60, "reply_s": 16.05}}
+{"ts": "2026-12-25T22:46:37.704+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "find_files", "outcome": "verified", "detail": "Found 1 file(s) under C:\\Users\\runneradmin\\Documents."}}
+{"ts": "2026-12-25T22:46:37.706+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "ea2fc263b12846989c3038c1b865c090", "status": "completed", "steps": 1}}
