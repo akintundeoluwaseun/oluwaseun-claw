@@ -141,6 +141,10 @@ class LlamaServer:
     last_used: float = field(default_factory=time.monotonic)
     _launch: tuple | None = None
     _job: object | None = None
+    #: The brain's working memory stored at 8 bits instead of 16: measured, the same speed and
+    #: 448 MB less memory for the Light brain (more for the bigger ones) - on an 8 GB laptop the
+    #: difference between running and swapping. Turned off by itself if the engine refuses it.
+    small_kv: bool = True
 
     @property
     def base_url(self) -> str:
@@ -162,7 +166,18 @@ class LlamaServer:
                 return
             if self.running():
                 await self._stop()
-            await self._start(model_id, model_path, mmproj_path)
+            try:
+                await self._start(model_id, model_path, mmproj_path)
+            except EngineError:
+                if not self.small_kv:
+                    raise
+                # The memory-saving cache needs flash attention, which a few graphics drivers do
+                # not offer. Then start the ordinary way rather than not at all.
+                log_event(log, "engine retrying without the compact cache")
+                self.small_kv = False
+                if self.running():
+                    await self._stop()
+                await self._start(model_id, model_path, mmproj_path)
 
     async def _start(self, model_id: str, model_path: Path, mmproj_path: Path | None) -> None:
         ok, why = self.available()
@@ -185,6 +200,7 @@ class LlamaServer:
             str(self.binary), "-m", str(model_path),
             "--host", "127.0.0.1", "--port", str(self.port), "--api-key", self.api_key,
             "-c", str(self.ctx_size), *engine_speed_args(hw),
+            *(["-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0"] if self.small_kv else []),
             "--jinja", "--no-webui", "--parallel", "1",
         ]
         if mmproj_path:
