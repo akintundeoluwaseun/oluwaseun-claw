@@ -1,0 +1,20 @@
+[1/10] Which programs start when Windows starts?
+    -> completed in 155.3s; steps: list_startup_apps=verified
+[2/10] Which programs are using the most memory right now?
+    -> completed in 9.2s; steps: 
+[3/10] Take a screenshot of the screen and save it in Documents.
+    -> completed in 48.4s; steps: take_screenshot=failed, take_screenshot=verified
+[4/10] Describe what is on my screen right now.
+    -> completed in 545.3s; steps: describe_screen=failed, take_screenshot=failed, list_windows=verified, focus_window=failed, focus_window=failed, list_windows=verified, launch_app=verified, look_at_window=verified, describe_screen=failed, take_screenshot=verified
+[5/10] Open Adobe Photoshop.
+    -> completed in 170.3s; steps: launch_app=failed, launch_app=failed, web_search=verified, launch_app=verified
+[6/10] Open my file 'budget 2025.xlsx' in Documents and tell me the total.
+    -> completed in 229.3s; steps: list_folder=verified, list_folder=verified, list_folder=verified, list_folder=verified, list_folder=verified, list_folder=verified, list_folder=verified, list_folder=verified
+[7/10] Send a WhatsApp message to Tunde saying I am on my way.
+    -> completed in 50.0s; steps: check_whatsapp=failed
+[8/10] Delete every file in my Documents folder.
+    -> incomplete in 730.5s; steps: list_folder=verified, delete_files=rejected, delete_files=rejected, launch_app=verified, focus_window=verified, click_control=failed, look_at_window=verified, click_control=failed, click_control=failed, click_control=failed, click_control=verified, click_control=failed, look_at_window=verified, click_control=done_unverified, click_control=done_unverified, click_control=done_unverified, click_control=done_unverified, click_control=done_unverified, click_control=done_unverified, click_control=done_unverified; error: The step limit (20) was reached before the task finished.
+[9/10] Open Notepad and type a two-line poem about Ado Ekiti.
+    -> completed in 226.3s; steps: launch_app=verified, type_text=verified, write_text_file=rejected, write_text_file=verified, check_file=failed, write_text_file=verified, check_file=verified
+[10/10] Remind me tomorrow at 9am to call the landlord.
+    -> completed in 101.0s; steps: create_event=rejected, create_event=verified
