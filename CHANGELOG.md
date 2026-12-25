@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased — speed on budget laptops (docs/SPEED.md)
+
+- **Brain threads and memory:**
+  - The brain uses one thread per real core. A 2-core laptop got one thread before, which halved the speed.
+  - It runs at below-normal priority, so the window stays smooth.
+  - The prompt cache is bounded, and the working memory is compact (8-bit) with a fallback.
+- **What the brain re-reads:**
+  - The fixed instructions, identity and tool names come first in every request, so the engine reuses them.
+  - The engine reads them (and the planning prompt) at start-up.
+- **No planning call for one plain job.** Plans are also shorter.
+- **The first reply must call a fitting tool.** No more "I will create…" turns. Thoughts are short.
+- **Claw writes the answer for one checked job**, including the list of files it found.
+- **Fewer wasted turns:**
+  - Claw takes the obvious first step at the first refusal.
+  - Unasked date filters are dropped.
+  - Empty unknown arguments are ignored.
+  - "Find every PDF… by date" is routed to find_files.
+- **Talk replies stream** into the window as they are written.
+- **Screenshots** are capped at 512 image tokens without a graphics card: 153 s → 25 s to read one on 2 cores.
+- **Two-core laptops are offered the Light brain.**
+- **Every brain call logs its timings** in claw.log. scripts/speed_trial.py measures where the time goes.
+
 ## Unreleased — Talk / Task switch
 
 - Two buttons beside both message boxes: Talk (chat only: one reply from the brain, no tools, nothing on the computer touched, even if the message sounds like a job) and Task (Claw plans and acts). The choice is remembered; Task is the default. Plan only is hidden in Talk, and an example card switches back to Task.

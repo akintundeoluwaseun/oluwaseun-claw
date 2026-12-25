@@ -1,5 +1,22 @@
 # Test results
 
+## Speed trial on a 2-core, no-GPU machine, Light brain, 25 Dec 2026
+
+The full table and method are in docs/SPEED.md. Every request ran through S-CLAW's own API with the real brain (llama.cpp CPU build), and the brain's timings are taken from claw.log.
+
+- **Before → after:**
+  - find PDFs: 144 s, failed → 15 s, correct;
+  - spreadsheet: 111 → 18 s;
+  - flyer: 135 → 24 s;
+  - follow-up ("same flyer, story size"): 207 s, failed → 27 s, correct;
+  - Talk: first words in about 2 s (streamed), 14 s for the whole reply.
+- **Document question:** 17 s, correct total.
+- **Two-step request:** 56–66 s, correct in 2 of 3 runs. The guard caught the third, where the Light brain claimed a copy it never made.
+- **Screenshot description:** 153 → 25 s.
+- **Standard brain on the same machine:** 15–62 s per request, all correct.
+- **Engine memory (Light):** 3.3 → 2.4 GB.
+- **Not yet run:** the Windows benchmark of this build. Prompts changed, so its scores still have to be checked against run 7.
+
 ## Challenge benchmark run 7, v0.5.0-build.46, Standard brain, 3 Nov 2026
 
 Evidence: ci-evidence:benchmarks/v0.5.0-build.46-Standard-7. This build has milestones 6 and 7 and the run 6 fixes.
