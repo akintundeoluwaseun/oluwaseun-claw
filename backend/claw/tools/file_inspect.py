@@ -56,7 +56,12 @@ async def list_folder(args: FolderArgs, ctx: ToolContext) -> ToolResult:
         f"- {x['name']}{'/' if x['folder'] else ''}" + ("" if x["folder"] else f"  {x['size']:,} bytes") + f"  {x['modified']}"
         for x in entries
     )
-    return ToolResult(True, f"{len(entries)} item(s) in {folder}.", {"folder": str(folder), "entries": entries}, True, text)
+    # Files and folders counted apart: "how many files are in Documents" was answered "10 files"
+    # for 6 files and 4 folders (real Windows trial 17).
+    n_dirs = sum(1 for x in entries if x["folder"])
+    n_files = len(entries) - n_dirs
+    return ToolResult(True, f"{n_files} file(s) and {n_dirs} folder(s) in {folder}.",
+                      {"folder": str(folder), "entries": entries, "files": n_files, "folders": n_dirs}, True, text)
 
 
 class ReadArgs(ToolArgs):

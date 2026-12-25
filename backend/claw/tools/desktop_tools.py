@@ -463,7 +463,19 @@ class TypeIntoArgs(ToolArgs):
     name: str | None = Field(default=None, max_length=120, description='Or the box\'s name, e.g. "Message"')
 
 
+_ADDRESS_BAR = re.compile(r"\b(?:address|url|location|omnibox|search bar|search box|address and search)\b", re.I)
+
+
 async def type_into(args: TypeIntoArgs, ctx: ToolContext) -> ToolResult:
+    if args.name and _ADDRESS_BAR.search(args.name) and re.match(r"(?:https?://)?[\w-]+(?:\.[\w-]+)+(?:/\S*)?$", args.text.strip()):
+        # An address typed into the person's browser's address bar: open it there, the way a
+        # person does (Ctrl+L, the address, Enter), and check the page came up.
+        from claw.tools.browser_tools import _in_persons_browser  # noqa: PLC0415
+        from claw.browser.session import validate_web_url  # noqa: PLC0415
+        target = args.text.strip() if args.text.strip().startswith("http") else "https://" + args.text.strip()
+        done = await _in_persons_browser(validate_web_url(target), ctx)
+        if done is not None:
+            return done
     c = _control(ctx, args.number, args.name)
     await _d(ctx, "set_text", c.index, args.text)
     ctx.desktop.last_typed = args.text

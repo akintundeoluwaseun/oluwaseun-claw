@@ -255,6 +255,9 @@ _SYNONYMS = {
     "text": ("content", "contents", "body", "message"),
     "expected_text": ("expected", "text", "content", "contents"),
     "title": ("headline", "name", "heading"),
+    # type_into / click_control take the box's name; the brain says "control" or "field"
+    # (real Windows trial 16: seven rejected steps for {"control": "address bar"}).
+    "name": ("control", "field", "box", "label", "control_name"),
     "url": ("link", "address", "href"),
 }
 

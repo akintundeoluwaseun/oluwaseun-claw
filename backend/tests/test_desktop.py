@@ -383,3 +383,18 @@ async def test_calculator_answers_from_its_display(desk_ctx, monkeypatch):
     monkeypatch.setattr(fake, "controls", lambda handle, limit: [ControlInfo(0, "Text", "Display is 100")])
     r = await call(desk_ctx, "type_text", text="25*4=")
     assert r.ok and r.verified and r.data["display"] == "100" and "shows 100" in r.summary
+
+
+def test_open_a_browser_and_go_somewhere_is_two_plain_steps():
+    from claw.agent.executor import obvious_first_step
+    t = "Open Chrome and go to google.com."
+    a = obvious_first_step(t, [], [])
+    assert a.tool == "launch_app" and a.args == {"name": "Google Chrome"}
+    b = obvious_first_step(t, [], [{"tool": "launch_app", "outcome": "verified"}])
+    assert b.tool == "open_url" and b.args == {"url": "https://google.com"}
+
+
+def test_control_is_another_word_for_the_box_name():
+    from claw.tools.registry import build_registry
+    a = build_registry().get("type_into").parse_args({"control": "address bar", "text": "google.com"})
+    assert a.name == "address bar"

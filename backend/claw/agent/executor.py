@@ -937,6 +937,20 @@ def obvious_first_step(task: str, fitting: list[str], steps: list[dict[str, Any]
     steps = steps or []
     done = {x.get("tool") for x in steps if x.get("outcome") in ("verified", "done_unverified")}
     first = task.strip().split("\n")[0]
+    web = re.search(r"\bopen\s+(?:google\s+)?(chrome|edge|microsoft edge|firefox)\b.*?\b(?:go to|open|visit|load)\s+"
+                    r"((?:https?://)?[\w-]+(?:\.[\w-]+)+(?:/\S*)?)", first, re.I)
+    if web:
+        # "Open Chrome and go to google.com": the browser on screen, then the address in its bar
+        # (real Windows trial 16: the brain tried to type into a control it could not name).
+        if "launch_app" not in done:
+            name = {"chrome": "Google Chrome", "edge": "Microsoft Edge", "microsoft edge": "Microsoft Edge"}.get(
+                web.group(1).lower(), web.group(1).capitalize())
+            return ModelAction(thought="Claw opens the browser you named.", action="tool", tool="launch_app", args={"name": name})
+        if "open_url" not in done and "type_into" not in done:
+            url = web.group(2).rstrip(".,")
+            return ModelAction(thought="Claw goes to the address you gave.", action="tool", tool="open_url",
+                               args={"url": url if url.startswith("http") else "https://" + url})
+        return None
     note = re.search(r"\bnotepad\b.*?\btype\s+['\"\u2018\u201c](.+?)['\"\u2019\u201d].*?\bsave\s+it\s+as\s+([\w\-. ()]+?\.txt)\b"
                      r"(?:.*?\bin\s+(?:my\s+|the\s+)?(documents|desktop|downloads))?", first, re.I)
     if note:
