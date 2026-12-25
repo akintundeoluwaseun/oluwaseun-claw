@@ -100,6 +100,14 @@ jobs:
       - name: Install Tesseract OCR and Inno Setup
         run: |
           choco install tesseract innosetup -y --no-progress
+          # The Chocolatey package (5.5.3, July 2026) stopped shipping the English language data.
+          # Fetch the same file the Tesseract installer used to carry (tesseract-ocr/tessdata 4.1.0,
+          # Apache-2.0) when it is missing, so the installer still reads English.
+          $eng = "C:\Program Files\Tesseract-OCR\tessdata\eng.traineddata"
+          if (-not (Test-Path $eng)) {
+            Invoke-WebRequest "https://github.com/tesseract-ocr/tessdata/raw/4.1.0/eng.traineddata" -OutFile $eng
+            Write-Output "::notice title=Tesseract::eng.traineddata fetched from tesseract-ocr/tessdata 4.1.0 ($((Get-Item $eng).Length) bytes)"
+          }
           & "C:\Program Files\Tesseract-OCR\tesseract.exe" --version
           Get-ChildItem "C:\Program Files\Tesseract-OCR\tessdata" | Select-Object -First 20 Name
 
