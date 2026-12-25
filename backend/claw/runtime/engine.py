@@ -145,6 +145,9 @@ class LlamaServer:
     #: 448 MB less memory for the Light brain (more for the bigger ones) - on an 8 GB laptop the
     #: difference between running and swapping. Turned off by itself if the engine refuses it.
     small_kv: bool = True
+    #: The speed options (threads, priority, prompt cache, saved cache, image cap); off only
+    #: if the engine refused to start with them.
+    tuned: bool = True
     #: Where the engine may save and restore what it has already read (llama-server
     #: --slot-save-path). S-CLAW's fixed instructions, read once (~21 s on 2 cores), are saved
     #: there and restored in 0.03 s whenever the engine starts again - after an idle unload too.
@@ -157,7 +160,7 @@ class LlamaServer:
 
     async def slot(self, action: str, model_id: str) -> bool:
         """Save or restore the engine's prompt cache for this brain; False if it could not."""
-        if not self.cache_dir or not self.running() or self.status.state != "ready":
+        if not self.cache_dir or not self.tuned or not self.running() or self.status.state != "ready":
             return False
         name = self.cache_file(model_id)
         if action == "restore" and not (self.cache_dir / name).is_file():
@@ -192,18 +195,27 @@ class LlamaServer:
                 return
             if self.running():
                 await self._stop()
-            try:
-                await self._start(model_id, model_path, mmproj_path)
-            except EngineError:
-                if not self.small_kv:
-                    raise
-                # The memory-saving cache needs flash attention, which a few graphics drivers do
-                # not offer. Then start the ordinary way rather than not at all.
-                log_event(log, "engine retrying without the compact cache")
-                self.small_kv = False
-                if self.running():
-                    await self._stop()
-                await self._start(model_id, model_path, mmproj_path)
+            # The memory-saving cache needs flash attention, which some models and graphics
+            # drivers do not offer, and an older engine may not know a newer flag. Each is
+            # dropped in turn, so the brain starts the plain way rather than not at all.
+            while True:
+                try:
+                    await self._start(model_id, model_path, mmproj_path)
+                    return
+                except EngineError as exc:
+                    if self.small_kv:
+                        self.small_kv = False
+                    elif self.tuned:
+                        self.tuned = False
+                    else:
+                        # Nothing helped, so the options were not the problem (a damaged file,
+                        # too little memory): the next brain starts with all of them again.
+                        self.small_kv = self.tuned = True
+                        raise
+                    log_event(log, "engine retrying with fewer options", reason=exc.message[:200],
+                              compact_cache=self.small_kv, speed_options=self.tuned)
+                    if self.running():
+                        await self._stop()
 
     async def _start(self, model_id: str, model_path: Path, mmproj_path: Path | None) -> None:
         ok, why = self.available()
@@ -225,16 +237,19 @@ class LlamaServer:
         args = [
             str(self.binary), "-m", str(model_path),
             "--host", "127.0.0.1", "--port", str(self.port), "--api-key", self.api_key,
-            "-c", str(self.ctx_size), *engine_speed_args(hw),
+            "-c", str(self.ctx_size),
+            *(engine_speed_args(hw) if self.tuned else ["-t", str(worker_threads(hw.cpu_cores, getattr(hw, "physical_cores", None)))]),
             *(["-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0"] if self.small_kv else []),
-            *(["--slot-save-path", str(self.cache_dir)] if self.cache_dir else []),
+            *(["--slot-save-path", str(self.cache_dir)] if self.cache_dir and self.tuned else []),
             "--jinja", "--no-webui", "--parallel", "1",
         ]
         if mmproj_path:
             # A full-HD screenshot is ~2,000 tokens to the seeing brain: measured on 2 cores,
             # 153 s to describe one. Capped at 512 it took 25 s and still read the heading and
             # the buttons. With a graphics card the cap is looser, for small print.
-            args += ["--mmproj", str(mmproj_path), "--image-max-tokens", "1024" if hw.gpu_vram_gb else "512"]
+            args += ["--mmproj", str(mmproj_path)]
+            if self.tuned:
+                args += ["--image-max-tokens", "1024" if hw.gpu_vram_gb else "512"]
         self._tail.clear()
         self.status = EngineStatus("starting", "Loading Claw's brain…", model_id, time.time(), self.status.restarts)
         log_event(log, "engine starting", model=model_id, port=self.port, need_gb=need)

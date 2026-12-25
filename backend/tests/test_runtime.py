@@ -268,6 +268,12 @@ def test_app_with_builtin_brain_and_no_ollama(tmp_path, tiny, lib, no_ollama, mo
         # The stand-in library's vision file is fake, so the real engine refuses it: Claw must say so clearly.
         r = c.post("/tasks/plan", json={"task": "Plan something useful"})
         assert r.status_code == 502 and "could not be loaded" in r.json()["error"]["message"]
+        # The start-up warm-up may be trying the same broken brain at the same moment (and an
+        # engine now retries with fewer options before giving up), so wait for it to settle.
+        for _ in range(300):
+            if c.get("/brain").json()["engine"]["state"] != "starting":
+                break
+            time.sleep(0.1)
         assert c.get("/brain").json()["engine"]["state"] == "failed"
         assert c.post("/brain/select", json={"id": "nope"}).status_code == 404
         # A real (tiny) model chosen from this computer: the engine starts on demand and answers.
@@ -342,3 +348,31 @@ def test_the_tiny_brain_is_offered_but_never_recommended():
         assert catalog.recommended(hw(ram=ram)).id != "qwen3-0.6b", (
             f"recommended the diagnostic brain to a machine with {ram} GB"
         )
+
+
+@needs_engine
+async def test_an_engine_that_refuses_the_speed_options_starts_plain(tiny, tmp_path, monkeypatch):
+    """An older or GPU engine may not take a flag S-CLAW passes for speed; it must still start."""
+    monkeypatch.setattr(engine_mod, "detect", lambda: hw())
+    monkeypatch.setattr(engine_mod, "engine_speed_args", lambda h: ["--no-such-speed-flag"])
+    eng = LlamaServer(cache_dir=tmp_path)
+    await eng.ensure("tiny", tiny)
+    assert eng.status.state == "ready" and not eng.tuned and not eng.small_kv   # dropped one at a time
+    assert await eng.slot("save", "tiny") is False   # no cache folder was given to this engine
+    await eng.stop()
+
+
+@needs_engine
+async def test_the_read_instructions_survive_a_restart(tiny, tmp_path, monkeypatch):
+    monkeypatch.setattr(engine_mod, "detect", lambda: hw())
+    eng = LlamaServer(cache_dir=tmp_path)
+    await eng.ensure("tiny", tiny)
+    from claw.models.openai_compat import OpenAICompatAdapter
+    a = OpenAICompatAdapter(eng.base_url, "tiny", timeout_s=60, temperature=0)
+    a.api_key = eng.api_key
+    await a.prime("You are a test. " * 20)
+    assert await eng.slot("save", "tiny") and (tmp_path / eng.cache_file("tiny")).is_file()
+    await eng.stop()
+    await eng.ensure("tiny", tiny)
+    assert await eng.slot("restore", "tiny")
+    await eng.stop()

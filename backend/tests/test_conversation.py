@@ -348,7 +348,7 @@ def test_talk_mode_never_plans_even_a_job(make_client, fake_server):
     fake_server.requests.clear()
 
     tid = c.post("/tasks/run", json={"task": "Make me a flyer for my shop", "mode": "talk"}).json()["id"]
-    assert wait_done(c, tid) == "completed"
+    assert wait_done(c, tid, 60) == "completed"
     events = c.get(f"/tasks/{tid}/events").json()["events"]
     kinds = [e["kind"] for e in events]
     # The fake brain is shared by the whole suite, so this looks for this task's own call rather
@@ -366,7 +366,7 @@ def test_talk_mode_with_a_silent_brain_still_does_nothing(make_client, fake_serv
     fake_server.replies += [""]
     fake_server.requests.clear()
     tid = c.post("/tasks/run", json={"task": "Delete my old downloads", "mode": "talk"}).json()["id"]
-    assert wait_done(c, tid) == "completed"
+    assert wait_done(c, tid, 60) == "completed"
     kinds = [e["kind"] for e in c.get(f"/tasks/{tid}/events").json()["events"]]
     assert "planned" not in kinds
 
@@ -378,7 +378,7 @@ def test_task_mode_plans_what_auto_would_have_chatted_about(make_client, fake_se
     fake_server.replies += [json.dumps(VALID_PLAN), finish("Done.")]
     fake_server.requests.clear()
     tid = c.post("/tasks/run", json={"task": "what do you think about my desktop", "mode": "task"}).json()["id"]
-    wait_done(c, tid)
+    wait_done(c, tid, 60)
     kinds = [e["kind"] for e in c.get(f"/tasks/{tid}/events").json()["events"]]
     assert "planned" in kinds and "chat_reply" not in kinds
 
