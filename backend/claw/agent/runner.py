@@ -50,7 +50,7 @@ class TaskRunner:
     def busy(self) -> bool:
         return self._task is not None and not self._task.done()
 
-    def start(self, task_text: str, unattended: bool = False, thread_id: str | None = None) -> str:
+    def start(self, task_text: str, unattended: bool = False, thread_id: str | None = None, mode: str = "auto") -> str:
         """Run a task. `unattended` means nobody is watching — a scheduled job.
 
         It is not a convenience flag: it changes the permission policy, because
@@ -67,9 +67,9 @@ class TaskRunner:
         thread = thread_id or task_id
         if not earlier:
             db.set_thread_title(thread, fallback_title(task_text))  # replaced by the model's title once it has planned
-        db.add_event(task_id, "requested_task", {"task": task_text, "unattended": unattended, "thread_id": thread})
+        db.add_event(task_id, "requested_task", {"task": task_text, "unattended": unattended, "thread_id": thread, "mode": mode})
         self.current_id = task_id
-        self._task = asyncio.create_task(self._run(task_id, task_text, thread, conversation_context(earlier), not earlier),
+        self._task = asyncio.create_task(self._run(task_id, task_text, thread, conversation_context(earlier), not earlier, mode),
                                          name=f"claw-task-{task_id}")
         return task_id
 
@@ -100,7 +100,7 @@ class TaskRunner:
                 pass
 
     async def _run(self, task_id: str, task_text: str, thread_id: str | None = None, context: str = "",
-                   first_in_chat: bool = True) -> None:
+                   first_in_chat: bool = True, mode: str = "auto") -> None:
         state, db = self.state, self.state.db
         settings = state.settings
 
@@ -161,7 +161,7 @@ class TaskRunner:
             emit("task_completed", {})
             return
 
-        if conversation.is_conversation(task_text, standalone=first_in_chat):
+        if mode == "talk" or (mode == "auto" and conversation.is_conversation(task_text, standalone=first_in_chat)):
             # No canned line fits, but there is no work in it either: one short
             # call with no tools, rather than planning and executing nothing.
             try:
@@ -169,17 +169,22 @@ class TaskRunner:
                 emit("model_call", {"provider": adapter.provider, "model": adapter.model, "purpose": "chat"})
                 name = persona.identity(state.data_dir).get("name", "S-CLAW")
                 reply = (await adapter.chat([
-                    ChatMessage(role="system", content=conversation.CHAT_SYSTEM.format(name=name)),
+                    ChatMessage(role="system", content=(conversation.TALK_SYSTEM if mode == "talk"
+                                                        else conversation.CHAT_SYSTEM).format(name=name)),
                     *([ChatMessage(role="user", content=context)] if context else []),
                     ChatMessage(role="user", content=task_text),
                 ])).strip()
             except Exception as exc:  # noqa: BLE001 - a chat reply must never fail the task
                 log_event(log, "chat reply failed", error=str(exc))
                 reply = ""
+            if not reply and mode == "talk":
+                # Talk mode never falls through to doing things on the computer.
+                reply = ("I couldn't think of a reply just now. Try again, or switch to Task if you want me to do "
+                         "something on the computer.")
             if reply:
                 if first_in_chat and thread_id:
                     db.set_thread_title(thread_id, fallback_title(task_text))
-                emit("chat_reply", {"kind": "model"})
+                emit("chat_reply", {"kind": "talk" if mode == "talk" else "model"})
                 emit("finished", {"final_answer": reply})
                 db.update_task(task_id, status="completed", result=RunOutcome("completed", reply).summary())
                 emit("task_completed", {})

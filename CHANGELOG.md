@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Talk / Task switch
+
+- Two buttons beside both message boxes: Talk (chat only: one reply from the brain, no tools, nothing on the computer touched, even if the message sounds like a job) and Task (Claw plans and acts). The choice is remembered; Task is the default. Plan only is hidden in Talk, and an example card switches back to Task.
+- The backend takes `mode` ("auto", "talk", "task") on /tasks/run; older windows send nothing and keep today's automatic behaviour. Not yet tried on the real brain.
+
 ## Unreleased — milestone 8 (design campaign, logo animation, lower third)
 
 - make_campaign: one design in several sizes at once (Instagram post, portrait, story, landscape, X header, Facebook cover, A5, A4), saved into a new folder; each file is reopened, its size checked and its headline read back with OCR. Everyday words ("instagram story", "facebook cover", "poster") map to the sizes. Photoshop is used when installed (not tested: no Photoshop here).

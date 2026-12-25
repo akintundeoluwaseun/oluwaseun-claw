@@ -9,6 +9,7 @@ Batch 1 only produces *proposed* steps; execution arrives in later batches.
 from __future__ import annotations
 
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -100,3 +101,7 @@ class PlanRequest(BaseModel):
     task: str = Field(min_length=1, max_length=4000)
     # Continue an existing chat (a retry or a follow-up) instead of starting a new one.
     thread_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
+    # The Talk / Task switch beside the message box. "talk": a conversation only - one reply from
+    # the brain, no tools, nothing on the computer touched. "task": S-CLAW may plan and act.
+    # "auto" (the default, and what older windows send) lets S-CLAW tell the two apart itself.
+    mode: Literal["auto", "talk", "task"] = "auto"

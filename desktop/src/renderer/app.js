@@ -102,6 +102,7 @@ const OUTCOME = {
 };
 
 const state = {
+  mode: 'task',  // Talk or Task, from the switch beside the message box
   backend: { state: 'starting', message: 'Starting' },
   settings: null,
   // Which edition this install is. One app, two packaging profiles: the page hides
@@ -488,6 +489,51 @@ function isRunning() {
    nothing to run. */
 const MIN_TASK = 1;
 
+// ---------- Talk / Task ----------
+/* Talk: a conversation - one reply, no tools, nothing on the computer touched.
+   Task: Claw plans and acts. The choice is remembered on this computer and sent with every
+   message, so the backend never has to guess which one was meant. */
+const MODE_TEXT = {
+  talk: { run: 'Send', placeholder: 'Ask anything, or just chat. Claw won\u2019t touch your computer in Talk.',
+          reply: 'Reply…', title: 'What do you want to talk about?',
+          sub: 'Ask a question or think something through. Switch to Task when you want Claw to do it.' },
+  task: { run: 'Start task', placeholder: 'Search for free motion graphics templates, compare them, and save the useful links',
+          reply: 'Reply, or ask Claw to try again…', title: 'What should Claw do for you?',
+          sub: 'Say the result you want. Claw works in your apps, files and browser, and asks before anything important.' },
+};
+
+function setMode(mode, remember = true) {
+  state.mode = mode === 'talk' ? 'talk' : 'task';
+  document.body.dataset.mode = state.mode;
+  document.querySelectorAll('.mode-opt').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === state.mode)));
+  const t = MODE_TEXT[state.mode];
+  $('run-btn').textContent = t.run;
+  $('task-input').placeholder = t.placeholder;
+  $('reply-input').placeholder = t.reply;
+  if ($('home-title')) $('home-title').textContent = t.title;
+  const sub = document.querySelector('.home-sub');
+  if (sub) sub.textContent = t.sub;
+  if (remember) { try { localStorage.setItem('claw.mode', state.mode); } catch { /* storage may be unavailable */ } }
+}
+
+function wireModeSwitch() {
+  let saved = 'task';
+  try { saved = localStorage.getItem('claw.mode') || 'task'; } catch { /* default task */ }
+  setMode(saved, false);
+  document.querySelectorAll('.mode-switch').forEach((group) => {
+    group.addEventListener('click', (e) => {
+      const b = e.target.closest('.mode-opt');
+      if (b) setMode(b.dataset.mode);
+    });
+    group.addEventListener('keydown', (e) => {  // arrow keys move between the two, as a radio group should
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      setMode(state.mode === 'talk' ? 'task' : 'talk');
+      group.querySelector(`[data-mode="${state.mode}"]`).focus();
+    });
+  });
+}
+
 function updateButtons() {
   const text = $('task-input').value.trim();
   const blocked = state.busy || state.backend.state !== 'ready' || text.length < MIN_TASK;
@@ -606,7 +652,8 @@ async function runTask(taskText, threadId = null) {
   updateButtons();
   clearError();
   try {
-    const res = await api.api('POST', '/tasks/run', threadId ? { task, thread_id: threadId } : { task });
+    const mode = state.mode || 'task';
+    const res = await api.api('POST', '/tasks/run', threadId ? { task, thread_id: threadId, mode } : { task, mode });
     if (!res.ok) {
       showError(res.body, 'The task could not be started.');
       return;
@@ -2299,6 +2346,7 @@ function wire() {
       runTask();
     }
   });
+  wireModeSwitch();
   $('plan-btn').addEventListener('click', planTask);
   const reply = $('reply-input');
   reply.addEventListener('input', () => {
@@ -2351,6 +2399,7 @@ function wire() {
   setDrawer(drawerPref === 'open', false);
   for (const idea of document.querySelectorAll('.idea')) {
     idea.addEventListener('click', () => {
+      if (state.mode === 'talk') setMode('task');  // the examples are all jobs
       input.value = idea.dataset.task || idea.textContent.trim();
       updateButtons();
       input.focus();

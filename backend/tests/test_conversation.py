@@ -334,3 +334,52 @@ def test_a_sentence_is_never_treated_as_noise():
     from claw.agent.conversation import looks_like_typing_noise
     for text in ("sdddsss please", "open sdddsss.txt", "find jjjj in my files"):
         assert not looks_like_typing_noise(text), text
+
+
+# ---------------------------------------------------------------------------
+# The Talk / Task switch beside the message box.
+
+def test_talk_mode_never_plans_even_a_job(make_client, fake_server):
+    """In Talk, 'make me a flyer' is talked about, not done: one plain call, no tools, no plan."""
+    c = make_client()
+    c.put("/settings", json=settings_for(fake_server))
+    fake_server.replies.clear()
+    fake_server.replies += ["Sure - switch to Task and I will make it."]
+    fake_server.requests.clear()
+
+    tid = c.post("/tasks/run", json={"task": "Make me a flyer for my shop", "mode": "talk"}).json()["id"]
+    assert wait_done(c, tid) == "completed"
+    events = c.get(f"/tasks/{tid}/events").json()["events"]
+    kinds = [e["kind"] for e in events]
+    assert "planned" not in kinds and len(fake_server.requests) == 1
+    assert any(e["kind"] == "chat_reply" and e["data"]["kind"] == "talk" for e in events)
+    assert "Talk mode" in json.dumps(fake_server.requests[0])
+
+
+def test_talk_mode_with_a_silent_brain_still_does_nothing(make_client, fake_server):
+    c = make_client()
+    c.put("/settings", json=settings_for(fake_server))
+    fake_server.replies.clear()
+    fake_server.replies += [""]
+    fake_server.requests.clear()
+    tid = c.post("/tasks/run", json={"task": "Delete my old downloads", "mode": "talk"}).json()["id"]
+    assert wait_done(c, tid) == "completed"
+    kinds = [e["kind"] for e in c.get(f"/tasks/{tid}/events").json()["events"]]
+    assert "planned" not in kinds
+
+
+def test_task_mode_plans_what_auto_would_have_chatted_about(make_client, fake_server):
+    c = make_client()
+    c.put("/settings", json=settings_for(fake_server))
+    fake_server.replies.clear()
+    fake_server.replies += [json.dumps(VALID_PLAN), finish("Done.")]
+    fake_server.requests.clear()
+    tid = c.post("/tasks/run", json={"task": "what do you think about my desktop", "mode": "task"}).json()["id"]
+    wait_done(c, tid)
+    kinds = [e["kind"] for e in c.get(f"/tasks/{tid}/events").json()["events"]]
+    assert "planned" in kinds and "chat_reply" not in kinds
+
+
+def test_an_unknown_mode_is_refused(make_client):
+    c = make_client()
+    assert c.post("/tasks/run", json={"task": "hi", "mode": "shout"}).status_code == 422

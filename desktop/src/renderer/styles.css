@@ -1338,3 +1338,26 @@ body[data-view="task"] .stage { padding-bottom: var(--s4); }
 .made-by-icon svg { width: 15px; height: 15px; }
 .made-by-text strong { color: #fff; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .made-by { transition: none; } .made-by:hover { transform: none; } }
+
+/* Talk / Task: the one choice that decides whether Claw chats or acts. Two icons, always both
+   visible, so the current one is never a guess. */
+.mode-switch {
+  display: inline-flex; padding: 2px; gap: 2px; height: 32px; flex: none;
+  border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line);
+}
+.mode-opt {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 12px;
+  border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-3);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.mode-opt svg { width: 15px; height: 15px; }
+.mode-opt:hover { color: var(--ink); }
+.mode-opt[aria-checked="true"] { background: var(--raised); color: var(--ink); box-shadow: var(--shadow-1); }
+.mode-opt[data-mode="task"][aria-checked="true"] svg { color: var(--brass); }
+.mode-opt:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.mode-switch-compact { align-self: center; height: 30px; }
+.mode-switch-compact .mode-opt { padding: 0 9px; }
+.mode-switch-compact .mode-opt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+body[data-mode="talk"] #plan-btn { display: none; }
+@media (prefers-reduced-motion: reduce) { .mode-opt { transition: none; } }
