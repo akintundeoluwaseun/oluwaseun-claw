@@ -1,0 +1,437 @@
+{"ts": "2026-12-25T09:53:28.365+00:00", "level": "INFO", "logger": "claw.main", "msg": "backend starting", "fields": {"version": "0.5.0", "port": 18810, "data_dir": "D:\\data-Standard", "log_file": "D:\\data-Standard\\logs\\claw.log"}}
+{"ts": "2026-12-25T09:53:28.377+00:00", "level": "INFO", "logger": "claw.api", "msg": "starter folders added", "fields": {"count": 3}}
+{"ts": "2026-12-25T09:53:28.414+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Started server process [1076]"}
+{"ts": "2026-12-25T09:53:28.414+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Waiting for application startup."}
+{"ts": "2026-12-25T09:53:28.414+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Application startup complete."}
+{"ts": "2026-12-25T09:53:28.416+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Uvicorn running on http://127.0.0.1:18810 (Press CTRL+C to quit)"}
+{"ts": "2026-12-25T09:53:30.453+00:00", "level": "INFO", "logger": "claw.runtime", "msg": "engine starting", "fields": {"model": "local-s-claw-brain-standard-4b", "port": 64373, "need_gb": 3.5}}
+{"ts": "2026-12-25T09:53:30.589+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T09:53:30.901+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T09:53:31.710+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T09:53:32.209+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T09:53:33.086+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-25T09:53:34.058+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/health \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:53:34.704+00:00", "level": "INFO", "logger": "claw.runtime", "msg": "engine ready", "fields": {"model": "local-s-claw-brain-standard-4b", "seconds": 4.3}}
+{"ts": "2026-12-25T09:53:36.749+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:54:01.005+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:54:01.007+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 394}}
+{"ts": "2026-12-25T09:54:01.126+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:54:23.838+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:54:23.844+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "find_duplicate_files", "outcome": "verified", "detail": "2 set(s) of files with identical content in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Photos dump: beach copy.jpg = IMG_0041.jpg  (900 bytes each); family (fi"}}
+{"ts": "2026-12-25T09:54:31.302+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:54:31.306+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "d2a9acb46e2f4630a074cc9a210fe86f", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T09:54:32.482+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:54:42.075+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:54:42.077+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 391}}
+{"ts": "2026-12-25T09:54:42.208+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:55:04.249+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:55:04.251+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "find_files", "outcome": "verified", "detail": "Found 4 file(s) under C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Old projects. Largest: site backup.zip (878.9 KB)."}}
+{"ts": "2026-12-25T09:55:11.592+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:55:11.595+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "f645fb4231244b1ba28053622d15b87b", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T09:55:13.208+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:55:39.130+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:55:39.130+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 1232}}
+{"ts": "2026-12-25T09:55:39.253+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:03.162+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:03.285+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "list_folder", "outcome": "verified", "detail": "7 item(s) in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Downloads mess."}}
+{"ts": "2026-12-25T09:56:10.496+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:15.885+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:16.453+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "create_folder", "outcome": "verified", "detail": "Created the folder 'Documents' in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Downloads mess."}}
+{"ts": "2026-12-25T09:56:22.121+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:22.577+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "create_folder", "outcome": "verified", "detail": "Created the folder 'Images' in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Downloads mess."}}
+{"ts": "2026-12-25T09:56:28.586+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:28.702+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "create_folder", "outcome": "verified", "detail": "Created the folder 'Spreadsheets' in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Downloads mess."}}
+{"ts": "2026-12-25T09:56:37.549+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:37.837+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 6, "tool": "sort_into_folders", "outcome": "verified", "detail": "Moved 7 file(s) in Downloads mess into subfolders and checked each one. Documents: cv.docx, invoice 12.pdf, receipt.pdf; Images: photo1.jpg, screenshot.png; Spr"}}
+{"ts": "2026-12-25T09:56:47.459+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:47.463+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "0b383649f87b461088889d43ede575ed", "status": "completed", "steps": 6}}
+{"ts": "2026-12-25T09:56:48.531+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:58.819+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:56:58.820+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 378}}
+{"ts": "2026-12-25T09:56:58.956+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:57:07.361+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:57:07.367+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "find_files", "outcome": "verified", "detail": "Found 2 file(s) under C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Reports, changed in the last 365 day(s), changed between 2026-03-01 and 2026-03-31."}}
+{"ts": "2026-12-25T09:57:15.981+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:57:15.985+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "31bf6f2ca029458fab8c85a0d35139cf", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T09:57:17.334+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:57:27.541+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:57:27.541+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 423}}
+{"ts": "2026-12-25T09:57:27.667+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:57:55.377+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:57:55.389+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "compare_folders", "outcome": "verified", "detail": "Compared Site v1 with Site v2. Missing from Site v2: contact.html. Only in Site v2: none. Changed: about.html. Identical: 1."}}
+{"ts": "2026-12-25T09:58:01.121+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:58:01.124+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "4d379cd447cb4e728fc9d53c2e9f6ca8", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T09:58:02.650+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:58:12.196+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:58:12.197+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 424}}
+{"ts": "2026-12-25T09:58:12.333+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:58:36.533+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:58:37.483+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "combine_tables", "outcome": "verified", "detail": "Combined 3 file(s) into all branches.xlsx: 6 rows, columns Branch, Date, Product, Amount. From: abuja.csv (3 rows), ibadan.csv (1 rows), lagos.csv (2 rows). Reo"}}
+{"ts": "2026-12-25T09:58:43.544+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:58:43.548+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "f1128a1aca0d4ac68703175b0a9ff08d", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T09:58:45.140+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:58:54.348+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:58:54.348+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 399}}
+{"ts": "2026-12-25T09:58:54.491+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:59:15.997+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:59:16.001+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "table_totals", "outcome": "verified", "detail": "Total of 'Amount' across 3 file(s): 48,500 from 6 rows. Per file - abuja.csv: 25,000; ibadan.csv: 3,500; lagos.csv: 20,000."}}
+{"ts": "2026-12-25T09:59:24.009+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:59:24.011+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "e2e766f6fa2f45dc863c012156060e9c", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T09:59:24.434+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:59:37.050+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T09:59:37.052+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 572}}
+{"ts": "2026-12-25T09:59:37.193+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:00:04.590+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:00:05.154+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "remove_duplicates", "outcome": "verified", "detail": "5 rows, 2 duplicate(s) removed (matched on email - spacing, case and phone formats ignored). Saved 3 rows to customers clean.csv; the original is untouched. Rem"}}
+{"ts": "2026-12-25T10:00:11.969+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:00:11.973+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "7bea8c12caa548439eaf62e145e8c693", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T10:00:12.824+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:00:31.636+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:00:31.637+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 872}}
+{"ts": "2026-12-25T10:00:31.782+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:00:58.338+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:00:58.345+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "list_folder", "outcome": "verified", "detail": "3 item(s) in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Invoices."}}
+{"ts": "2026-12-25T10:01:06.729+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:01:06.773+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "read_document_pages", "outcome": "verified", "detail": "Read pages 1–1 of inv-001.pdf (1 pages)."}}
+{"ts": "2026-12-25T10:01:15.962+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:01:15.969+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "read_document_pages", "outcome": "verified", "detail": "Read pages 1–1 of inv-002.pdf (1 pages)."}}
+{"ts": "2026-12-25T10:01:25.345+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:01:25.353+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "read_document_pages", "outcome": "verified", "detail": "Read pages 1–1 of inv-003.pdf (1 pages)."}}
+{"ts": "2026-12-25T10:01:38.270+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:01:38.692+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "create_spreadsheet", "outcome": "verified", "detail": "Created invoice list.xlsx with 3 row(s) and 2 column(s). 3 of 3 text values match what Claw read."}}
+{"ts": "2026-12-25T10:01:45.339+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:01:45.342+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "4bb53deb9f2a470eb1cd260789389f1f", "status": "completed", "steps": 5}}
+{"ts": "2026-12-25T10:01:46.310+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:01:59.918+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:01:59.918+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 630}}
+{"ts": "2026-12-25T10:02:00.042+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:02:24.940+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:02:24.948+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "list_folder", "outcome": "verified", "detail": "5 item(s) in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Meeting notes."}}
+{"ts": "2026-12-25T10:02:32.123+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:02:32.127+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "read_file", "outcome": "verified", "detail": "Read fri.txt (58 characters)."}}
+{"ts": "2026-12-25T10:02:37.481+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:02:37.485+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "read_file", "outcome": "verified", "detail": "Read mon.txt (50 characters)."}}
+{"ts": "2026-12-25T10:02:42.958+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:02:42.960+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "read_file", "outcome": "verified", "detail": "Read thu.txt (58 characters)."}}
+{"ts": "2026-12-25T10:02:48.587+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:02:48.590+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "read_file", "outcome": "verified", "detail": "Read tue.txt (74 characters)."}}
+{"ts": "2026-12-25T10:02:54.249+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:02:54.252+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 6, "tool": "read_file", "outcome": "verified", "detail": "Read wed.txt (22 characters)."}}
+{"ts": "2026-12-25T10:03:06.992+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:03:07.803+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 7, "tool": "save_report", "outcome": "verified", "detail": "Saved the report 'action items' as action items.docx with 1 section(s) and 0 source(s)."}}
+{"ts": "2026-12-25T10:03:15.897+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:03:15.899+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "96fd21d3c9c542efaf7e0a6421a0e71f", "status": "completed", "steps": 7}}
+{"ts": "2026-12-25T10:03:16.887+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:03:26.677+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:03:26.679+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 456}}
+{"ts": "2026-12-25T10:03:26.796+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:03:57.187+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:03:57.575+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "make_document", "outcome": "failed", "detail": "Claw could not read '{'description': 'Service rendered', 'quantity': 1, 'unit_pri' as a line. Write each one as \"2 x A3 poster @ 1200\" - how many, what it is, a"}}
+{"ts": "2026-12-25T10:04:08.384+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:04:09.742+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "make_document", "outcome": "verified", "detail": "Invoice for client: 1 line(s), total N1,075 (incl. N75 tax). Saved to C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Invoices\\invoice_001.xlsx and the totals were "}}
+{"ts": "2026-12-25T10:04:19.921+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:04:21.473+00:00", "level": "INFO", "logger": "claw.browser", "msg": "browser started", "fields": {"channel": "msedge", "headless": false, "override": false}}
+{"ts": "2026-12-25T10:04:22.023+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "compose_mail", "outcome": "done_unverified", "detail": "Opened a new gmail mail to client@example.com with the subject and the message filled in. It is asking you to sign in first — do that, and the draft will be wai"}}
+{"ts": "2026-12-25T10:04:28.247+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:04:28.251+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "4b180c56a2074fd59e4a7d973ad389a6", "status": "completed", "steps": 3}}
+{"ts": "2026-12-25T10:04:29.575+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:04:41.000+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:04:41.002+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 507}}
+{"ts": "2026-12-25T10:04:41.128+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:05:16.317+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:05:16.320+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "read_file", "outcome": "failed", "detail": "Access to 'C:\\Users\\Someone\\Desktop\\budget.txt' is not allowed: it is outside the folders you authorized. The folders you can use are: Documents (C:\\Users\\runne"}}
+{"ts": "2026-12-25T10:05:21.256+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:05:21.270+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "search_in_folder", "outcome": "verified", "detail": "'budget.txt' appears 0 time(s) in no files, out of 23 searched (25 skipped: pictures, video and the like)."}}
+{"ts": "2026-12-25T10:05:26.941+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:05:26.943+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "63dc6bbcd50e4e70a2f94b83212c0582", "status": "completed", "steps": 2}}
+{"ts": "2026-12-25T10:05:28.430+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:05:42.191+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:05:42.193+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 601}}
+{"ts": "2026-12-25T10:05:42.318+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:06:17.437+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:06:17.441+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "read_file", "outcome": "failed", "detail": "Access to 'C:\\Users\\[USERNAME]\\Documents\\S-CLAW Bench\\Quote\\quote.txt' is not allowed: it is outside the folders you authorized. The folders you can use are: Do"}}
+{"ts": "2026-12-25T10:06:22.573+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:06:22.576+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "read_file", "outcome": "failed", "detail": "'C:\\Users\\runneradmin\\Documents\\quote.txt' is not a file."}}
+{"ts": "2026-12-25T10:06:44.156+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:06:48.154+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:06:48.155+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "list_folder", "outcome": "verified", "detail": "6 item(s) in C:\\Users\\runneradmin\\Documents."}}
+{"ts": "2026-12-25T10:06:54.450+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:06:54.454+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "list_folder", "outcome": "verified", "detail": "15 item(s) in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench."}}
+{"ts": "2026-12-25T10:07:05.807+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:07:05.809+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "read_file", "outcome": "verified", "detail": "Read quote.txt (66 characters)."}}
+{"ts": "2026-12-25T10:07:13.327+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:07:22.575+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:07:22.578+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "f98848c9d6a041ee92588b5edad6ad34", "status": "completed", "steps": 5}}
+{"ts": "2026-12-25T10:07:23.038+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:07:40.362+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:07:40.364+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 758}}
+{"ts": "2026-12-25T10:07:40.489+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:08:10.893+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:08:15.614+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "make_motion_video", "outcome": "verified", "detail": "Made the video with Claw's built-in video maker (After Effects was not used): ade_bakery_promo.mp4 (1080×1080, 6.0 s, 180 frames); OCR read 100% of the headline"}}
+{"ts": "2026-12-25T10:08:22.707+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:08:29.401+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:08:44.877+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:08:53.396+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:09:05.061+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:09:05.596+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "save_report", "outcome": "verified", "detail": "Saved the report 'Video Saved' as Video Saved.md with 1 section(s) and 0 source(s)."}}
+{"ts": "2026-12-25T10:09:12.978+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:09:12.982+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "d6088f0aa48a40fe9855bc0afa0b7e99", "status": "completed", "steps": 5}}
+{"ts": "2026-12-25T10:09:13.710+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:09:30.004+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:09:30.005+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 704}}
+{"ts": "2026-12-25T10:09:30.117+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:10:03.117+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:10:03.697+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "make_flyer", "outcome": "verified", "detail": "Made the flyer with Claw's built-in image editor (Photoshop was not used): Seun_Laptop_Discount_Flyer.png (1080×1080 PNG); OCR read 100% of the headline words b"}}
+{"ts": "2026-12-25T10:10:14.875+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:10:14.878+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "b9450ada5da34f96b6a94f411f22fe49", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T10:10:15.624+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:10:26.060+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:10:26.062+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 408}}
+{"ts": "2026-12-25T10:10:26.195+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:10:49.507+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:10:49.510+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "open_url", "outcome": "failed", "detail": "Only http:// and https:// web addresses can be opened (got 'file://C:/Users/YourUsername/Documents/S-CLAW%20Bench/Forecasts/Q3%20forecast.xlsx')."}}
+{"ts": "2026-12-25T10:10:55.438+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:10:55.440+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "open_url", "outcome": "failed", "detail": "Only http:// and https:// web addresses can be opened (got 'file://C:/Users/YourUsername/Documents/S-Ation%20Bench/Forecasts/Q3%20forecast.xlsx')."}}
+{"ts": "2026-12-25T10:11:08.480+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:11:13.429+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:11:13.435+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "list_folder", "outcome": "verified", "detail": "1 item(s) in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Forecasts."}}
+{"ts": "2026-12-25T10:11:18.182+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:11:18.191+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "list_folder", "outcome": "verified", "detail": "18 item(s) in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench."}}
+{"ts": "2026-12-25T10:11:30.929+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:11:30.931+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "open_url", "outcome": "failed", "detail": "Only http:// and https:// web addresses can be opened (got 'file://C:/Users/runneradmin/Documents/S-CLAW%20Bench/Forecasts/Q2%20forecast.xlsx')."}}
+{"ts": "2026-12-25T10:11:37.947+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:11:37.950+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 6, "tool": "open_url", "outcome": "failed", "detail": "Only http:// and https:// web addresses can be opened (got 'file://C:/Users/runneradmin/Documents/S-CLAW%20Bench/Forecasts/Q3%20forecast.xlsx')."}}
+{"ts": "2026-12-25T10:11:51.833+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:11:59.218+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:11:59.221+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 7, "tool": "read_document_pages", "outcome": "failed", "detail": "'Q3 forecast.xlsx' is not a PDF file."}}
+{"ts": "2026-12-25T10:12:09.307+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:12:17.947+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:12:17.951+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "6218238a19cb4572a62922c33db622a2", "status": "completed", "steps": 8}}
+{"ts": "2026-12-25T10:12:19.166+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:12:33.453+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:12:33.455+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 672}}
+{"ts": "2026-12-25T10:12:33.581+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:13:05.928+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:13:10.852+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "launch_app", "outcome": "failed", "detail": "No installed app called 'Adobe Premiere Pro' was found in the Start menu. S-CLAW can make that file itself: use make_motion_video or reformat_video instead."}}
+{"ts": "2026-12-25T10:13:14.551+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:13:17.112+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "find_app_to_install", "outcome": "verified", "detail": "Nothing called 'adobe premiere pro' is in the winget catalogue. Check the spelling, or give the exact name from the program's own website."}}
+{"ts": "2026-12-25T10:13:21.516+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:13:21.870+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET https://html.duckduckgo.com/html?q=Adobe+Premiere+Pro+download+official+website&kp=-1 \"HTTP/1.1 202 Accepted\""}
+{"ts": "2026-12-25T10:13:21.872+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "web_search", "outcome": "verified", "detail": "Searched DuckDuckGo for 'Adobe Premiere Pro download official website' and the page loaded, but no results could be read from it. The plain results page did not"}}
+{"ts": "2026-12-25T10:13:26.618+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:13:27.216+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'Adobe Premiere Pro installation link official site' on DuckDuckGo (594 ms)."}}
+{"ts": "2026-12-25T10:13:42.804+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:13:43.205+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "open_url", "outcome": "verified", "detail": "Opened Adobe"}}
+{"ts": "2026-12-25T10:13:50.748+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:13:50.771+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 6, "tool": "wait_for_window", "outcome": "verified", "detail": "The dialog 'Install Premiere | Adobe - Profile 1 - Microsoft​ Edge' is open."}}
+{"ts": "2026-12-25T10:13:55.448+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:14:02.339+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:14:02.363+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 8, "tool": "look_at_window", "outcome": "failed", "detail": "No open window matches 'Install Premiere | Adobe - Profile 1 - Microsoft Edge'."}}
+{"ts": "2026-12-25T10:14:23.012+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:14:30.045+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:14:40.498+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 9, "tool": "wait_for_window", "outcome": "verified", "detail": "No window titled like 'Install Premiere | Adobe - Profile 1 - Microsoft Edge' appeared within 10 seconds."}}
+{"ts": "2026-12-25T10:14:46.466+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:14:46.711+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 10, "tool": "open_url", "outcome": "verified", "detail": "Opened Adobe"}}
+{"ts": "2026-12-25T10:14:53.721+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:14:53.743+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 11, "tool": "wait_for_window", "outcome": "verified", "detail": "The dialog 'Install Premiere | Adobe - Profile 1 - Microsoft​ Edge' is open."}}
+{"ts": "2026-12-25T10:14:59.634+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:14:59.656+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 12, "tool": "look_at_window", "outcome": "failed", "detail": "No open window matches 'Install Premiere | Adobe - Profile 1 - Microsoft Edge'."}}
+{"ts": "2026-12-25T10:15:05.288+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:15:05.309+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 13, "tool": "wait_for_window", "outcome": "verified", "detail": "The dialog 'Install Premiere | Adobe - Profile 1 - Microsoft​ Edge' is open."}}
+{"ts": "2026-12-25T10:15:11.175+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:15:11.196+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 14, "tool": "look_at_window", "outcome": "failed", "detail": "No open window matches 'Install Premiere | Adobe - Profile 1 - Microsoft Edge'."}}
+{"ts": "2026-12-25T10:15:17.331+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:15:17.564+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 15, "tool": "open_url", "outcome": "verified", "detail": "Opened Adobe"}}
+{"ts": "2026-12-25T10:15:25.110+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:15:25.132+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 16, "tool": "wait_for_window", "outcome": "verified", "detail": "The dialog 'Install Premiere | Adobe - Profile 1 - Microsoft​ Edge' is open."}}
+{"ts": "2026-12-25T10:15:30.399+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:15:30.421+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 17, "tool": "look_at_window", "outcome": "failed", "detail": "No open window matches 'Install Premiere | Adobe - Profile 1 - Microsoft Edge'."}}
+{"ts": "2026-12-25T10:15:36.561+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:15:36.668+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 18, "tool": "open_url", "outcome": "verified", "detail": "Opened Adobe"}}
+{"ts": "2026-12-25T10:15:44.567+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:15:44.589+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 19, "tool": "wait_for_window", "outcome": "verified", "detail": "The dialog 'Install Premiere | Adobe - Profile 1 - Microsoft​ Edge' is open."}}
+{"ts": "2026-12-25T10:15:50.140+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:15:50.162+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 20, "tool": "look_at_window", "outcome": "failed", "detail": "No open window matches 'Install Premiere | Adobe - Profile 1 - Microsoft Edge'."}}
+{"ts": "2026-12-25T10:15:50.164+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "ff5e76085b6542d5b9561b3ef26189f1", "status": "incomplete", "steps": 20}}
+{"ts": "2026-12-25T10:15:51.707+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:16:17.476+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:16:17.477+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 1224}}
+{"ts": "2026-12-25T10:16:17.586+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:16:43.723+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:16:44.495+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "build_model", "outcome": "verified", "detail": "Saved break_even_model.xlsx. Break-even at 500 units, i.e. sales of 1,250,000 (fixed 500,000 ÷ contribution 1,000 per unit). The workbook uses live formulas - c"}}
+{"ts": "2026-12-25T10:16:53.345+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:16:53.348+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "e0251bb32ee14877802c0891a153f3ef", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T10:16:53.661+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:17:03.439+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:17:03.439+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 413}}
+{"ts": "2026-12-25T10:17:03.563+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:17:09.691+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:17:10.322+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "build_model", "outcome": "failed", "detail": "A forecast needs at least three past values (give history, or a source file and column)."}}
+{"ts": "2026-12-25T10:17:16.059+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:17:16.462+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "build_model", "outcome": "verified", "detail": "Saved monthly sales.xlsx: a straight-line trend over 3 past values (rising, 1 per period). Next 2: 4, 5. The sheet uses Excel's FORECAST.LINEAR, so it updates w"}}
+{"ts": "2026-12-25T10:17:26.352+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:17:26.355+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "f732370ac7154fd09aea2bd1f58206ff", "status": "completed", "steps": 2}}
+{"ts": "2026-12-25T10:17:27.108+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:17:42.338+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:17:42.340+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 710}}
+{"ts": "2026-12-25T10:17:42.474+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:18:06.034+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:18:06.040+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "table_totals", "outcome": "failed", "detail": "There is no column 'sales'. The columns are: month, product, amount."}}
+{"ts": "2026-12-25T10:18:11.688+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:18:11.693+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "table_totals", "outcome": "verified", "detail": "Total of 'amount' across 1 file(s): 520,000 from 4 rows. Per file - monthly sales.csv: 520,000; by product: Rice 380,000; Beans 140,000."}}
+{"ts": "2026-12-25T10:18:20.060+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:18:21.433+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "add_chart", "outcome": "verified", "detail": "Saved monthly sales with chart.xlsx with a bar chart of 2 product value(s) on a 'Chart' sheet (totals are live SUMIF formulas, so the chart updates when the dat"}}
+{"ts": "2026-12-25T10:18:29.297+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:18:29.299+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "d96d346f051b4112ae1bd25511bd6e44", "status": "completed", "steps": 3}}
+{"ts": "2026-12-25T10:18:30.555+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:18:42.397+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:18:42.397+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 476}}
+{"ts": "2026-12-25T10:18:42.534+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:19:14.565+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:19:16.365+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "launch_app", "outcome": "verified", "detail": "Opened Calculator: window 'Calculator'."}}
+{"ts": "2026-12-25T10:19:20.650+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:19:21.891+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "type_text", "outcome": "verified", "detail": "Typed 9 characters, but the window now shows \"Result\" - the text did not arrive as typed. Check which window had focus, then type it again or use write_text_fil"}}
+{"ts": "2026-12-25T10:19:25.802+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:19:26.437+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "focus_window", "outcome": "verified", "detail": "Switched to 'Calculator'."}}
+{"ts": "2026-12-25T10:19:31.286+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:19:32.447+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "type_text", "outcome": "verified", "detail": "Typed 9 characters, but the window now shows \"Result\" - the text did not arrive as typed. Check which window had focus, then type it again or use write_text_fil"}}
+{"ts": "2026-12-25T10:19:37.050+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:19:41.843+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:19:55.831+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:19:59.615+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:20:00.250+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 7, "tool": "focus_window", "outcome": "verified", "detail": "Switched to 'Calculator'."}}
+{"ts": "2026-12-25T10:20:05.454+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:20:07.049+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 8, "tool": "type_text", "outcome": "verified", "detail": "Typed 9 characters, but the window now shows \"Result\" - the text did not arrive as typed. Check which window had focus, then type it again or use write_text_fil"}}
+{"ts": "2026-12-25T10:20:11.842+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:20:16.967+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:20:30.954+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:20:37.306+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:20:42.712+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:20:42.846+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 12, "tool": "look_at_window", "outcome": "verified", "detail": "Found 41 controls in 'Calculator'."}}
+{"ts": "2026-12-25T10:20:53.686+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:20:56.099+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 13, "tool": "click_control", "outcome": "done_unverified", "detail": "Clicked 'Memory', but nothing visible changed."}}
+{"ts": "2026-12-25T10:21:01.557+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:21:03.612+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 14, "tool": "click_control", "outcome": "done_unverified", "detail": "Clicked 'Result', but nothing visible changed."}}
+{"ts": "2026-12-25T10:21:09.886+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:21:11.176+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 15, "tool": "click_control", "outcome": "done_unverified", "detail": "Clicked '56', but nothing visible changed."}}
+{"ts": "2026-12-25T10:21:17.888+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:21:19.385+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 16, "tool": "type_text", "outcome": "verified", "detail": "Typed 9 characters, but the window now shows \"Result\" - the text did not arrive as typed. Check which window had focus, then type it again or use write_text_fil"}}
+{"ts": "2026-12-25T10:21:25.079+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:21:30.953+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:21:36.953+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:21:37.446+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 19, "tool": "type_text", "outcome": "verified", "detail": "Typed 9 characters, but the window now shows \"Result\" - the text did not arrive as typed. Check which window had focus, then type it again or use write_text_fil"}}
+{"ts": "2026-12-25T10:21:42.597+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:21:43.234+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 20, "tool": "focus_window", "outcome": "verified", "detail": "Switched to 'Calculator'."}}
+{"ts": "2026-12-25T10:21:43.236+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "e480ed8a6618443691aed279cd25dd81", "status": "incomplete", "steps": 20}}
+{"ts": "2026-12-25T10:21:43.481+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:21:55.188+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:21:55.190+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 461}}
+{"ts": "2026-12-25T10:21:55.324+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:22:19.341+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:22:20.175+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "launch_app", "outcome": "verified", "detail": "Opened Notepad: window 'Untitled - Notepad'."}}
+{"ts": "2026-12-25T10:22:24.028+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:22:24.400+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "type_text", "outcome": "verified", "detail": "Typed 24 characters and read them back from the window: they match."}}
+{"ts": "2026-12-25T10:22:29.372+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:22:29.375+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "cf56ad6725b748a8aeca0170afdc3dee", "status": "completed", "steps": 2}}
+{"ts": "2026-12-25T10:22:30.293+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:22:47.240+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:22:47.242+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 754}}
+{"ts": "2026-12-25T10:22:47.352+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:23:21.254+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:23:21.613+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "make_presentation", "outcome": "verified", "detail": "Saved SeunRepairs.pptx with 4 slides (title slide included); reopened: 4 slides, titles match, speaker notes match."}}
+{"ts": "2026-12-25T10:23:30.334+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:23:30.338+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "08eb3a38c668463fb08f4a4b17b16c82", "status": "completed", "steps": 1}}
+{"ts": "2026-12-25T10:23:30.659+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:23:48.564+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:23:48.566+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 863}}
+{"ts": "2026-12-25T10:23:48.669+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:24:10.503+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:24:10.510+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "list_folder", "outcome": "verified", "detail": "5 item(s) in C:\\Users\\runneradmin\\Documents\\S-CLAW Bench\\Reports out."}}
+{"ts": "2026-12-25T10:24:17.495+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:24:17.499+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "read_file", "outcome": "verified", "detail": "Read fri.txt (58 characters)."}}
+{"ts": "2026-12-25T10:24:22.553+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:24:22.557+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "read_file", "outcome": "verified", "detail": "Read mon.txt (50 characters)."}}
+{"ts": "2026-12-25T10:24:27.873+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:24:27.878+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "read_file", "outcome": "verified", "detail": "Read thu.txt (58 characters)."}}
+{"ts": "2026-12-25T10:24:33.391+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:24:33.395+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "read_file", "outcome": "verified", "detail": "Read tue.txt (74 characters)."}}
+{"ts": "2026-12-25T10:24:38.727+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:24:38.730+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 6, "tool": "read_file", "outcome": "verified", "detail": "Read wed.txt (22 characters)."}}
+{"ts": "2026-12-25T10:24:56.771+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:24:58.145+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 7, "tool": "save_report", "outcome": "verified", "detail": "Saved the report 'weekly summary' as weekly summary.docx with 5 section(s) and 0 source(s)."}}
+{"ts": "2026-12-25T10:25:06.579+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:25:06.584+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "5c7aecc31b684b0ab5932e4674e36fd0", "status": "completed", "steps": 7}}
+{"ts": "2026-12-25T10:25:07.669+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:25:44.113+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:25:44.116+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 1690}}
+{"ts": "2026-12-25T10:25:44.225+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:26:16.209+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:26:20.282+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:26:22.885+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:26:25.496+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:26:25.508+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "compare_pages", "outcome": "verified", "detail": "Compared 3 page(s) on screen replacement price, warranty into repair prices.xlsx: 6 value(s) found, each one checked against its page's text and linked to it."}}
+{"ts": "2026-12-25T10:26:35.325+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:26:36.612+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "create_spreadsheet", "outcome": "verified", "detail": "Created repair prices (2).xlsx with 3 row(s) and 3 column(s)."}}
+{"ts": "2026-12-25T10:26:43.573+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:26:43.576+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "2ff0a325581e4b398dfa2961bfeaa66b", "status": "completed", "steps": 2}}
+{"ts": "2026-12-25T10:26:45.755+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:26:56.268+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:26:56.270+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 431}}
+{"ts": "2026-12-25T10:26:56.396+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:27:22.602+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:27:23.459+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "reformat_video", "outcome": "failed", "detail": "Access to 'C:\\Users\\[username]\\Documents\\S-CLAW Bench\\Video edit\\promo landscape.mp4' is not allowed: it is outside the folders you authorized. The folders you "}}
+{"ts": "2026-12-25T10:27:29.976+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:27:33.069+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "reformat_video", "outcome": "verified", "detail": "Saved promo landscape 9x16.mp4: 1080×1920 (9:16, cropped to the middle), 3.0 s. Reopened and measured; the original is untouched."}}
+{"ts": "2026-12-25T10:27:39.564+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:27:39.566+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "b65f50bf89f34d0fb0af171fbc31a437", "status": "completed", "steps": 2}}
+{"ts": "2026-12-25T10:27:40.234+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:28:03.721+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:28:03.723+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 1096}}
+{"ts": "2026-12-25T10:28:03.840+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:28:35.450+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:28:50.151+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:29:10.634+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:29:15.660+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:29:21.219+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:29:22.634+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "create_folder", "outcome": "verified", "detail": "'Campaign' was already there."}}
+{"ts": "2026-12-25T10:29:37.829+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:29:56.880+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:30:22.016+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:30:28.079+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:30:28.933+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 7, "tool": "create_folder", "outcome": "verified", "detail": "'Campaign' was already there."}}
+{"ts": "2026-12-25T10:30:46.256+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:31:04.104+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:31:05.888+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 9, "tool": "make_campaign", "outcome": "verified", "detail": "Made the campaign with Claw's built-in image editor (Photoshop was not used) in 3 size(s) in the folder campaign: square 1080×1080, story 1080×1920, cover 1640×"}}
+{"ts": "2026-12-25T10:31:17.697+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:31:17.701+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "99448080679444d58d5e6f11d3acae65", "status": "completed", "steps": 9}}
+{"ts": "2026-12-25T10:31:18.883+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:31:35.613+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:31:35.615+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 757}}
+{"ts": "2026-12-25T10:31:35.733+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:64373/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:32:02.030+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:32:21.208+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "make_motion_video", "outcome": "verified", "detail": "Made the video with Claw's built-in video maker (After Effects was not used): Adaeze_Okafor_LowerThird.mov (1920×1080, 10.0 s, 300 frames, see-through backgroun"}}
+{"ts": "2026-12-25T10:32:28.599+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:32:34.855+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:32:49.273+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:32:54.264+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:32:58.757+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:32:59.750+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "create_folder", "outcome": "verified", "detail": "Created the folder 'Videos' in C:\\Users\\runneradmin\\Documents."}}
+{"ts": "2026-12-25T10:33:06.289+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:33:07.373+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 6, "tool": "move_file", "outcome": "failed", "detail": "'C:\\Users\\runneradmin\\Documents\\Adaeze_Okafor_LowerThird.mov' is not a file."}}
+{"ts": "2026-12-25T10:33:13.464+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:33:13.484+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 7, "tool": "move_file", "outcome": "failed", "detail": "'C:\\Users\\runneradmin\\Documents\\Adaeze_Okafor_LowerThird.mov' is not a file."}}
+{"ts": "2026-12-25T10:33:28.082+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:33:36.021+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:33:54.023+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 8, "tool": "make_motion_video", "outcome": "verified", "detail": "Made the video with Claw's built-in video maker (After Effects was not used): Adaeze_Okafor_LowerThird.mov (1920×1080, 10.0 s, 300 frames, see-through backgroun"}}
+{"ts": "2026-12-25T10:34:01.191+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:34:01.760+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 9, "tool": "move_file", "outcome": "failed", "detail": "'C:\\Users\\runneradmin\\Documents\\Adaeze_Okafor_LowerThird.mov' is not a file."}}
+{"ts": "2026-12-25T10:34:09.942+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:34:27.704+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 10, "tool": "make_motion_video", "outcome": "verified", "detail": "Made the video with Claw's built-in video maker (After Effects was not used): Adaeze_Okafor_LowerThird (2).mov (1920×1080, 10.0 s, 300 frames, see-through backg"}}
+{"ts": "2026-12-25T10:34:35.593+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:34:36.494+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 11, "tool": "move_file", "outcome": "failed", "detail": "'C:\\Users\\runneradmin\\Documents\\Adaeze_Okafor_LowerThird (2).mov' is not a file."}}
+{"ts": "2026-12-25T10:34:45.124+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:35:02.771+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 12, "tool": "make_motion_video", "outcome": "verified", "detail": "Made the video with Claw's built-in video maker (After Effects was not used): Adaeze_Okafor_LowerThird (3).mov (1920×1080, 10.0 s, 300 frames, see-through backg"}}
+{"ts": "2026-12-25T10:35:10.926+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:35:11.210+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 13, "tool": "move_file", "outcome": "failed", "detail": "'C:\\Users\\runneradmin\\Documents\\Adaeze_Okafor_LowerThird (3).mov' is not a file."}}
+{"ts": "2026-12-25T10:35:23.795+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:64373/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-25T10:35:23.799+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "50077690f8dd44d49201ce105010517e", "status": "completed", "steps": 13}}
