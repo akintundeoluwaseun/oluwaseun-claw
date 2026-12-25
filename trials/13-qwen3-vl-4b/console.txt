@@ -1,0 +1,10 @@
+[1/5] Open Chrome.
+    -> completed in 174.9s; steps: launch_app=verified
+[2/5] Open Notepad and type 'S-CLAW visible hands test'.
+    -> completed in 66.4s; steps: launch_app=verified, type_text=verified
+[3/5] Open Calculator and work out 25 times 4, and tell me the result.
+    -> stopped in 114.8s; steps: launch_app=verified, type_text=verified, type_text=verified, type_text=rejected; error: The agent was repeating the same action, so it was stopped.
+[4/5] Open Chrome and go to wikipedia.org.
+    -> completed in 156.7s; steps: launch_app=verified, open_url=verified
+[5/5] Open Paint.
+    -> completed in 68.0s; steps: launch_app=verified
