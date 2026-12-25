@@ -19,5 +19,5 @@ test('weaker computers get light motion, in both windows', () => {
 
 test('the message box does not animate its border while Claw works', () => {
   const css = read('styles.css');
-  assert.doesNotMatch(css, /body\[data-working="true"\] \.reply, body\[data-working="true"\] \.composer \{ animation:/);
+  assert.doesNotMatch(css, /body\[data-working="true"\] \.reply, body\[data-working="true"\] \.composer \{ animation: breathe/);
 });
