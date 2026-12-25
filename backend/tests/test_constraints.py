@@ -40,7 +40,7 @@ def test_conflict_is_asked_before_anything_runs(make_client, fake_server, tmp_pa
 def test_the_brain_is_told_the_limits(make_client, fake_server):
     fake_server.replies += [json.dumps(VALID_PLAN), finish("Done.")]
     c = make_client(settings_for(fake_server)).__enter__()
-    tid = c.post("/tasks/run", json={"task": "Find the latest PDF in my Downloads and summarize it, but do not delete anything."}).json()["id"]
+    tid = c.post("/tasks/run", json={"task": "Look at the newest PDF in my Downloads and summarize it, but do not delete anything."}).json()["id"]
     assert wait_done(c, tid) == "completed"
     assert any("Do NOT delete anything" in json.dumps(r) for r in fake_server.requests)
 

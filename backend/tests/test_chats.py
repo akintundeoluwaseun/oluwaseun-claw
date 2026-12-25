@@ -45,7 +45,7 @@ def test_retry_and_follow_up_stay_in_one_chat_with_the_models_title(make_client,
     fake_server.replies += [json.dumps(plan), finish("Summarised report.pdf."),
                             json.dumps(plan), finish("It was two pages long.")]
     c = make_client(settings_for(fake_server)).__enter__()
-    first = c.post("/tasks/run", json={"task": "Can you find the latest PDF in my Downloads and summarize it"}).json()["id"]
+    first = c.post("/tasks/run", json={"task": "Can you look at the newest PDF in my Downloads and summarize it"}).json()["id"]
     assert wait_done(c, first) == "completed"
     follow = c.post("/tasks/run", json={"task": "Now tell me how long it was", "thread_id": first}).json()["id"]
     assert wait_done(c, follow) == "completed"
@@ -53,7 +53,7 @@ def test_retry_and_follow_up_stay_in_one_chat_with_the_models_title(make_client,
     assert len(chats) == 1, chats
     assert chats[0]["id"] == follow and chats[0]["title"] == "Newest PDF summary" and chats[0]["messages"] == 2
     thread = c.get("/tasks", params={"thread": first}).json()
-    assert [t["task_text"] for t in thread["tasks"]][0].startswith("Can you find") and thread["title"] == "Newest PDF summary"
+    assert [t["task_text"] for t in thread["tasks"]][0].startswith("Can you look") and thread["title"] == "Newest PDF summary"
     # the follow-up was planned knowing what came before
     planning_requests = [r for r in fake_server.requests if "User request" in json.dumps(r)]
     assert "Earlier in this conversation" in json.dumps(planning_requests[-1]) and "Summarised report.pdf" in json.dumps(planning_requests[-1])

@@ -1,0 +1,60 @@
+"""Speed on a weak laptop (docs/SPEED.md): the brain gets one thread per real core, a bounded prompt
+cache, and is not asked to plan a request that is one plain job."""
+
+from types import SimpleNamespace
+
+from claw.agent.executor import EXEC_PROMPT, fitting_tools
+from claw.agent.planner import quick_plan
+from claw.models.hardware import worker_threads
+from claw.permissions.policy import PermissionPolicy, RiskLevel
+from claw.runtime.engine import engine_speed_args
+from claw.tools.registry import build_registry
+
+REG = build_registry()
+POLICY = PermissionPolicy({"read_only": "allow", "local_write": "ask", "external": "ask", "destructive": "ask"}, [])
+
+
+def test_one_thread_per_real_core():
+    assert worker_threads(2, 2) == 2          # was 1: half the speed on a 2-core laptop
+    assert worker_threads(4, 2) == 2          # 2 cores with hyper-threading: hyper-threads not counted
+    assert worker_threads(8, 4) == 4
+    assert worker_threads(4, None) == 2       # unknown: assume hyper-threading from 4 up
+    assert worker_threads(1, None) == 1
+
+
+def test_engine_flags_bound_the_cache_and_lower_the_priority():
+    hw = SimpleNamespace(cpu_cores=4, physical_cores=2, available_ram_gb=3.0)
+    args = engine_speed_args(hw)
+    assert args[args.index("-t") + 1] == "2" and args[args.index("-tb") + 1] == "2"
+    assert args[args.index("--prio") + 1] == "-1"
+    assert args[args.index("--cache-ram") + 1] == "512"   # never llama.cpp's 8 GB default on a small laptop
+
+
+def test_the_same_instructions_come_first_and_the_tools_last():
+    head = EXEC_PROMPT.split("{persona}")[0]
+    assert "{tools}" not in head and EXEC_PROMPT.rstrip().endswith("{tools}")
+
+
+def plan_for(task):
+    return quick_plan(task, fitting_tools(task, REG), REG, POLICY)
+
+
+def test_a_plain_job_skips_the_planning_call():
+    p = plan_for("Make a flyer for my shop")
+    assert p is not None and len(p.steps) == 1 and p.steps[0].risk == RiskLevel.LOCAL_WRITE
+
+
+def test_several_jobs_sending_or_unknown_still_plan():
+    assert plan_for("Find my invoice PDF, then email it to Tunde") is None
+    assert plan_for("Send a WhatsApp message to my brother") is None
+    assert plan_for("Delete the old files in Downloads") is None
+    assert plan_for("What is going on in the world today") is None   # no tool fits
+    assert plan_for("Make a flyer. Make it blue. Add my phone number.") is None
+
+
+def test_a_refused_file_search_is_started_by_claw():
+    from claw.agent.executor import obvious_first_step
+    task = "Find every PDF in my Documents folder and list them by date"
+    a = obvious_first_step(task, fitting_tools(task, REG))
+    assert a.tool == "find_files" and a.args == {"extension": ".pdf", "newest_first": True, "folder": "Documents"}
+    assert obvious_first_step("Show me my photos", fitting_tools("Show me my photos", REG)) is None

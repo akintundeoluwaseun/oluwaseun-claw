@@ -105,7 +105,7 @@ def test_deleting_a_chat_removes_it_from_the_history(make_client, fake_server):
                             json.dumps(plan), finish("It was two pages long."),
                             json.dumps(plan), finish("Kept this one.")]
     c = make_client(settings_for(fake_server)).__enter__()
-    first = c.post("/tasks/run", json={"task": "Find the latest PDF in my Downloads"}).json()["id"]
+    first = c.post("/tasks/run", json={"task": "Look at the newest PDF in my Downloads"}).json()["id"]
     assert wait_done(c, first) == "completed"
     follow = c.post("/tasks/run", json={"task": "How long was it", "thread_id": first}).json()["id"]
     assert wait_done(c, follow) == "completed"
@@ -131,7 +131,7 @@ def test_deleting_a_chat_twice_says_there_is_no_such_chat(make_client, fake_serv
     # behaviour, wrong fixture for a test about deleting a finished chat.
     fake_server.replies += [json.dumps({**VALID_PLAN, "title": "Newest PDF summary"}), finish("Done.")]
     c = make_client(settings_for(fake_server)).__enter__()
-    task = c.post("/tasks/run", json={"task": "Find the latest PDF in my Downloads"}).json()["id"]
+    task = c.post("/tasks/run", json={"task": "Look at the newest PDF in my Downloads"}).json()["id"]
     assert wait_done(c, task) == "completed"
     assert c.delete(f"/chats/{task}").status_code == 200
     again = c.delete(f"/chats/{task}")

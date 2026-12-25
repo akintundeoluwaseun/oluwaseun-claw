@@ -55,6 +55,6 @@ def test_who_are_you_is_answered_without_the_brain(make_client, fake_server):
 def test_every_task_carries_the_identity(make_client, fake_server):
     fake_server.replies += [json.dumps(VALID_PLAN), finish("Done.")]
     c = make_client(settings_for(fake_server)).__enter__()
-    tid = c.post("/tasks/run", json={"task": "Find the latest PDF in my Downloads and summarize it"}).json()["id"]
+    tid = c.post("/tasks/run", json={"task": "Look at the newest PDF in my Downloads and summarize it"}).json()["id"]
     assert wait_done(c, tid) == "completed"
     assert any("You are S-CLAW" in json.dumps(r) and "Who you are" in json.dumps(r) for r in fake_server.requests)

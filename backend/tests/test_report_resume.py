@@ -36,7 +36,7 @@ def test_results_carry_the_report_and_an_interrupted_task_resumes(make_client, f
     import sqlite3
     fake_server.replies += [json.dumps(VALID_PLAN), finish("Done."), json.dumps(VALID_PLAN), finish("Carried on.")]
     c = make_client(settings_for(fake_server)).__enter__()
-    first = c.post("/tasks/run", json={"task": "Find the latest PDF in my Downloads and summarize it."}).json()["id"]
+    first = c.post("/tasks/run", json={"task": "Look at the newest PDF in my Downloads and summarize it."}).json()["id"]
     assert wait_done(c, first) == "completed"
     assert set(c.get(f"/tasks/{first}").json()["result"]["report"]) == {"completed", "unverified", "incomplete", "blocked"}
     assert c.post(f"/tasks/{first}/resume").status_code == 409            # a finished task is not resumed
@@ -53,4 +53,4 @@ def test_results_carry_the_report_and_an_interrupted_task_resumes(make_client, f
     assert wait_done(c, new) == "completed"
     t = c.get(f"/tasks/{new}").json()
     assert t["thread_id"] == first and "do NOT repeat" in t["task_text"] and "Created the folder 'Backup'" in t["task_text"]
-    assert t["task_text"].startswith("Find the latest PDF")
+    assert t["task_text"].startswith("Look at the newest PDF")

@@ -64,7 +64,9 @@ class ModelPlanStep(BaseModel):
     description: str = Field(min_length=3, max_length=400)
     capability: Capability
     risk: RiskLevel
-    expected_result: str = Field(min_length=3, max_length=400)
+    # Not asked for any more: nothing read it, and on a 2-core laptop the brain spent ~5 s per step
+    # writing it. Kept, optional, so older plans and replies still load.
+    expected_result: str = Field(default="", max_length=400)
 
 
 class ModelPlan(BaseModel):

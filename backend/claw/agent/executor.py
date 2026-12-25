@@ -79,9 +79,7 @@ INJECTION = re.compile(
 
 EXEC_PROMPT = """You are the action component of S-CLAW, an agent that operates a Windows computer for its user.
 You complete the user's task by calling ONE tool at a time and looking at its result before deciding the next step.
-
-Tools available (name, what it does, risk, argument schema):
-{tools}
+The tools you can use are listed at the end of these instructions.
 
 Rules:
 - Reply with JSON only: {{"thought": "...", "action": "tool", "tool": "<name>", "args": {{...}}}}
@@ -106,7 +104,11 @@ Rules:
      never a password, a code or a card number. Call recall before asking for something they
      have told you before.
    - compose_mail writes a mail and opens it; it does not send it. Say that plainly: an unsent draft
-  reported as sent is a lie the person will act on."""
+  reported as sent is a lie the person will act on.
+- Keep final_answer short: one to three plain sentences.{persona}
+
+Tools available (name, what it does, risk, argument schema):
+{tools}"""
 
 REPLAN_PROMPT = """Two steps in a row did not work. Look at what has happened so far, say briefly why it went wrong,
 and give a short new plan for the rest of the task (at most 6 steps). If the task cannot be done, say so in the plan.
@@ -303,7 +305,9 @@ _FITTING: list[tuple[str, tuple[str, ...]]] = [
     (r"\bnew folder\b|\bcreate (?:a )?folder\b", ("create_folder",)),
     (r"\bmove\b", ("move_file",)),
     (r"\brename\b", ("rename_file",)),
-    (r"\bfind\b.*\bfiles?\b|\ball \w+ files\b|\.pdf files\b", ("find_files", "list_folder")),
+    (r"\bfind\b.*\bfiles?\b|\ball \w+ files\b|\.pdf files\b"
+     r"|\b(?:find|list|show)\b.{0,30}\b(?:pdfs?|documents?|photos?|pictures?|videos?|images?|spreadsheets?|word files?)\b",
+     ("find_files", "list_folder")),
     (r"\b(?:read|open|total|summari[sz]e)\b.*\.(?:pdf|docx?|xlsx)\b|\binvoice\b", ("read_document_pages", "summarize_document")),
     (r"\bnotepad\b|\btype\b", ("launch_app", "type_text", "press_keys")),
     (r"\bsave (?:it|this|that)?\s*as\b.*\.txt\b|\btext file\b", ("write_text_file", "check_file")),
@@ -808,6 +812,20 @@ def obvious_first_step(task: str, fitting: list[str], steps: list[dict[str, Any]
         # brain gave up on the Notepad task without taking a single step).
         return ModelAction(thought="Claw opens the app you named.", action="tool", tool="launch_app",
                            args={"name": app.group(1).capitalize()})
+    kind = re.search(r"\b(?:find|list|show)\b.{0,30}?\b(pdfs?|word (?:files?|documents?)|spreadsheets?|excel files?)\b",
+                     task.split("\n")[0], re.I)
+    if kind and "find_files" in fitting:
+        # "Find every PDF in my Documents folder and list them by date": the Light brain said
+        # it could not, twice, with find_files in front of it (speed trial, 25 Dec). The search
+        # is read-only, so Claw starts it; the brain then only has to report what came back.
+        k = kind.group(1).lower()
+        ext = (".pdf" if k.startswith("pdf") else ".docx" if k.startswith("word") else
+               ".xlsx")  # one extension each: photos come in too many kinds to guess one
+        where = re.search(r"\b(documents|desktop|downloads|pictures|videos|music)\b", task.split("\n")[0], re.I)
+        args = {"extension": ext, "newest_first": True}
+        if where:
+            args["folder"] = where.group(1).capitalize()
+        return ModelAction(thought="Claw starts by finding the files.", action="tool", tool="find_files", args=args)
     m = _FILE_IN_TASK.search(task)
     if m and "read_document_pages" in fitting and m.group(0).lower().endswith(".pdf"):
         name = m.group(0).strip().split(" ")[-1]
@@ -1188,9 +1206,13 @@ async def run_agent(
                     # It matters most when `fitting` found nothing and the whole
                     # capability is sent: "find every PDF and list them by date"
                     # matched no pattern, so find_files sat seventh of twenty-one.
-                    content=EXEC_PROMPT.format(tools=tool_catalogue(
+                    # Order is speed: everything that is the same for every request (the rules, then
+                    # who S-CLAW is) comes first and the per-request part (the tools, the limits, what
+                    # is remembered) last, so llama-server reuses the first ~1000 tokens from its
+                    # cache instead of re-reading them - about 15 s per request on a 2-core laptop.
+                    content=EXEC_PROMPT.format(persona=persona.for_prompt(getattr(ctx, "data_dir", None)),
+                                               tools=tool_catalogue(
                         registry, {"__none__"} if fitting else capabilities, fitting, task=task))
-                    + persona.for_prompt(getattr(ctx, "data_dir", None))
                     + person_limits.for_prompt()
                     + remembered(ctx, task)),
         ChatMessage(role="user", content=f"Task:\n<<<\n{task}\n>>>\n\nSuggested plan (adjust if needed):\n{plan_text}{hint}"),
@@ -1248,7 +1270,12 @@ async def run_agent(
                 emit("pushed_back", {"step": step_no, "reason": why_now, "final_answer": final[:300]})
                 messages.append(ChatMessage(role="user", content=why_now))
                 continue
-            why = (premature_finish(final, steps, fitting, example_call(registry, fitting[0]) if fitting else "",
+            # Nothing done yet and Claw already knows the first step: take it now instead of
+            # arguing. Each pushback is a whole brain turn - 10-15 s on a 2-core laptop - and
+            # the speed trial (25 Dec) showed the Light brain refusing twice before Claw stepped in.
+            early = (obvious_first_step(task, fitting, steps)
+                     if not steps and forced_count < MAX_FORCED and not started_for_it else None)
+            why = None if early else (premature_finish(final, steps, fitting, example_call(registry, fitting[0]) if fitting else "",
                                     wants_save=bool(re.search(r"\bsave\b", task.split("\n")[0], re.I)), task=task)
                    or document_total_slip(final, ctx.memory.corpus())
                    if pushbacks < MAX_PUSHBACKS else None)
@@ -1262,7 +1289,7 @@ async def run_agent(
             stopped_short = (not steps or bool(_STILL_TO_DO.search(final))
                              or final.startswith("(The model finished without a summary")
                              or _unfinished_recipe(task, steps))
-            forced = obvious_first_step(task, fitting, steps) if forced_count < MAX_FORCED and stopped_short else None
+            forced = early or (obvious_first_step(task, fitting, steps) if forced_count < MAX_FORCED and stopped_short else None)
             if forced is None:
                 # Last line. The pushbacks are spent, Claw has no step of its own
                 # to take, and the brain is still describing work it never did.

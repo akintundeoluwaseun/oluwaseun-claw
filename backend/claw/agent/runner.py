@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from claw.agent import constraints, conversation, persona
-from claw.agent.executor import RunOutcome, run_agent
-from claw.agent.planner import PlanningFailed, make_plan
+from claw.agent.executor import RunOutcome, fitting_tools, run_agent
+from claw.agent.planner import PlanningFailed, make_plan, quick_plan
 from claw.agent.titles import clean_model_title, fallback_title
 from claw.logging_setup import log_event
 from claw.models.base import ChatMessage, ModelError
@@ -213,10 +213,15 @@ class TaskRunner:
                 ask_user=request_approval, recent_tasks=db.list_tasks, memory_store=db,
             )
             db.update_task(task_id, status="planning")
-            emit("model_call", {"provider": adapter.provider, "model": adapter.model, "purpose": "plan"})
             # Earlier messages of this chat are given as context, so "now save it as a PDF" works.
             request = f"{task_text}\n\n{context}" if context else task_text
-            plan = await make_plan(request, adapter, state.policy())
+            fit = fitting_tools(task_text, state.registry)
+            plan = quick_plan(task_text, fit, state.registry, state.policy())
+            if plan is not None:
+                emit("quick_plan", {"tools": fit})  # one plain job: no planning call (docs/SPEED.md)
+            else:
+                emit("model_call", {"provider": adapter.provider, "model": adapter.model, "purpose": "plan"})
+                plan = await make_plan(request, adapter, state.policy())
             if first_in_chat and thread_id and (title := clean_model_title(plan.title)):
                 db.set_thread_title(thread_id, title)
             plan_json = plan.model_dump(mode="json")

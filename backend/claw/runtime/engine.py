@@ -102,6 +102,22 @@ def _free_port() -> int:
         return s.getsockname()[1]
 
 
+def engine_speed_args(hw) -> list[str]:
+    """How the engine uses the processor and memory. Measured on a 2-core, no-GPU machine
+    (docs/SPEED.md): these are what decide whether a weak laptop waits seconds or minutes.
+
+    - one thread per real core, for reading the prompt (-tb) and writing the answer (-t);
+    - below-normal priority, so the mouse and the window stay smooth while it thinks;
+    - a bounded prompt cache in memory (--cache-ram): S-CLAW's long instructions are read once
+      and then reused across requests instead of being re-read every time. llama.cpp's default
+      is 8 GB, which on an 8 GB laptop could push everything else into swap.
+    """
+    threads = worker_threads(hw.cpu_cores, getattr(hw, "physical_cores", None))
+    free = hw.available_ram_gb or 4
+    cache_mb = 2048 if free >= 8 else 1024 if free >= 4 else 512
+    return ["-t", str(threads), "-tb", str(threads), "--prio", "-1", "--cache-ram", str(cache_mb)]
+
+
 @dataclass
 class EngineStatus:
     state: str = "stopped"  # stopped | starting | ready | failed
@@ -168,7 +184,7 @@ class LlamaServer:
         args = [
             str(self.binary), "-m", str(model_path),
             "--host", "127.0.0.1", "--port", str(self.port), "--api-key", self.api_key,
-            "-c", str(self.ctx_size), "-t", str(worker_threads(hw.cpu_cores)),
+            "-c", str(self.ctx_size), *engine_speed_args(hw),
             "--jinja", "--no-webui", "--parallel", "1",
         ]
         if mmproj_path:

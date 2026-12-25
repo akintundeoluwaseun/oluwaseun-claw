@@ -86,7 +86,9 @@ def test_a_refusing_brain_gets_the_first_read_done_for_it(make_client, fake_serv
     wait_done(c, tid)
     events = c.get(f"/tasks/{tid}/events").json()["events"]
     kinds = [e["kind"] for e in events]
-    assert kinds.count("pushed_back") == 2 and "started_for_brain" in kinds
+    # Since the speed work (25 Dec) Claw takes the obvious first read at the FIRST refusal instead
+    # of arguing twice: each pushback was a whole brain turn, 10-15 s on a 2-core laptop.
+    assert kinds.count("pushed_back") == 0 and "started_for_brain" in kinds
     assert any(e["kind"] == "requested" and e["data"]["tool"] == "read_document_pages" for e in events)
 
 

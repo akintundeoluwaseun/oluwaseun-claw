@@ -6,10 +6,13 @@ requires one: the default and tested path is a server on this computer.
 
 from __future__ import annotations
 
+import logging
 import re
 from typing import Any
 
 import httpx
+
+from claw.logging_setup import log_event
 
 from claw.models.base import (
     ChatMessage,
@@ -103,6 +106,7 @@ class OpenAICompatAdapter(ModelAdapter):
             body["response_format"] = {"type": "json_object", "schema": json_schema}
         data = await self._request("POST", route(self.base_url, "chat/completions"),
                                    json=body, timeout=self.timeout_s)
+        _log_timings(data)
         try:
             content = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError) as exc:
@@ -176,3 +180,20 @@ class OpenAICompatAdapter(ModelAdapter):
         if not isinstance(data, dict):
             raise ModelResponseError("The model server returned an unexpected reply.")
         return data
+
+
+log = logging.getLogger("claw.model")
+
+
+def _log_timings(data: Any) -> None:
+    """llama-server says how long it spent reading the prompt and writing the answer, and how much of
+    the prompt it reused from its cache. Logged per call: it is how slowness on a weak laptop is found."""
+    t = data.get("timings") if isinstance(data, dict) else None
+    if not isinstance(t, dict):
+        return
+    try:
+        log_event(log, "model timings", prompt_tokens=t.get("prompt_n"), cached_tokens=t.get("cache_n"),
+                  prompt_s=round((t.get("prompt_ms") or 0) / 1000, 2), reply_tokens=t.get("predicted_n"),
+                  reply_s=round((t.get("predicted_ms") or 0) / 1000, 2))
+    except Exception:  # noqa: BLE001 - logging must never fail a call
+        pass

@@ -66,8 +66,9 @@ def test_a_request_naming_two_jobs_brings_both_to_the_top():
 
 def test_the_case_the_keyword_matcher_misses():
     # fitting_tools has no pattern for this, so the whole capability is sent and
-    # the order is all the brain has to go on.
-    task = "Find every PDF in my Documents folder and list them by date"
+    # the order is all the brain has to go on. ("Find every PDF ... by date", the
+    # earlier example, is routed to find_files since the speed work of 25 Dec.)
+    task = "Locate PDF documents in Documents, newest first"
     assert fitting_tools(task, REG) == [], "this test is about the case with no curated match"
     order = detailed(tool_catalogue(REG, {"files"}, task=task))
     assert "find_files" in order[:3], order[:5]
