@@ -1,0 +1,20 @@
+[1/10] Open Microsoft Edge.
+    -> completed in 201.9s; steps: launch_app=failed, launch_app=failed, is_program_running=verified, launch_app=failed
+[2/10] Open File Explorer.
+    -> completed in 36.4s; steps: launch_app=verified
+[3/10] Open Task Manager.
+    -> completed in 68.0s; steps: press_keys=rejected, press_keys=rejected, launch_app=verified
+[4/10] Open Windows Settings.
+    -> completed in 27.3s; steps: list_windows=verified, launch_app=verified
+[5/10] Open Notepad, then open Paint, then switch back to Notepad.
+    -> completed in 51.4s; steps: launch_app=verified, launch_app=verified, focus_window=verified
+[6/10] Open Calculator and work out 1250 divided by 5, and tell me the result.
+    -> completed in 79.9s; steps: launch_app=verified, type_text=done_unverified, look_at_window=verified, click_control=verified
+[7/10] Open Calculator and work out 19 plus 23, and tell me the result.
+    -> completed in 62.0s; steps: launch_app=verified, type_text=done_unverified, look_at_window=verified, click_control=verified
+[8/10] What windows are open right now?
+    -> completed in 21.4s; steps: list_windows=verified
+[9/10] Close Paint.
+    -> completed in 69.6s; steps: focus_window=verified, click_control=failed, look_at_window=verified, click_control=verified
+[10/10] Open Chrome and go to google.com.
+    -> failed in 96.7s; steps: launch_app=verified, type_into=rejected, type_into=rejected, type_into=rejected, type_into=rejected, type_into=rejected, type_into=rejected, type_into=rejected; error: 3 steps failed in a row, so the task stopped.
