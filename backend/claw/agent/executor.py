@@ -153,6 +153,17 @@ ACTION_SCHEMA = ModelAction.model_json_schema()
 ACTION_SCHEMA["properties"]["thought"]["maxLength"] = 200
 
 
+def one_tool_schema(spec) -> dict[str, Any]:
+    """The first reply when exactly one tool fits: only its arguments, in that tool's own shape.
+
+    Claw fills in "action" and "tool" itself, so the brain writes neither, nor a thought - about
+    35 fewer tokens, ~3.5 s on 2 cores - and the grammar keeps the arguments valid, so a wrong
+    one can no longer cost a turn. 116 of 119 tools' schemas compile to a llama.cpp grammar; for
+    the others the engine answers 400 and the general schema is used instead.
+    """
+    return {"type": "object", "properties": {"args": spec.args_model.model_json_schema()}, "required": ["args"]}
+
+
 def first_step_schema(tools: list[str]) -> dict[str, Any]:
     """The first reply, when the tools for the job are known: a call to one of them, nothing else.
 
@@ -1351,8 +1362,14 @@ async def run_agent(
 
     for step_no in range(1, limits.max_steps + 1):
         must_act = (fitting and not steps and step_no == 1 and not person_limits.answer_only)
-        action = await _next_action(adapter, messages, emit, step_no, window_tokens,
-                                    first_step_schema(fitting) if must_act else None)
+        only = registry.get(fitting[0]) if must_act and len(fitting) == 1 else None
+        if only is not None:
+            action = await _next_action(adapter, messages, emit, step_no, window_tokens, one_tool_schema(only),
+                                        implied={"action": "tool", "tool": only.name, "thought": ""},
+                                        fallback=first_step_schema(fitting))
+        else:
+            action = await _next_action(adapter, messages, emit, step_no, window_tokens,
+                                        first_step_schema(fitting) if must_act else None)
         if action is None:
             return outcome("failed", error="The model did not give a usable next action.")
         messages.append(ChatMessage(role="assistant", content=action.model_dump_json()))
@@ -1583,7 +1600,9 @@ async def _replan(adapter: ModelAdapter, messages: list[ChatMessage], emit: Emit
 
 
 async def _next_action(adapter: ModelAdapter, messages: list[ChatMessage], emit: EmitFn, step_no: int,
-                       window_tokens: int = DEFAULT_CONTEXT_TOKENS, schema: dict[str, Any] | None = None) -> ModelAction | None:
+                       window_tokens: int = DEFAULT_CONTEXT_TOKENS, schema: dict[str, Any] | None = None,
+                       implied: dict[str, Any] | None = None,
+                       fallback: dict[str, Any] | None = None) -> ModelAction | None:
     fitted = fit_context(messages, window_tokens)
     sent, dropped, over = fitted.messages, fitted.dropped, fitted.over_tokens
     if dropped:
@@ -1604,10 +1623,23 @@ async def _next_action(adapter: ModelAdapter, messages: list[ChatMessage], emit:
         except ModelResponseError as exc:
             emit("model_reply_rejected", {"step": step_no, "problem": exc.message})
             continue
-        except ModelError:
-            raise
+        except ModelError as exc:
+            if implied is None or "(400)" not in exc.message:
+                raise
+            # The engine could not turn this tool's argument shape into a grammar: ask the
+            # general way instead (save_links, save_report and make_presentation, 25 Dec).
+            log_event(log, "one-tool grammar refused; general schema used", step=step_no)
+            schema, implied = fallback, None
+            try:
+                raw = await adapter.chat(sent, json_schema=schema or ACTION_SCHEMA)
+            except ModelResponseError as exc2:
+                emit("model_reply_rejected", {"step": step_no, "problem": exc2.message})
+                continue
         try:
-            action = ModelAction.model_validate(jsonfix.loads(raw))
+            data = jsonfix.loads(raw)
+            if implied is not None and isinstance(data, dict):
+                data = {**implied, "args": data.get("args") or {}}
+            action = ModelAction.model_validate(data)
             if action.action == "tool" and not action.tool:
                 raise ValueError("action 'tool' needs a tool name")
             return action
