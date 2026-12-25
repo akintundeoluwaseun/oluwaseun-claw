@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — name bar on a video
+
+- add_lower_third: an animated name and role bar on an existing video. Sound is kept and the original is untouched. The name is read back with OCR from the bar itself.
+
 ## Unreleased — speed on budget laptops (docs/SPEED.md)
 
 - **Brain threads and memory:**

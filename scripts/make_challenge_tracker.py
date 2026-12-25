@@ -91,6 +91,7 @@ STATUS = {
     "13.09": ("BUILT", "pivot_table by customer segment"),
     "13.15": ("BUILT", "reconcile_tables between two supplier lists"),
     "3.01": ("BUILT", "make_motion_video style=logo: logo reveal MP4, built-in maker (After Effects not used for this style)"),
+    "2.06": ("BUILT", "add_lower_third: an animated name bar on an existing video, sound kept, name read back by OCR"),
     "3.11": ("BUILT", "make_motion_video style=lower_third: see-through .mov name bar, reusable with any name/role"),
     # 13. Accounting
     "13.11": ("PASSED", "remove_duplicates - same check as benchmark data-dedupe (7.02)"),

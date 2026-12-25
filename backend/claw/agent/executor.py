@@ -346,6 +346,8 @@ _FITTING: list[tuple[str, tuple[str, ...]]] = [
     (r"\b(?:make|create|produce|render|design|build|do)\b.{0,60}\b(?:videos?|animations?|animated|mp4|promo clip)\b"
      r"|\bmotion graphics?\b|\bafter ?effects\b|\blogo (?:reveal|animation|intro)|\banimate\b.{0,30}\blogo\b|\blower[ -]?thirds?\b|\bname bar\b",
      ("make_motion_video",)),
+    (r"\b(?:add|put|place)\b.{0,50}\b(?:lower[ -]?thirds?|name bar|name tag|name and (?:title|role))\b.{0,60}"
+     r"\b(?:video|clip|recording|\.mp4|\.mov|interview)\b", ("add_lower_third",)),
     (r"\b(?:several|multiple|many|different|all (?:the )?)\s*(?:social[- ]media )?sizes\b|\bcampaign\b|\bresize(?:d)? for\b",
      ("make_campaign",)),
     (r"\bflyers?\b|\bposters?\b|\bbanners?\b|\badverts?\b|promotional", ("make_flyer",)),

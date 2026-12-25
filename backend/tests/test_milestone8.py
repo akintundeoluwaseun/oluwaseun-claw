@@ -90,3 +90,35 @@ def test_requests_reach_the_right_tool():
     assert fitting_tools("Animate our logo", reg) == ["make_motion_video"]
     assert fitting_tools("Make a lower third for Adaeze, Head of Sales", reg) == ["make_motion_video"]
     assert "make_campaign" in fitting_tools("Make our sale poster in all the social media sizes", reg)
+
+
+async def test_lower_third_on_an_existing_video_keeps_length_and_original(tool_ctx):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+    from challenge_bench import _make_test_video
+    folder = Path(tool_ctx.settings.permissions.authorized_folders[0])
+    src = folder / "interview.mp4"
+    _make_test_video(src, seconds=4)
+    before = src.read_bytes()
+    r = await call(tool_ctx, "add_lower_third", path=str(src), name="Adaeze Okafor", role="Head of Sales", start_s=0.5, seconds=3)
+    out = folder / "interview with name.mp4"
+    assert r.ok and out.is_file(), r.summary
+    assert src.read_bytes() == before and abs(r.data["seconds"] - 4) <= 1 and (r.data["width"], r.data["height"]) == (640, 360)
+    if r.data["name_seen"] is not None:
+        assert r.data["name_seen"] >= 0.6 and r.verified
+
+
+async def test_lower_third_refuses_a_start_after_the_end(tool_ctx):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+    from challenge_bench import _make_test_video
+    folder = Path(tool_ctx.settings.permissions.authorized_folders[0])
+    _make_test_video(folder / "short.mp4", seconds=2)
+    with pytest.raises(ToolError, match="only"):
+        await call(tool_ctx, "add_lower_third", path=str(folder / "short.mp4"), name="A B", start_s=10)
+
+
+def test_add_lower_third_is_offered_for_a_video():
+    from claw.agent.executor import fitting_tools
+    from claw.tools.registry import build_registry
+    assert "add_lower_third" in fitting_tools("Add a lower third with my name and role to interview.mp4", build_registry())

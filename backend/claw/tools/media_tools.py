@@ -134,6 +134,79 @@ async def reformat_video(args: ReformatArgs, ctx: ToolContext) -> ToolResult:
                       {"path": str(out), **info}, verified=ok)
 
 
+# ---------- add_lower_third (2.06) ----------
+class LowerThirdArgs(ToolArgs):
+    path: str = Field(min_length=1, max_length=500, description="The video")
+    name: str = Field(min_length=1, max_length=60)
+    role: str = Field(default="", max_length=80, description="Job title or a short line under the name")
+    start_s: float = Field(default=1.0, ge=0, le=3600, description="When the bar comes in (seconds)")
+    seconds: float = Field(default=5.0, ge=2, le=60, description="How long it stays")
+    accent: str = Field(default="#3cc2aa", pattern=r"^#?[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$")
+
+
+def _overlay(src: Path, out: Path, a: "LowerThirdArgs") -> tuple[dict, object]:
+    import av  # noqa: PLC0415
+
+    from claw.integrations import motion as mo  # noqa: PLC0415
+
+    grab, check_t = None, a.start_s + a.seconds * 0.55
+    with av.open(str(src)) as inp, av.open(str(out), "w") as outp:
+        vin = inp.streams.video[0]
+        ain = inp.streams.audio[0] if inp.streams.audio else None
+        W, H = vin.codec_context.width - vin.codec_context.width % 2, vin.codec_context.height - vin.codec_context.height % 2
+        spec = mo.MotionSpec(a.name, a.role, size=(W, H), seconds=a.seconds, style="lower_third", transparent=True,
+                             accent="#" + a.accent.lstrip("#"))
+        vout = outp.add_stream("libx264", rate=vin.average_rate or 30)
+        vout.width, vout.height, vout.pix_fmt = W, H, "yuv420p"
+        vout.options = {"crf": "20", "preset": "veryfast"}
+        aout = outp.add_stream("aac", rate=ain.codec_context.sample_rate or 44100) if ain is not None else None
+        for packet in inp.demux(*([vin] + ([ain] if ain is not None else []))):
+            for frame in packet.decode():
+                if packet.stream.type == "video":
+                    img = frame.to_image().convert("RGBA").crop((0, 0, W, H))
+                    t = float(frame.time or 0) - a.start_s
+                    if 0 <= t <= a.seconds:
+                        img.alpha_composite(mo.lower_third_frame(spec, t))
+                    img = img.convert("RGB")
+                    if grab is None and float(frame.time or 0) >= check_t:
+                        # Only the bar itself, found from its own see-through layer: OCR reads
+                        # nothing on a whole frame where the bar is small (640x360 test video).
+                        box = mo.lower_third_frame(spec, max(0.0, t)).getchannel("A").getbbox()
+                        grab = img.crop(box) if box else img
+                    for p in vout.encode(av.VideoFrame.from_image(img)):
+                        outp.mux(p)
+                elif aout is not None:
+                    frame.pts = None
+                    for p in aout.encode(frame):
+                        outp.mux(p)
+        for p in vout.encode():
+            outp.mux(p)
+        if aout is not None:
+            for p in aout.encode():
+                outp.mux(p)
+    return _probe(out), grab
+
+
+async def add_lower_third(args: LowerThirdArgs, ctx: ToolContext) -> ToolResult:
+    from claw.tools.image_tools import _ocr_words, _title_seen  # noqa: PLC0415
+
+    src = _input(ctx, args.path, VIDEO)
+    before = await asyncio.to_thread(_probe, src)
+    if args.start_s >= before["seconds"]:
+        raise ToolError(f"{src.name} is only {before['seconds']} s long; the name bar would start after it ends.")
+    out = _out(ctx, src, "with name", ".mp4")
+    info, grab = await asyncio.to_thread(_overlay, src, out, args)
+    ran, text = await asyncio.to_thread(_ocr_words, grab) if grab is not None else (False, "")
+    seen = _title_seen(args.name, text) if ran else None
+    ok = (abs(info["seconds"] - before["seconds"]) <= 1.0 and info["audio"] == before["audio"]
+          and (seen is None or seen >= 0.6))
+    check = f"OCR read {round(seen * 100)}% of the name in the video" if seen is not None else "name not checked (OCR not available)"
+    ctx.memory.outputs.append({"path": str(out), "kind": "video", "verified": ok, "note": "" if ok else check})
+    return ToolResult(True, f"Saved {out.name}: '{args.name}' slides in at {args.start_s:g} s for {args.seconds:g} s; "
+                            f"{info['seconds']} s{', sound kept' if info['audio'] else ''}; {check}. The original is untouched.",
+                      {"path": str(out), **info, "name_seen": seen}, verified=ok)
+
+
 # ---------- find_black_frames ----------
 class BlackArgs(ToolArgs):
     path: str = Field(min_length=1, max_length=500)
@@ -298,6 +371,8 @@ async def normalize_audio(args: LoudArgs, ctx: ToolContext) -> ToolResult:
 def register_media_tools(reg: ToolRegistry) -> None:
     D, W, R = Capability.DOCUMENTS, RiskLevel.LOCAL_WRITE, RiskLevel.READ_ONLY
     reg.register(ToolSpec("reformat_video", "Make a 9:16, 1:1, 4:5 or 16:9 version of a video.", D, W, ReformatArgs, reformat_video))
+    reg.register(ToolSpec("add_lower_third", "Put an animated name bar (name and role) on a video.", D, W,
+                          LowerThirdArgs, add_lower_third))
     reg.register(ToolSpec("find_black_frames", "Find where a video goes black.", D, R, BlackArgs, find_black_frames))
     reg.register(ToolSpec("cut_silence", "Remove silent gaps from a recording.", D, W, SilenceArgs, cut_silence))
     reg.register(ToolSpec("normalize_audio", "Make several recordings equally loud.", D, W, LoudArgs, normalize_audio))
