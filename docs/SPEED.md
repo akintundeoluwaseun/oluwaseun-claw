@@ -15,6 +15,9 @@ Wall time per request, including approvals and checks. ✗ means the request did
 | + first reply must call a fitting tool | 15 s | 51 s | 36 s | 45 s | 38 s |
 | + Claw writes the answer, tool names cached, engine primed | 14 s | 30 s | 20 s | 27 s | 29 s |
 | + file list written by Claw, compact cache | 14 s | **15 s** | **18 s** | **24 s** | **27 s** |
+| **Final, after the accuracy fixes below** | 14 s | **15 s** | **20 s** | **30 s** | **29 s** |
+
+In the final trial, all 9 requests were done correctly. That includes the invoice total (36 s), the fee on page 2 of a contract (41 s) and the two-step copy (72 s), all of which go through a plan again.
 
 Talk replies now stream into the window as they are written. The first words appear in about 2 s instead of after the whole reply.
 
