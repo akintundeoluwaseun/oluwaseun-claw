@@ -120,8 +120,14 @@ def recommended(hw: Hardware) -> CatalogEntry:
     Anyone can still choose it.
     """
     choosable = [e for e in CATALOG if e.recommendable]
+    # Two real cores and no graphics card (a budget laptop): measured 25 Dec, the Standard brain
+    # took 30-60 s per request there and the Light brain 15-27 s, both finishing every request of
+    # the speed trial. Speed is what such a laptop needs first, so Light is offered; anyone can
+    # still choose Standard.
+    weak_cpu = not hw.gpu_vram_gb and (getattr(hw, "physical_cores", None) or hw.cpu_cores) <= 2
     fitting = [e for e in choosable if fits(e, hw)
-               and not (e.min_vram_gb >= 8 and (hw.gpu_vram_gb or 0) < e.min_vram_gb and (hw.total_ram_gb or 0) < 32)]
+               and not (e.min_vram_gb >= 8 and (hw.gpu_vram_gb or 0) < e.min_vram_gb and (hw.total_ram_gb or 0) < 32)
+               and not (weak_cpu and e.min_ram_gb > 4)]
     if fitting:
         return max(fitting, key=lambda e: e.min_ram_gb)
     return min(choosable, key=lambda e: e.min_ram_gb)

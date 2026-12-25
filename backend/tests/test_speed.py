@@ -113,3 +113,13 @@ def test_a_talk_reply_streams_word_by_word(fake_server):
     text = asyncio.run(a.chat_stream([ChatMessage(role="user", content="hi")], seen.append))
     assert text.strip() == "RAM is short-term memory and storage keeps files"
     assert len(seen) == 8 and seen[0] == "RAM "  # one call per word
+
+
+def test_a_two_core_laptop_is_offered_the_light_brain():
+    from claw.models.hardware import Hardware
+    from claw.runtime.catalog import recommended
+    weak = Hardware(total_ram_gb=8, available_ram_gb=6, cpu_cores=2, gpu_name=None, gpu_vram_gb=None, physical_cores=2)
+    ht = Hardware(total_ram_gb=8, available_ram_gb=6, cpu_cores=4, gpu_name=None, gpu_vram_gb=None, physical_cores=2)
+    quad = Hardware(total_ram_gb=8, available_ram_gb=6, cpu_cores=8, gpu_name=None, gpu_vram_gb=None, physical_cores=4)
+    assert recommended(weak).id == "qwen3-vl-2b" and recommended(ht).id == "qwen3-vl-2b"
+    assert recommended(quad).id == "qwen3-vl-4b"

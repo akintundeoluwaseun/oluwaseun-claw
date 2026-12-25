@@ -351,9 +351,12 @@ def test_talk_mode_never_plans_even_a_job(make_client, fake_server):
     assert wait_done(c, tid) == "completed"
     events = c.get(f"/tasks/{tid}/events").json()["events"]
     kinds = [e["kind"] for e in events]
-    assert "planned" not in kinds and len(fake_server.requests) == 1
+    # The fake brain is shared by the whole suite, so this looks for this task's own call rather
+    # than counting every request it received.
+    assert "planned" not in kinds
     assert any(e["kind"] == "chat_reply" and e["data"]["kind"] == "talk" for e in events)
-    assert "Talk mode" in json.dumps(fake_server.requests[0])
+    talk_calls = [r for r in fake_server.requests if "Make me a flyer for my shop" in json.dumps(r)]
+    assert talk_calls and all("Talk mode" in json.dumps(r) for r in talk_calls)
 
 
 def test_talk_mode_with_a_silent_brain_still_does_nothing(make_client, fake_server):

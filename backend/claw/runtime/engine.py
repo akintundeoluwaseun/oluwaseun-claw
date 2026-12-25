@@ -204,7 +204,10 @@ class LlamaServer:
             "--jinja", "--no-webui", "--parallel", "1",
         ]
         if mmproj_path:
-            args += ["--mmproj", str(mmproj_path)]
+            # A full-HD screenshot is ~2,000 tokens to the seeing brain: measured on 2 cores,
+            # 153 s to describe one. Capped at 512 it took 25 s and still read the heading and
+            # the buttons. With a graphics card the cap is looser, for small print.
+            args += ["--mmproj", str(mmproj_path), "--image-max-tokens", "1024" if hw.gpu_vram_gb else "512"]
         self._tail.clear()
         self.status = EngineStatus("starting", "Loading Claw's brain…", model_id, time.time(), self.status.restarts)
         log_event(log, "engine starting", model=model_id, port=self.port, need_gb=need)
