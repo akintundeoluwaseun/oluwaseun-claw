@@ -57,6 +57,18 @@ Other measurements:
 
 Speed numbers in this workspace vary by up to ±40% from run to run: llama-bench itself gave 51 ± 22 tokens/s for reading on a later run. So compare stages run close together, not runs hours apart.
 
+## Accuracy check, and what was taken back
+
+The Windows benchmark of build 58 (Standard brain, all 29 challenges) scored **64.1, with 10 FAILs**, against 92.1 with 0 FAILs for build 46. Several speed shortcuts had cost accuracy:
+- **The one-tool grammar.** When only one tool fits, the brain was allowed to write only that tool's arguments. It filled every optional field it was offered: four date filters on "which file is biggest", and the folder above the one asked for. **Taken out.**
+- **No planning call.** Skipping the planning call also skipped it for requests with two jobs ("read the invoices *and make* a spreadsheet"), document questions, and requests that drive another app. Without a plan, the brain guessed paths and claimed files it never made. **Now only** a plain one-job request whose tools make or find something by themselves skips the plan.
+- **Forcing the first reply to a fitting tool.** This applied even when a plan was made, and "organise by type" sent it to launch_app ("type" was read as typing). **Now only** applies to plain one-job requests, and "by type" is no longer typing.
+- **The tool-name list wording.** It invited the brain to call any tool. It is worded as before.
+- **Claw listing the files it found.** Claw also did this when nothing was found, where a wrong filter is the usual cause. **Now only** when files were found.
+- **A folder named in the request now wins** over a parent folder the brain guessed.
+
+A new benchmark run checks these fixes. The timings in the tables above were all measured before the fixes. A trial after the fixes gave the same times for one-job requests: find PDFs 20 s, spreadsheet 18 s, flyer 24 s. Document questions are planned again: the invoice total took 29 s and the page-2 fee 38 s, both correct.
+
 ## The window itself
 
 These were measured in the real app (Electron on a virtual screen, no graphics card), as total processor time of its processes:
