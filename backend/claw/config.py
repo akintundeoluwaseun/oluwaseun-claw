@@ -316,6 +316,11 @@ class DesktopSettings(BaseModel):
     #: read it; dismissing it is permanent, because a tour you cannot turn off
     #: stops being a tour and becomes an advert.
     show_tips: bool = True
+    #: Visible hands: Claw moves the real mouse, opens apps through the Start menu and types where
+    #: you can watch, instead of pressing controls out of sight. Off = the quiet, faster way.
+    visible_control: bool = True
+    #: The key that takes control back at once while Claw is working (registered only then).
+    stop_key: str = Field(default="F9", pattern=r"^F([1-9]|1[0-2])$|^Pause$|^Escape$")
 
 
 class DocumentSettings(BaseModel):

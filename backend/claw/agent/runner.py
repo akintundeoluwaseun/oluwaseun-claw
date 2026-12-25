@@ -77,6 +77,7 @@ class TaskRunner:
     def cancel(self, task_id: str) -> bool:
         if not self.busy or self.current_id != task_id:
             return False
+        self.state.desktop.stop_now()  # a glide or a typing run in progress ends at once
         for appr in list(self.approvals.values()):
             if appr.task_id == task_id and not appr.future.done():
                 appr.future.set_result(False)
@@ -218,6 +219,7 @@ class TaskRunner:
             return
         state.browser.reset_task_state()
         state.desktop.reset_task_state()
+        state.desktop.driver.visible = bool(settings.desktop.visible_control)
         try:
             adapter = await state.think_adapter()
             ctx = ToolContext(

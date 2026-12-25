@@ -11,7 +11,10 @@ docs/DESKTOP.md before relying on it.
 from __future__ import annotations
 
 import ctypes
+import math
 import os
+import threading
+import time
 from ctypes import wintypes
 
 from claw.computer.driver import ControlInfo, DesktopDriver, DesktopUnavailable, WindowInfo
@@ -57,6 +60,56 @@ class WindowsUIADriver(DesktopDriver):
     def __init__(self):
         self._desktop = None
         self._elements: list = []
+        self.visible = True
+        self.halt = threading.Event()
+
+    # ---------- visible hands ----------
+    def _stopped(self) -> None:
+        if self.halt.is_set():
+            raise DesktopUnavailable("You took back control (stop key), so Claw stopped.")
+
+    def _glide(self, x: int, y: int) -> None:
+        """Move the real pointer to (x, y) the way a hand does: quick, eased, a slight curve -
+        so the person can follow it - checking the stop key on every step."""
+        pt = wintypes.POINT()
+        _user32.GetCursorPos(ctypes.byref(pt))
+        x0, y0 = pt.x, pt.y
+        dist = math.hypot(x - x0, y - y0)
+        steps = max(8, min(40, int(dist / 25)))
+        bend = min(60.0, dist * 0.08)
+        for i in range(1, steps + 1):
+            self._stopped()
+            t = i / steps
+            e = t * t * (3 - 2 * t)  # ease in and out
+            off = math.sin(math.pi * t) * bend
+            nx = x0 + (x - x0) * e + (-(y - y0) / dist * off if dist else 0)
+            ny = y0 + (y - y0) * e + ((x - x0) / dist * off if dist else 0)
+            _user32.SetCursorPos(int(nx), int(ny))
+            time.sleep(0.012)
+        _user32.SetCursorPos(int(x), int(y))
+
+    def _hand_click(self, x: int, y: int) -> None:
+        from pywinauto import mouse  # noqa: PLC0415
+
+        self._glide(x, y)
+        time.sleep(0.06)
+        self._stopped()
+        mouse.click(button="left", coords=(int(x), int(y)))
+
+    def launch_visible(self, name: str) -> bool:
+        """Start menu, type the app's name, Enter - on screen, as a person would."""
+        from pywinauto.keyboard import send_keys  # noqa: PLC0415
+
+        self._check()
+        self._stopped()
+        send_keys("{VK_LWIN}")
+        time.sleep(0.9)
+        self._stopped()
+        send_keys("".join(_ESCAPE.get(c, c) for c in name), with_spaces=True, pause=0.05)
+        time.sleep(1.2)
+        self._stopped()
+        send_keys("{ENTER}")
+        return True
 
     # Everything below runs on the single desktop worker thread.
     def _d(self):
@@ -195,6 +248,17 @@ class WindowsUIADriver(DesktopDriver):
         self._check()
         el = self._el(index)
         role = el.element_info.control_type
+        if self.visible:
+            # Visible hands: the mouse goes to the control and clicks it, where the person can see.
+            try:
+                r = el.rectangle()
+                if r.right > r.left and r.bottom > r.top:
+                    self._hand_click((r.left + r.right) // 2, (r.top + r.bottom) // 2)
+                    return
+            except DesktopUnavailable:
+                raise
+            except Exception:  # noqa: BLE001 - no position on screen: press it the quiet way
+                pass
         for action in ("invoke", "toggle", "select", "expand"):
             if role in ("CheckBox", "RadioButton") and action == "invoke":
                 continue
@@ -211,6 +275,20 @@ class WindowsUIADriver(DesktopDriver):
     def set_text(self, index: int, text: str) -> None:
         self._check()
         el = self._el(index)
+        if self.visible:
+            try:
+                r = el.rectangle()
+                if r.right > r.left and r.bottom > r.top:
+                    from pywinauto.keyboard import send_keys  # noqa: PLC0415
+
+                    self._hand_click((r.left + r.right) // 2, (r.top + r.bottom) // 2)
+                    send_keys("^a")
+                    self.type_keys(text)
+                    return
+            except DesktopUnavailable:
+                raise
+            except Exception:  # noqa: BLE001
+                pass
         try:
             el.set_edit_text(text)
             return
@@ -223,8 +301,13 @@ class WindowsUIADriver(DesktopDriver):
         self._check()
         from pywinauto.keyboard import send_keys  # noqa: PLC0415
 
-        escaped = "".join(_ESCAPE.get(c, c) for c in text)
-        send_keys(escaped, with_spaces=True, with_tabs=True, with_newlines=True, pause=0.01)
+        # Visible hands type at a pace the eye can follow, in short runs so the stop key is heard.
+        # Runs are cut on the person's characters, never inside an escape like {+}.
+        pause = 0.03 if self.visible else 0.01
+        for i in range(0, len(text), 24):
+            self._stopped()
+            chunk = "".join(_ESCAPE.get(c, c) for c in text[i:i + 24])
+            send_keys(chunk, with_spaces=True, with_tabs=True, with_newlines=True, pause=pause)
 
     def focused_text(self) -> str | None:
         """UI Automation's focused element, read the way FlaUI/pywinauto do: ValuePattern, then
@@ -281,6 +364,9 @@ class WindowsUIADriver(DesktopDriver):
 
     def click_at(self, x: int, y: int) -> None:
         self._check()
+        if self.visible:
+            self._hand_click(x, y)
+            return
         from pywinauto import mouse  # noqa: PLC0415
 
         mouse.click(button="left", coords=(int(x), int(y)))

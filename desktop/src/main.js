@@ -734,6 +734,7 @@ app.whenReady().then(async () => {
   });
   watcher = new AgentWatcher(() => backend, {
     onChange: (status) => {
+      syncStopKey(status);
       broadcast('claw:agent-status', status);
       refreshTray(status);
       updateAwake();
@@ -835,6 +836,27 @@ function registerPushToTalk(accelerator) {
     }, 400);
   });
   if (!ok) console.warn(`Could not register the push-to-talk shortcut ${accelerator}.`);
+}
+
+// The stop key (F9 by default): while Claw is working - moving your mouse, typing - one key takes
+// control back. Registered only while a task runs, so F9 belongs to your other apps the rest of the time.
+let stopKeyOn = null;
+function syncStopKey(status) {
+  const want = status && status.taskId ? String((desktop && desktop.stop_key) || 'F9') : null;
+  if (want === stopKeyOn) return;
+  if (stopKeyOn) globalShortcut.unregister(stopKeyOn);
+  stopKeyOn = null;
+  if (!want) return;
+  if (globalShortcut.register(want, async () => {
+    const s = watcher && watcher.status;
+    if (!s || !s.taskId) return;
+    await stopCurrent();
+    notify('You have control again', `You pressed ${want}. Claw stopped and let go of the mouse and keyboard.`);
+  })) {
+    stopKeyOn = want;
+  } else {
+    console.warn('Could not register the stop key', want);
+  }
 }
 
 app.on('will-quit', () => globalShortcut.unregisterAll());

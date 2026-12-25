@@ -859,7 +859,7 @@ function renderRun(body) {
       ? partial.data.text
       : run.status === 'planning' || run.status === 'created'
         ? 'Thinking about how to do this…'
-        : 'Working on it. Each step appears on the right as it happens.';
+        : `Working on it. Each step appears on the right as it happens. Press ${(state.settings && state.settings.desktop && state.settings.desktop.stop_key) || 'F9'} to take back control.`;
   }
 
   if (body.plan) {

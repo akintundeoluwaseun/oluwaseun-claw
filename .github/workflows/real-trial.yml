@@ -10,6 +10,10 @@ on:
         type: choice
         options: [qwen3-vl-2b, qwen3-vl-4b]
         default: qwen3-vl-2b
+      tasks_file:
+        description: "Optional: a JSON list of tasks in the repo (e.g. scripts/trials/visible-hands.json)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -55,7 +59,7 @@ jobs:
           for ($i = 0; $i -lt 60; $i++) { try { Invoke-RestMethod http://127.0.0.1:18765/health; break } catch { Start-Sleep 1 } }
 
           New-Item -ItemType Directory -Force trial-report | Out-Null
-          backend\.venv\Scripts\python.exe scripts\real_trial.py --port 18765 --token $env:CLAW_SESSION_TOKEN --out trial-report --per-task-seconds 900 *>&1 | Tee-Object trial-report\console.txt
+          backend\.venv\Scripts\python.exe scripts\real_trial.py --port 18765 --token $env:CLAW_SESSION_TOKEN --out trial-report --per-task-seconds 900 $(if ("${{ inputs.tasks_file }}") { "--tasks-file", "${{ inputs.tasks_file }}" }) *>&1 | Tee-Object trial-report\console.txt
           if (-not (Test-Path trial-report\trial.json)) { Write-Output "::error title=trial crashed::$((Get-Content trial-report\console.txt -Tail 30) -join ' | ')"; exit 1 }
           $r = Get-Content trial-report\trial.json -Raw | ConvertFrom-Json
           foreach ($t in $r.tasks) {

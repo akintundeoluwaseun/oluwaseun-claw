@@ -33,6 +33,7 @@ MODIFIERS = {"ctrl", "alt", "shift"}
 # Combinations that could leave Claw's control or change Windows itself.
 # How long an app is given to put a window on screen. A named constant so a test can
 # shorten it instead of waiting the full fifteen seconds for the failure path.
+VISIBLE_LAUNCH_S = 8.0  # how long the Start-menu way gets before Claw opens the app directly
 LAUNCH_TIMEOUT_S = 15.0
 
 BLOCKED_COMBOS = [{"ctrl", "alt", "delete"}, {"alt", "tab"}, {"ctrl", "escape"}, {"ctrl", "shift", "escape"}]
@@ -340,20 +341,44 @@ async def launch_app(args: LaunchArgs, ctx: ToolContext) -> ToolResult:
             else f"{args.name} is open as '{already.title}', but another window stayed in front.",
             {"app": args.name, "title": already.title, "was_running": True}, verified=ok)
     before = {w.handle for w in await _d(ctx, "list_windows")}
-    await _d(ctx, "launch", app.target)
-    deadline = time.monotonic() + LAUNCH_TIMEOUT_S
+    how = ""
     new: list[WindowInfo] = []
-    while time.monotonic() < deadline:
+    driver = ctx.desktop.driver
+    if getattr(driver, "visible", False):
+        # Visible hands: Start menu, type the name, Enter - what the person would do, on screen.
+        try:
+            started = await _d(ctx, "launch_visible", app.name)
+        except Exception:  # noqa: BLE001 - the Start menu did not cooperate: open it directly below
+            if getattr(driver, "halt", None) is not None and driver.halt.is_set():
+                raise ToolError("You took back control (stop key), so Claw stopped.") from None
+            started = False
+        if started:
+            deadline = time.monotonic() + VISIBLE_LAUNCH_S
+            while time.monotonic() < deadline:
+                await asyncio.sleep(0.5)
+                new = [w for w in await _d(ctx, "list_windows") if w.handle not in before]
+                if new:
+                    how = " through the Start menu"
+                    break
+            if not new:
+                # The Start menu may still be open with the search in it: close it first.
+                try:
+                    await _d(ctx, "send_keys", ["escape"])
+                except Exception:  # noqa: BLE001
+                    pass
+    if not new:
+        await _d(ctx, "launch", app.target)
+    deadline = time.monotonic() + LAUNCH_TIMEOUT_S
+    while not new and time.monotonic() < deadline:
         await asyncio.sleep(0.5)
         new = [w for w in await _d(ctx, "list_windows") if w.handle not in before]
-        if new:
-            break
     if not new:
         return ToolResult(False, f"Started {app.name}, but no new window appeared within {LAUNCH_TIMEOUT_S:.0f} seconds.",
                           {"app": app.name}, False)
     win = new[0]
     _use(ctx, win)
-    return ToolResult(True, f"Opened {app.name}: window '{win.title}'.", {"app": app.name, "title": win.title}, True)
+    return ToolResult(True, f"Opened {app.name}{how}: window '{win.title}'.",
+                      {"app": app.name, "title": win.title, "visible": bool(how)}, True)
 
 
 # ---------- look_at_window ----------

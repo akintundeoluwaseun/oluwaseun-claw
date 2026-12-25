@@ -8,7 +8,7 @@ import sys
 import pytest
 
 from claw.agent.executor import run_agent
-from claw.computer.driver import UnsupportedDriver, default_driver
+from claw.computer.driver import DesktopUnavailable, UnsupportedDriver, default_driver
 from claw.computer.launcher import choose_app, find_app
 from claw.models.base import ChatMessage
 from claw.models.ollama import OllamaAdapter
@@ -279,3 +279,44 @@ async def test_typing_is_read_back_and_a_garble_is_caught(desk_ctx):
     drv.focused_text = lambda: None                              # a window that cannot be read
     r = await call(desk_ctx, "type_text", text="x")
     assert r.ok and not r.verified and "cannot be read back" in r.summary
+
+
+# ---------- visible hands (the Start-menu way, on screen) ----------
+async def test_visible_hands_open_an_app_through_the_start_menu(desk_ctx, monkeypatch):
+    fake = desk_ctx.fake
+    typed = []
+
+    def start_menu(name):
+        typed.append(name)
+        fake.launch("C:\\Windows\\notepad.exe")   # what pressing Enter on the search result does
+        return True
+    monkeypatch.setattr(fake, "visible", True, raising=False)
+    monkeypatch.setattr(fake, "launch_visible", start_menu, raising=False)
+    r = await call(desk_ctx, "launch_app", name="Notepad")
+    assert r.ok and "through the Start menu" in r.summary and r.data["visible"] is True
+    assert typed == ["Notepad"]
+
+
+async def test_visible_hands_fall_back_when_the_start_menu_opens_nothing(desk_ctx, monkeypatch):
+    from claw.tools import desktop_tools
+    fake = desk_ctx.fake
+    monkeypatch.setattr(desktop_tools, "VISIBLE_LAUNCH_S", 0.6)
+    monkeypatch.setattr(fake, "visible", True, raising=False)
+    monkeypatch.setattr(fake, "launch_visible", lambda name: True, raising=False)
+    r = await call(desk_ctx, "launch_app", name="Notepad")
+    assert r.ok and "through the Start menu" not in r.summary   # opened directly instead
+
+
+async def test_the_stop_key_is_never_overridden_by_the_fallback(desk_ctx, monkeypatch):
+    import threading
+    fake = desk_ctx.fake
+    fake.halt = threading.Event()
+    fake.halt.set()
+
+    def stopped(name):
+        raise DesktopUnavailable("You took back control (stop key), so Claw stopped.")
+    monkeypatch.setattr(fake, "visible", True, raising=False)
+    monkeypatch.setattr(fake, "launch_visible", stopped, raising=False)
+    with pytest.raises(ToolError, match="took back control"):
+        await call(desk_ctx, "launch_app", name="Notepad")
+    assert fake.launched == []

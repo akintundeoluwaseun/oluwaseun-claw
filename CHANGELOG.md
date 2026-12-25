@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — visible hands
+
+- Claw now works where you can see it (Windows; on by default, `desktop.visible_control`):
+  - the real mouse glides to each button or field it uses and clicks it;
+  - apps are opened through the Start menu (Windows key, the app's name, Enter), and opened directly if that does not work within 8 s;
+  - typing goes at a pace you can follow.
+- **F9 takes control back** while Claw is working (`desktop.stop_key`). It is only registered during a task, so F9 belongs to your other apps the rest of the time. Ctrl+Alt+X still works too.
+- The settings icon is a real cog. It looked like the sun icon next to it.
+- **Not yet tried on a real Windows screen.** It is built and tested against the stand-in desktop here. The real Windows trial with the task list scripts/trials/visible-hands.json is the check.
+
 ## Unreleased — name bar on a video
 
 - add_lower_third: an animated name and role bar on an existing video. Sound is kept and the original is untouched. The name is read back with OCR from the bar itself.

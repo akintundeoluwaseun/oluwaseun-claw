@@ -68,6 +68,15 @@ class DesktopUnavailable(Exception):
 
 class DesktopDriver(ABC):
     name = "abstract"
+    #: Visible hands: move the real mouse to what it clicks, open apps through the Start menu and
+    #: type where the person can watch, instead of pressing controls through accessibility calls.
+    visible = False
+    #: Set when the person presses the stop key: a glide or a typing run ends at once.
+    halt = None
+
+    def launch_visible(self, name: str) -> bool:
+        """Open an app the way a person does (Start menu, type, Enter). False if not supported."""
+        return False
 
     @abstractmethod
     def available(self) -> tuple[bool, str]:
@@ -184,7 +193,14 @@ class DesktopSession:
         self.last_typed: str = ""
         self.screenshot_taken = False
 
+    def stop_now(self) -> None:
+        """The person pressed the stop key: the mouse and keyboard are theirs again at once."""
+        if getattr(self.driver, "halt", None) is not None:
+            self.driver.halt.set()
+
     def reset_task_state(self) -> None:
+        if getattr(self.driver, "halt", None) is not None:
+            self.driver.halt.clear()
         self.last_window = None
         self.last_title = ""
         self.last_process = ""
