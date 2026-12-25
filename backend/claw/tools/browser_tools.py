@@ -84,8 +84,51 @@ class OpenUrlArgs(ToolArgs):
     url: str = Field(min_length=4, max_length=2048)
 
 
+_PERSONS_BROWSERS = {"chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe"}
+
+
+async def _in_persons_browser(target: str, ctx: ToolContext) -> ToolResult | None:
+    """Visible hands: the person's own browser window, just opened or used in this task, gets the
+    address typed into its address bar (Ctrl+L, the address, Enter) - not S-CLAW's hidden browser.
+    Real Windows trial, 25 Dec: "Open Chrome and go to wikipedia.org" opened Chrome on screen and
+    then loaded Wikipedia somewhere the person could not see."""
+    desk = getattr(ctx, "desktop", None)
+    if desk is None or not getattr(desk.driver, "visible", False) or not desk.last_window:
+        return None
+    if (desk.last_process or "").lower() not in _PERSONS_BROWSERS:
+        return None
+    import asyncio as _a  # noqa: PLC0415
+
+    try:
+        await desk.call(desk.driver.focus_window, desk.last_window)
+        await desk.call(desk.driver.send_keys, ["ctrl", "l"])
+        await _a.sleep(0.3)
+        await desk.call(desk.driver.type_keys, target)
+        await desk.call(desk.driver.send_keys, ["enter"])
+        before = desk.last_title or ""
+        title = before
+        for _ in range(16):          # up to 8 s for the page's title to show in the window title
+            await _a.sleep(0.5)
+            w = await desk.call(desk.driver.active_window)
+            title = (w.title if w else "") or ""
+            if title and title != before and "new tab" not in title.lower():
+                break
+        desk.last_title = title
+    except Exception:  # noqa: BLE001 - could not drive that window: use S-CLAW's own browser
+        return None
+    host = re.sub(r"^https?://(www\.)?", "", target).split("/")[0].split(".")[0].lower()
+    ok = bool(title) and title != before
+    return ToolResult(ok, f"Typed {target} into {desk.last_process}'s address bar; the window now shows '{title}'."
+                      + ("" if ok else " The page title did not change, so the page may not have opened."),
+                      {"url": target, "title": title, "in_your_browser": True},
+                      verified=ok and (host in title.lower() if host else True))
+
+
 async def open_url(args: OpenUrlArgs, ctx: ToolContext) -> ToolResult:
     target = validate_web_url(args.url)
+    mine = await _in_persons_browser(target, ctx)
+    if mine is not None:
+        return mine
     info = await ctx.browser.goto(target)
     _remember(ctx, [info["url"], target])
     ok_status = info["status"] is None or info["status"] < 400

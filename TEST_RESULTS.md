@@ -1,5 +1,17 @@
 # Test results
 
+## Visible hands on real Windows (real trial 13, Standard brain, 25 Dec 2026)
+
+Evidence: ci-evidence:trials/13-qwen3-vl-4b. GitHub's Windows machine, real apps, task list scripts/trials/visible-hands.json.
+
+- **Opened through the Start menu** (Windows key, the name, Enter): Chrome (twice), Notepad, Calculator, Paint. All 5 opens worked.
+- **Notepad:** typed "S-CLAW visible hands test", read back, and it matched.
+- **Problems found and fixed since:**
+  - "Open Chrome" named the Start-search box as the new window. Windows' own Start and search windows are now ignored.
+  - "go to wikipedia.org" loaded the page in S-CLAW's hidden browser, not the Chrome window on screen. It now types the address into that window's address bar.
+  - Calculator: "25*4=" was called a typing failure because the display shows the result. The display is now read as the answer.
+- **Not checkable on that machine:** that the mouse movement looks smooth. It has no one watching the screen.
+
 ## Challenge benchmarks for the speed work, Standard brain, 25 Dec 2026
 
 All 29 challenges, Windows runner. Evidence is on ci-evidence: benchmarks/v0.5.0-build.55-Standard-10, -58-Standard-9 and -59-Standard-11.

@@ -320,3 +320,41 @@ async def test_the_stop_key_is_never_overridden_by_the_fallback(desk_ctx, monkey
     with pytest.raises(ToolError, match="took back control"):
         await call(desk_ctx, "launch_app", name="Notepad")
     assert fake.launched == []
+
+
+# ---------- visible hands: real Windows trial fixes (25 Dec) ----------
+def test_the_start_search_box_is_not_the_app():
+    from claw.computer.driver import WindowInfo
+    from claw.tools.desktop_tools import _real_new
+    search = WindowInfo(handle=5, title="Search", process="SearchHost.exe", active=True, rect=(0, 0, 9, 9))
+    chrome = WindowInfo(handle=6, title="New Tab - Google Chrome", process="chrome.exe", active=False, rect=(0, 0, 9, 9))
+    assert _real_new([search, chrome], {1}) == [chrome]
+
+
+async def test_an_address_goes_into_the_persons_own_browser():
+    from types import SimpleNamespace
+    from claw.computer.driver import WindowInfo
+    from claw.tools.browser_tools import _in_persons_browser
+
+    class Hands:
+        visible = True
+        def __init__(self):
+            self.title, self.done = "New Tab - Google Chrome", []
+        def focus_window(self, h): self.done.append(("focus", h))
+        def send_keys(self, keys):
+            self.done.append(("keys", keys))
+            if keys == ["enter"]:
+                self.title = "Wikipedia, the free encyclopedia - Google Chrome"
+        def type_keys(self, text): self.done.append(("type", text))
+        def active_window(self): return WindowInfo(handle=6, title=self.title, process="chrome.exe", active=True, rect=(0, 0, 9, 9))
+
+    hands = Hands()
+
+    async def call(fn, *a):
+        return fn(*a)
+    desk = SimpleNamespace(driver=hands, last_window=6, last_process="chrome.exe", last_title="New Tab - Google Chrome", call=call)
+    r = await _in_persons_browser("https://wikipedia.org", SimpleNamespace(desktop=desk))
+    assert r.ok and r.verified and r.data["in_your_browser"]
+    assert ("keys", ["ctrl", "l"]) in hands.done and ("type", "https://wikipedia.org") in hands.done
+    desk.last_process = "notepad.exe"
+    assert await _in_persons_browser("https://wikipedia.org", SimpleNamespace(desktop=desk)) is None

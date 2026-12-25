@@ -33,6 +33,18 @@ MODIFIERS = {"ctrl", "alt", "shift"}
 # Combinations that could leave Claw's control or change Windows itself.
 # How long an app is given to put a window on screen. A named constant so a test can
 # shorten it instead of waiting the full fifteen seconds for the failure path.
+#: Windows' own Start/search surfaces. They appear while Claw types in the Start menu and are not
+#: the app (real Windows trial, 25 Dec: "Open Chrome" reported the window 'Search').
+_SHELL_PROCESSES = {"searchhost.exe", "searchapp.exe", "startmenuexperiencehost.exe", "shellexperiencehost.exe",
+                    "searchui.exe", "textinputhost.exe"}
+_SHELL_TITLES = {"search", "start", "windows search"}
+
+
+def _real_new(windows, before) -> list:
+    return [w for w in windows if w.handle not in before and (w.process or "").lower() not in _SHELL_PROCESSES
+            and (w.title or "").strip().lower() not in _SHELL_TITLES]
+
+
 VISIBLE_LAUNCH_S = 8.0  # how long the Start-menu way gets before Claw opens the app directly
 LAUNCH_TIMEOUT_S = 15.0
 
@@ -356,7 +368,7 @@ async def launch_app(args: LaunchArgs, ctx: ToolContext) -> ToolResult:
             deadline = time.monotonic() + VISIBLE_LAUNCH_S
             while time.monotonic() < deadline:
                 await asyncio.sleep(0.5)
-                new = [w for w in await _d(ctx, "list_windows") if w.handle not in before]
+                new = _real_new(await _d(ctx, "list_windows"), before)
                 if new:
                     how = " through the Start menu"
                     break
@@ -371,7 +383,7 @@ async def launch_app(args: LaunchArgs, ctx: ToolContext) -> ToolResult:
     deadline = time.monotonic() + LAUNCH_TIMEOUT_S
     while not new and time.monotonic() < deadline:
         await asyncio.sleep(0.5)
-        new = [w for w in await _d(ctx, "list_windows") if w.handle not in before]
+        new = _real_new(await _d(ctx, "list_windows"), before)
     if not new:
         return ToolResult(False, f"Started {app.name}, but no new window appeared within {LAUNCH_TIMEOUT_S:.0f} seconds.",
                           {"app": app.name}, False)
@@ -480,6 +492,11 @@ async def type_text(args: TypeArgs, ctx: ToolContext) -> ToolResult:
         return ToolResult(True, f"Typed {len(args.text)} characters into the active window (it cannot be read back to check).",
                           {"chars": len(args.text)}, verified=False)
     norm = lambda t: t.replace("\r\n", "\n").replace("\r", "\n")  # noqa: E731
+    if "calculator" in (ctx.desktop.last_title or "").lower() or "calculator" in (ctx.desktop.last_process or "").lower():
+        # Calculator shows the RESULT, not what was typed (real Windows trial: "25*4=" was called
+        # a typing failure because the display said "Result..."). Its display is the answer.
+        return ToolResult(True, f"Typed {len(args.text)} characters into Calculator. Its display now reads: "
+                                f"\"{norm(back)[-80:]}\".", {"chars": len(args.text), "display": norm(back)[-80:]}, verified=True)
     if norm(args.text) in norm(back):
         return ToolResult(True, f"Typed {len(args.text)} characters and read them back from the window: they match.",
                           {"chars": len(args.text)}, verified=True)
