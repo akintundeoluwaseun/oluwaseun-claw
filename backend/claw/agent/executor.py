@@ -710,6 +710,23 @@ _NAME_FILTERS = ("name_contains",)
 _VERTICAL = re.compile(r"\b(?:vertical|portrait video|9:16|whatsapp status|status video|stor(?:y|ies)|reels?|tiktok|shorts)\b", re.I)
 
 
+_CAMPAIGN_WORDS = (("story", r"\b(?:instagram |whatsapp )?(?:story|stories|status)\b"), ("cover", r"\bfacebook cover\b"),
+                   ("banner", r"\b(?:twitter|x) (?:header|banner)\b"), ("square", r"\b(?:instagram post|square post|square)\b"),
+                   ("portrait", r"\bportrait post\b"), ("a4", r"\b(?:a4|poster)\b"), ("a5", r"\b(?:a5|flyer to print)\b"))
+
+
+def with_asked_sizes(task: str, tool: str, args):
+    """Every size the request names is made (benchmark build 60: an Instagram story and a Facebook
+    cover were asked for, and the brain sent square, portrait and landscape)."""
+    if tool != "make_campaign":
+        return args
+    first = task.split("\n")[0]
+    asked = [name for name, pat in _CAMPAIGN_WORDS if re.search(pat, first, re.I)]
+    if not asked:
+        return args
+    return args.model_copy(update={"sizes": asked})
+
+
 def with_asked_shape(task: str, args):
     """A vertical video or story asked for, made square: benchmark build 59, "a 6 second vertical promo
     video for WhatsApp status" came out 1080x1080 because the brain chose size=square."""
@@ -1596,6 +1613,7 @@ async def run_agent(
         args = with_task_folder(task, spec.name, args, ctx)
         args = without_unasked_filters(task, args)
         args = with_asked_shape(task, args)
+        args = with_asked_sizes(task, spec.name, args)
         fake = invents_named_file(task, spec.name, args.model_dump(mode="json")) or constraints.breaks(person_limits, spec.name)
         if fake:
             record.update(outcome="rejected", detail=fake)

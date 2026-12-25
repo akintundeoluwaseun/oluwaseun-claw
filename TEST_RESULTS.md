@@ -9,6 +9,7 @@ All 29 challenges, Windows runner. Evidence is on ci-evidence: benchmarks/v0.5.0
 | 55 (the download today) | work from other sessions after build 46, none of the speed work | 75.3 | 20 / 3 / 6 | 24% | 87 s |
 | 58 | the speed work as first written | 64.1 | 15 / 4 / 10 | 28% | 120 s |
 | 59 | the speed work with the risky shortcuts taken back | **88.4** | **25 / 1 / 3** | **7%** | 180 s |
+| 60 | build 59 plus fixes for its 3 failures | 85.3 | 23 / 3 / 3 | 7% | 175 s |
 
 - Build 59 is the best of the three.
 - It fixes 5 of build 55's failures: docs-invoices-table, docs-five-files, stress-wrong-path, office-deck and design-lower-third.
@@ -16,6 +17,12 @@ All 29 challenges, Windows runner. Evidence is on ci-evidence: benchmarks/v0.5.0
   - a file type or name filter the request never asked for is dropped;
   - a folder the brain made up gives way to the folder named in the request;
   - "Chart data/monthly sales.csv" picks the right one of two files with that name.
+- **Build 60:**
+  - It fixed files-largest and creative-story-video.
+  - New failures: data-dedupe, where the folder was given as the path and the table as the output name, and infeasible-missing-app, where no answer came back.
+  - data-chart failed again, and design-campaign was partial: the brain chose sizes that were not asked for.
+  - The data-dedupe and campaign-size causes are fixed since: a table named in file_name with a folder in path is read as that table, and the sizes named in the request are the ones made.
+  - Builds 59 and 60 differ by about ±5 points from run to run. Both are well above build 55.
 - **Time per challenge on the Windows runner is not comparable between these runs.** The same engine settings wrote 5.8 tokens/s in run 58 and 3.8 tokens/s in run 59, and run 59 shared its time with the run of build 55. The speed figures that count are the controlled ones in docs/SPEED.md.
 
 ## Speed trial on a 2-core, no-GPU machine, Light brain, 25 Dec 2026

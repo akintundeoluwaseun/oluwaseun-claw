@@ -202,3 +202,24 @@ def test_a_vertical_video_asked_for_is_made_vertical():
     t = "Make a 6 second vertical promo video for WhatsApp status for 'Ade's Bakery'"
     assert with_asked_shape(t, a).size == "story"
     assert with_asked_shape("Make a square promo video", a).size == "square"
+
+
+def test_benchmark_60_campaign_sizes_follow_the_request():
+    from claw.agent.executor import with_asked_sizes
+    from claw.tools.image_tools import CampaignArgs
+    a = CampaignArgs(title="Sale", sizes=["square post", "portrait post", "landscape"])
+    assert a.sizes == ["square", "portrait", "landscape"]
+    t = "Make a 'Back to School Sale' design as an Instagram post, an Instagram story and a Facebook cover"
+    assert with_asked_sizes(t, "make_campaign", a).sizes == ["story", "cover", "square"]
+
+
+async def test_benchmark_60_folder_in_path_and_table_in_file_name(tool_ctx):
+    from pathlib import Path
+    from tests.test_phase_a import call
+    d = Path(tool_ctx.settings.permissions.authorized_folders[0]) / "S-CLAW Bench" / "CRM export"
+    d.mkdir(parents=True)
+    (d / "customers.csv").write_text("name,email\nAda,a@x.com\nADA ,a@x.com\nBola,b@x.com\n")
+    r = await call(tool_ctx, "remove_duplicates", path=str(d), file_name="customers.csv", format="csv")
+    assert r.ok, r.summary
+    assert (d / "customers.csv").read_text().count("\n") == 4   # the original is untouched
+    assert "2 " in r.summary or r.data.get("kept") == 2 or r.data.get("rows") == 2

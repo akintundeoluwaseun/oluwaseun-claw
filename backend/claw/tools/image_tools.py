@@ -273,7 +273,9 @@ class CampaignArgs(FlyerArgs):
             out = []
             for x in v:
                 t = str(x).strip().lower()
-                t = t if t in CAMPAIGN_SIZES else next((alias[w] for w in reversed(t.split()) if w in alias), t)
+                # A size name inside the words wins ("portrait post" is portrait, not a square post).
+                t = t if t in CAMPAIGN_SIZES else next((w for w in t.split() if w in CAMPAIGN_SIZES), None) or \
+                    next((alias[w] for w in reversed(t.split()) if w in alias), t)
                 if t not in out:
                     out.append(t)
             return out

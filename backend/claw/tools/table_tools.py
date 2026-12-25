@@ -270,6 +270,11 @@ def _key_value(header_name: str, v: Any) -> str:
 
 
 async def remove_duplicates(args: DedupeArgs, ctx: ToolContext) -> ToolResult:
+    # Benchmark build 60: path = the folder and file_name = "customers.csv" (the file to clean,
+    # not a name for the copy), three times. A folder in `path` with the table's name in
+    # file_name means that table; the copy then gets its own name.
+    if args.file_name and Path(args.file_name).suffix.lower() in TABLE_EXT and not Path(args.path.replace("\\", "/")).suffix:
+        args = args.model_copy(update={"folder": args.folder or args.path, "path": args.file_name, "file_name": ""})
     src = find_table(ctx, args.path, args.folder)
 
     def work():
