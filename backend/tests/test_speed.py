@@ -139,3 +139,13 @@ def test_a_brain_gets_a_cache_folder(tmp_path):
     from claw.runtime.store import ModelStore
     b = Brain(ModelStore(tmp_path))
     assert b.engine.cache_dir == tmp_path / "models" / "engine-cache" and b.engine.cache_dir.is_dir()
+
+
+def test_a_long_page_keeps_the_parts_about_the_request():
+    from claw.agent.executor import focus
+    menu = "\n\n".join(f"Menu item {i} Home Shop About Contact Blog Careers" for i in range(120))
+    page = "Fix It Ado Ekiti - laptop repairs\n\n" + menu + "\n\nScreen replacement price: N25,000 for most laptops.\n\n" + menu
+    out = focus(page, "What is the screen replacement price at Fix It?", 2000)
+    assert len(out) <= 2100
+    assert out.startswith("Fix It Ado Ekiti") and "Screen replacement price: N25,000" in out
+    assert focus("short text", "anything", 2000) == "short text"

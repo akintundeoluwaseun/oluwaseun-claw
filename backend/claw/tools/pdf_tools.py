@@ -76,7 +76,11 @@ async def read_document_pages(args: PagesArgs, ctx: ToolContext) -> ToolResult:
     path = _pdf(ctx, args.path)
     r = await _read(ctx, path)
     first = args.first_page
-    last = min(args.last_page or first, first + PAGES_PER_CALL - 1, r.page_count)
+    # No last page given: read on (up to PAGES_PER_CALL). It used to read ONE page, and the
+    # Light brain answered "the fee is not stated" about a fee on page 2 (speed trial, 25 Dec).
+    # What the brain is shown is cut to the parts that match the request (executor.focus), so
+    # more pages cost little reading time.
+    last = min(args.last_page or (first + PAGES_PER_CALL - 1), first + PAGES_PER_CALL - 1, r.page_count)
     if first > r.page_count:
         raise ToolError(f"The document has only {r.page_count} pages.")
     text = r.pages_text(first, last)[:20000]

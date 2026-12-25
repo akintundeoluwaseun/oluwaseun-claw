@@ -41,8 +41,11 @@ Other measurements:
 8. **Bounded memory:**
    - The prompt cache is capped (`--cache-ram` 512–2048 MB, by free memory) instead of llama.cpp's 8 GB default.
    - The brain's working memory is stored at 8 bits (`-ctk/-ctv q8_0` with flash attention). It runs at the same speed and saves 448 MB for Light. If the engine refuses it, the engine restarts without it.
-9. **Screenshots capped at 512 image tokens** without a graphics card (1,024 with one). A full-HD screenshot was about 2,000 tokens.
-10. **Two-core laptops are offered the Light brain** by default. Anyone can still choose Standard.
+9. **Long pages and documents are focused on the request.** A page, file or document the brain reads is cut to the opening lines plus the paragraphs that share words with the request, instead of the first 6,000 characters. On a two-core laptop without a graphics card the limit is 3,500 characters. Reading a PDF now takes up to 10 pages at once instead of one. Measured: "the monthly service fee" on page 2 of a 3-page contract was answered "not stated" before (one page read) and correctly now (N45,000, 36 s).
+10. **Screenshots capped at 512 image tokens** without a graphics card (1,024 with one). A full-HD screenshot was about 2,000 tokens.
+11. **Two-core laptops are offered the Light brain** by default. Anyone can still choose Standard.
+
+Speed numbers in this workspace vary by up to ±40% from run to run: llama-bench itself gave 51 ± 22 tokens/s for reading on a later run. So compare stages run close together, not runs hours apart.
 
 ## Not changed, measured
 

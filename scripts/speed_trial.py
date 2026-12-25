@@ -26,6 +26,7 @@ TASKS = [
     {"id": "flyer", "task": "Make a square flyer for 'Seun Laptop Repairs' in Ado Ekiti, 20% off this week, and save it in Documents"},
     {"id": "follow-up", "task": "Now make the same flyer as a story size", "follow": "flyer"},
     {"id": "invoice", "task": "Read invoice.pdf in my Documents folder and tell me the total amount due"},
+    {"id": "long-doc", "task": "Read contract.pdf in my Documents folder and tell me the monthly service fee"},
     {"id": "two-jobs", "task": "Find invoice.pdf in Documents, then copy it into a new folder called Backup"},
 ]
 

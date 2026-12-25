@@ -22,6 +22,7 @@
   - Unasked date filters are dropped.
   - Empty unknown arguments are ignored.
   - "Find every PDF… by date" is routed to find_files.
+- **Long pages and documents are cut to the parts that match the request**, not just the first 6,000 characters. The limit is 3,500 characters on two-core laptops. A PDF is read 10 pages at a time instead of one.
 - **Talk replies stream** into the window as they are written.
 - **Screenshots** are capped at 512 image tokens without a graphics card: 153 s → 25 s to read one on 2 cores.
 - **Two-core laptops are offered the Light brain.**

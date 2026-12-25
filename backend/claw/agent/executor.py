@@ -1067,13 +1067,68 @@ def tool_catalogue(registry: ToolRegistry, capabilities: set[str] | None = None,
 OBSERVATION_PREFIX = "Result of "
 
 
-def format_observation(spec_name: str, result: ToolResult | None, error: str | None) -> str:
+def observation_budget() -> int:
+    """How much of a page or file the brain reads per step. A weak laptop (two cores, no graphics
+    card) reads about 50 tokens a second with the Light brain: 6,000 characters was ~30 s of
+    reading per page. There it gets 3,500, chosen by relevance (focus), not by position."""
+    global _BUDGET
+    if _BUDGET is None:
+        try:
+            from claw.models.hardware import detect  # noqa: PLC0415
+            hw = detect()
+            weak = not hw.gpu_vram_gb and (hw.physical_cores or hw.cpu_cores) <= 2
+        except Exception:  # noqa: BLE001
+            weak = False
+        _BUDGET = 3500 if weak else MAX_OBSERVATION_CHARS
+    return _BUDGET
+
+
+_BUDGET: int | None = None
+
+
+def focus(text: str, task: str, limit: int) -> str:
+    """The parts of a long text that bear on the request, in their original order, within `limit`.
+
+    Cutting at a fixed length kept the top of every page - menus, cookie notices - and dropped
+    the answer if it came lower down. The first lines (title, heading) are always kept; then the
+    paragraphs that share the most words with the request."""
+    if len(text) <= limit:
+        return text
+    words = {w for w in re.findall(r"[a-z0-9]{3,}", task.lower()) if w not in _RANK_STOP}
+    parts = [p for p in re.split(r"\n\s*\n|\n(?=[-*\u2022#])", text) if p.strip()]
+    head_budget = min(600, limit // 5)
+    keep: set[int] = set()
+    used = 0
+    for i, part in enumerate(parts):       # the opening lines: what the page is
+        if used + len(part) > head_budget:
+            break
+        keep.add(i)
+        used += len(part) + 2
+    scored = sorted(((sum(1 for w in set(re.findall(r"[a-z0-9]{3,}", part.lower())) if w in words), -i, i)
+                     for i, part in enumerate(parts) if i not in keep), reverse=True)
+    for score, _, i in scored:
+        if score == 0:
+            break
+        piece = parts[i][: limit - used]
+        if used + len(piece) > limit or len(piece) < 40:
+            continue
+        keep.add(i)
+        used += len(piece) + 2
+    for i, part in enumerate(parts):       # room left: fill from the top, in order
+        if i not in keep and used + len(part) <= limit:
+            keep.add(i)
+            used += len(part) + 2
+    out = "\n\n".join(parts[i][: limit] for i in sorted(keep))
+    return out[:limit] + ("\n[…parts of the text that did not match the request were left out]" if len(text) > len(out) else "")
+
+
+def format_observation(spec_name: str, result: ToolResult | None, error: str | None, task: str = "") -> str:
     if error:
         return f"{OBSERVATION_PREFIX}{spec_name}: FAILED — {error}"
     assert result is not None
     text = f"{OBSERVATION_PREFIX}{spec_name}: {'OK' if result.ok else 'FAILED'} — {result.summary}"
     if result.untrusted_text:
-        body = result.untrusted_text[:MAX_OBSERVATION_CHARS]
+        body = focus(result.untrusted_text, task, observation_budget()) if task else result.untrusted_text[:MAX_OBSERVATION_CHARS]
         body = body.replace("</untrusted>", "</ untrusted>")  # content cannot close the wrapper
         text += f"\n<untrusted>\n{body}\n</untrusted>"
     return text
@@ -1565,7 +1620,7 @@ async def run_agent(
         # a task ran 22 minutes and the log could not say where).
         log_event(log, "step", step=step_no, tool=spec.name, outcome=record["outcome"], detail=str(record["detail"])[:160])
         emit(record["outcome"], {"step": step_no, "tool": spec.name, "detail": record["detail"]})
-        messages.append(ChatMessage(role="user", content=format_observation(spec.name, result, error)))
+        messages.append(ChatMessage(role="user", content=format_observation(spec.name, result, error, task)))
         if warning:
             # Its own message, so it survives trimming when the page it came
             # with does not. The page is context; this is a safety fact.
