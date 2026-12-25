@@ -200,6 +200,10 @@ class ToolSpec:
         if not isinstance(raw, dict):
             raise ToolError(f"Arguments for {self.name} must be an object.")
         raw = _with_synonyms(raw, set(self.args_model.model_fields))
+        # An unknown argument left EMPTY ("image": "") says nothing, so it is dropped rather than
+        # failing the step: speed trial, 25 Dec - one empty "image" cost the Light brain three turns.
+        # An unknown argument WITH a value is still refused: it usually means a misunderstanding.
+        raw = {k: v for k, v in raw.items() if k in self.args_model.model_fields or v not in ("", None, [], {})}
         # A small brain writes "None" or "null" for "not this one" (benchmark, 2 Nov: group_by="None").
         for k, f in self.args_model.model_fields.items():
             if isinstance(raw.get(k), str) and raw[k].strip().lower() in ("none", "null", "n/a") and not f.is_required() and f.default is None:

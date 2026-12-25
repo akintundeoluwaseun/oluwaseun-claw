@@ -58,3 +58,33 @@ def test_a_refused_file_search_is_started_by_claw():
     a = obvious_first_step(task, fitting_tools(task, REG))
     assert a.tool == "find_files" and a.args == {"extension": ".pdf", "newest_first": True, "folder": "Documents"}
     assert obvious_first_step("Show me my photos", fitting_tools("Show me my photos", REG)) is None
+
+
+def test_a_filter_nobody_asked_for_is_dropped():
+    from claw.agent.executor import without_unasked_filters
+    spec = REG.get("find_files")
+    a = spec.parse_args({"name_contains": "pdf", "extension": "pdf", "folder": "Documents", "modified_in_days": 7})
+    out = without_unasked_filters("Find every PDF in my Documents folder and list them by date", a)
+    assert out.modified_in_days is None and out.name_contains == "" and out.extension == "pdf"
+    kept = without_unasked_filters("Find the PDFs I changed in the last 7 days", a)
+    assert kept.modified_in_days == 7
+
+
+def test_claw_gives_the_answer_for_one_checked_job():
+    from claw.agent.executor import claw_can_finish
+    rec = {"tool": "make_flyer", "outcome": "verified", "detail": "Made the flyer: flyer.png, 1080×1080, checked."}
+    task = "Make a flyer for my shop"
+    assert claw_can_finish(task, "make_flyer", rec, [rec], ["make_flyer"], True) == rec["detail"]
+    assert claw_can_finish(task, "make_flyer", rec, [rec], ["make_flyer"], False) is None   # a real plan: the brain decides
+    bad = {**rec, "outcome": "done_unverified"}
+    assert claw_can_finish(task, "make_flyer", bad, [bad], ["make_flyer"], True) is None
+    assert claw_can_finish("Find my PDFs", "find_files", {**rec, "tool": "find_files"}, [rec], ["find_files"], True) is None
+
+
+def test_an_empty_unknown_argument_does_not_fail_the_step():
+    spec = REG.get("make_flyer")
+    assert spec.parse_args({"title": "Sale", "image": ""}).title == "Sale"
+    import pytest
+    from claw.tools.base import ToolError
+    with pytest.raises(ToolError):
+        spec.parse_args({"title": "Sale", "colour_scheme": "blue"})

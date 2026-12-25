@@ -133,6 +133,29 @@ class ModelAction(BaseModel):
 
 
 ACTION_SCHEMA = ModelAction.model_json_schema()
+# What the brain may WRITE is bounded tighter than what Claw accepts: llama-server turns the schema
+# into a grammar, so a short "thought" is a thought the small brain cannot spend 20 s writing.
+ACTION_SCHEMA["properties"]["thought"]["maxLength"] = 200
+
+
+def first_step_schema(tools: list[str]) -> dict[str, Any]:
+    """The first reply, when the tools for the job are known: a call to one of them, nothing else.
+
+    Speed trial on 2 cores (25 Dec): the Light brain's first reply was "I will create the flyer..."
+    - a finish that only announced the work - in three tasks out of four, and each one cost a whole
+    extra turn (10-20 s) before it was pushed back. With the grammar only allowing a tool call, and
+    only to a tool that fits, the first reply is the work itself.
+    """
+    return {
+        "type": "object",
+        "properties": {
+            "thought": {"type": "string", "maxLength": 200},
+            "action": {"type": "string", "enum": ["tool"]},
+            "tool": {"type": "string", "enum": list(tools)},
+            "args": {"type": "object", "additionalProperties": True},
+        },
+        "required": ["thought", "action", "tool", "args"],
+    }
 
 ApprovalFn = Callable[[dict[str, Any]], Awaitable[bool | None]]
 EmitFn = Callable[[str, dict[str, Any]], None]
@@ -528,6 +551,24 @@ def _too_few_rows(task: str, steps: list[dict[str, Any]]) -> str | None:
     return None
 
 
+#: Tools whose checked report fully answers a one-job request ("make a flyer", "create a spreadsheet").
+_SELF_REPORTING = MAKES_FILES - {"run_script", "create_folder", "download_file", "edit_text_file"}
+
+
+def claw_can_finish(task: str, tool: str, record: dict[str, Any], steps: list[dict[str, Any]],
+                    fitting: list[str], single_job: bool) -> str | None:
+    """The final answer Claw can give itself, or None when the brain should look at the result."""
+    if not single_job or tool not in _SELF_REPORTING or record.get("outcome") != "verified":
+        return None
+    summary = str(record.get("detail") or "").strip()
+    if not summary or len(steps) != sum(1 for s in steps if s.get("outcome") == "verified"):
+        return None
+    wants_save = bool(re.search(r"\bsave\b", task.split("\n")[0], re.I))
+    if premature_finish(summary, steps, fitting, wants_save=wants_save, task=task) or _unfinished_recipe(task, steps):
+        return None
+    return summary
+
+
 def premature_finish(final: str, steps: list[dict[str, Any]], fitting: list[str], example: str = "",
                      wants_save: bool = False, task: str = "") -> str | None:
     """Why this finish should be sent back, or None to accept it."""
@@ -610,6 +651,32 @@ def invents_named_file(task: str, tool: str, args: dict[str, Any]) -> str | None
 
 
 _TASK_FOLDER = re.compile(r"\b(?:in|into|to)\s+(?:the\s+|my\s+)?['\"\u2018\u201c]([^'\"\u2019\u201d]{1,60})['\"\u2019\u201d]\s+folder", re.I)
+
+
+_TIME_WORDS = re.compile(r"\b(?:day|days|week|weeks|month|months|year|years|today|yesterday|recent|recently|old|older|"
+                         r"newer|since|ago|last|this|past|between|before|after|january|february|march|april|may|"
+                         r"june|july|august|september|october|november|december|20\d\d)\b", re.I)
+_TIME_FILTERS = ("modified_in_days", "not_modified_in_days", "modified_from", "modified_to")
+_NAME_FILTERS = ("name_contains",)
+
+
+def without_unasked_filters(task: str, args):
+    """Drop a date filter, or a name filter that only repeats the file type, the person never asked for.
+
+    Speed trial (25 Dec): "Find every PDF in my Documents folder and list them by date" - the brain
+    added modified_in_days=7 and name_contains="pdf", and the answer listed 2 of the 3 PDFs. "By date"
+    is an order, not a filter.
+    """
+    fields = type(args).model_fields
+    changes = {}
+    first = task.split("\n")[0]
+    if not _TIME_WORDS.search(first):
+        changes.update({f: None for f in _TIME_FILTERS if f in fields and getattr(args, f, None) is not None})
+    ext = (getattr(args, "extension", None) or "").lstrip(".").lower()
+    name = (getattr(args, "name_contains", None) or "").strip().lower().lstrip(".")
+    if ext and name == ext:
+        changes["name_contains"] = ""
+    return args.model_copy(update=changes) if changes else args
 
 
 def with_task_folder(task: str, tool: str, args, ctx):
@@ -1188,6 +1255,7 @@ async def run_agent(
     request_approval: ApprovalFn,
     capabilities: set[str] | None = None,
     window_tokens: int = DEFAULT_CONTEXT_TOKENS,
+    single_job: bool = False,
 ) -> RunOutcome:
     limits = ctx.settings.agent
     person_limits = constraints.read_limits(task)
@@ -1249,7 +1317,9 @@ async def run_agent(
         return None
 
     for step_no in range(1, limits.max_steps + 1):
-        action = await _next_action(adapter, messages, emit, step_no, window_tokens)
+        must_act = (fitting and not steps and step_no == 1 and not person_limits.answer_only)
+        action = await _next_action(adapter, messages, emit, step_no, window_tokens,
+                                    first_step_schema(fitting) if must_act else None)
         if action is None:
             return outcome("failed", error="The model did not give a usable next action.")
         messages.append(ChatMessage(role="assistant", content=action.model_dump_json()))
@@ -1363,6 +1433,7 @@ async def run_agent(
             continue
 
         args = with_task_folder(task, spec.name, args, ctx)
+        args = without_unasked_filters(task, args)
         fake = invents_named_file(task, spec.name, args.model_dump(mode="json")) or constraints.breaks(person_limits, spec.name)
         if fake:
             record.update(outcome="rejected", detail=fake)
@@ -1452,6 +1523,13 @@ async def run_agent(
                 return stop
         else:
             consecutive_failures = 0
+            done = claw_can_finish(task, spec.name, record, steps, fitting, single_job)
+            if done:
+                # One plain job, made and checked: the tool's own checked report is the answer.
+                # Asking the brain to retell it cost a whole turn (15-20 s on 2 cores) and the
+                # retelling was the only place a wrong file name could creep in.
+                emit("finished", {"final_answer": done, "by": "claw"})
+                return outcome("completed", done)
 
     return outcome("incomplete", error=f"The step limit ({limits.max_steps}) was reached before the task finished.")
 
@@ -1471,7 +1549,7 @@ async def _replan(adapter: ModelAdapter, messages: list[ChatMessage], emit: Emit
 
 
 async def _next_action(adapter: ModelAdapter, messages: list[ChatMessage], emit: EmitFn, step_no: int,
-                       window_tokens: int = DEFAULT_CONTEXT_TOKENS) -> ModelAction | None:
+                       window_tokens: int = DEFAULT_CONTEXT_TOKENS, schema: dict[str, Any] | None = None) -> ModelAction | None:
     fitted = fit_context(messages, window_tokens)
     sent, dropped, over = fitted.messages, fitted.dropped, fitted.over_tokens
     if dropped:
@@ -1488,7 +1566,7 @@ async def _next_action(adapter: ModelAdapter, messages: list[ChatMessage], emit:
                                   "window_tokens": window_tokens})
     for attempt in (1, 2):
         try:
-            raw = await adapter.chat(sent, json_schema=ACTION_SCHEMA)
+            raw = await adapter.chat(sent, json_schema=schema or ACTION_SCHEMA)
         except ModelResponseError as exc:
             emit("model_reply_rejected", {"step": step_no, "problem": exc.message})
             continue

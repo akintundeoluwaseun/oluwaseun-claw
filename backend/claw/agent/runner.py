@@ -217,7 +217,8 @@ class TaskRunner:
             request = f"{task_text}\n\n{context}" if context else task_text
             fit = fitting_tools(task_text, state.registry)
             plan = quick_plan(task_text, fit, state.registry, state.policy())
-            if plan is not None:
+            quick = plan is not None
+            if quick:
                 emit("quick_plan", {"tools": fit})  # one plain job: no planning call (docs/SPEED.md)
             else:
                 emit("model_call", {"provider": adapter.provider, "model": adapter.model, "purpose": "plan"})
@@ -253,7 +254,8 @@ class TaskRunner:
                     log_event(log, "model window differs from the one requested",
                               task_id=task_id, asked=asked, actual=reported)
             outcome = await run_agent(request, plan_text, adapter, state.registry, ctx, emit,
-                                      request_approval, caps or None, window_tokens=window)
+                                      request_approval, caps or None, window_tokens=window,
+                                      single_job=quick)
             db.update_task(task_id, status=outcome.status, error=outcome.error, result=outcome.summary())
             emit("task_" + outcome.status, {"error": outcome.error} if outcome.error else {})
             log_event(log, "task ended", task_id=task_id, status=outcome.status, steps=len(outcome.steps))
