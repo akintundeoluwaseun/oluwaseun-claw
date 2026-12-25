@@ -259,7 +259,9 @@ def create_app(data_dir: Path, token: str) -> FastAPI:
             from claw.agent.executor import fixed_instructions  # noqa: PLC0415
             adapter = await state.think_adapter()
             if hasattr(adapter, "prime") and not state.runner.busy:
-                await adapter.prime(fixed_instructions(state.data_dir, state.registry))
+                from claw.agent.planner import SYSTEM_PROMPT as PLAN_PROMPT  # noqa: PLC0415
+                await adapter.prime(PLAN_PROMPT)        # for requests with several jobs
+                await adapter.prime(fixed_instructions(state.data_dir, state.registry))  # every request; last, so freshest
                 log_event(log, "brain primed", seconds=round(time.perf_counter() - started, 1))
         except Exception:  # noqa: BLE001 - never let a warm-up stop the app starting
             log.info("brain warm-up did not run", exc_info=True)
