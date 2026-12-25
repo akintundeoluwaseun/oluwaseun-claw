@@ -22,7 +22,17 @@ Other measurements:
 - **Document question** ("Read invoice.pdf and tell me the total"): 17 s, correct (N37,500).
 - **Two-step request** ("Find invoice.pdf, then copy it into a new folder called Backup"): 56–66 s with the planning call, correct in 2 of 3 runs. In the other run, S-CLAW's guard caught the Light brain claiming a copy it never made.
 - **Reading a screenshot** (1920×1080) with the Light brain's vision file: 153 s before, 25 s now. It still read the heading and the card names.
-- **Standard brain (4B) on the same machine**: 15–62 s per request, about twice the Light brain's time. All five requests were done correctly.
+- **Standard brain (4B) on the same machine**, all changes in: every request in the trial done correctly:
+  - Talk: 15 s;
+  - find PDFs: 29 s;
+  - spreadsheet: 30 s;
+  - flyer: 48 s;
+  - follow-up: 59 s;
+  - invoice total: 39 s;
+  - fee on page 2 of a contract: 59 s;
+  - two-step copy: 105 s.
+
+  That is about twice the Light brain's time, which is why two-core laptops are offered Light.
 - **Memory**: the engine with the Light brain went from 3.3 GB to 2.4 GB resident.
 
 ## What changed, and why it helps
