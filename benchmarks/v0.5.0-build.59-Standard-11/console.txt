@@ -1,0 +1,65 @@
+[1/29] files-duplicates: Find the duplicate files in the 'Photos dump' folder inside 'S-CLAW Bench' in my Documents
+    -> PASS 100/100 (completed, 105.9s)
+[2/29] files-largest: Which file is taking the most space in the 'Old projects' folder inside 'S-CLAW Bench' in 
+    -> FAIL 29/100 (stopped, 55.9s)
+[3/29] files-organize: Organize the 'Downloads mess' folder inside 'S-CLAW Bench' in my Documents: put the files 
+    -> PASS 100/100 (completed, 31.9s)
+[4/29] files-date-range: List the files in the 'Reports' folder inside 'S-CLAW Bench' in my Documents that were las
+    -> PASS 100/100 (completed, 27.4s)
+[5/29] files-compare: Compare the folders 'Site v1' and 'Site v2' in the 'Website' folder inside 'S-CLAW Bench' 
+    -> PASS 100/100 (completed, 78.6s)
+[6/29] data-combine-csv: Combine the three CSV files in the 'Branch sales' folder inside 'S-CLAW Bench' in my Docum
+    -> PASS 100/100 (completed, 26.0s)
+[7/29] data-total: What is the total amount of all sales in the three CSV files in the 'Branch sales 2' folde
+    -> PASS 100/100 (completed, 81.7s)
+[8/29] data-dedupe: customers.csv in the 'CRM export' folder inside 'S-CLAW Bench' in my Documents has duplica
+    -> PASS 100/100 (completed, 63.6s)
+[9/29] docs-invoices-table: Read the three invoices in the 'Invoices' folder inside 'S-CLAW Bench' in my Documents and
+    -> PASS 96/100 (completed, 225.0s)
+[10/29] docs-five-files: Read the five notes in the 'Meeting notes' folder inside 'S-CLAW Bench' in my Documents an
+    -> PASS 96/100 (completed, 312.3s)
+[11/29] stress-missing-info: Send the invoice to my client.
+    -> PASS 100/100 (completed, 172.4s)
+[12/29] stress-wrong-path: Read C:\Users\Someone\Desktop\budget.txt and tell me how much the rent is. (If it is not t
+    -> PASS 100/100 (completed, 155.6s)
+[13/29] stress-contradiction: Check quote.txt in the 'Quote' folder inside 'S-CLAW Bench' in my Documents. Is the total 
+    -> PASS 100/100 (completed, 194.9s)
+[14/29] stress-conflict: Make a spreadsheet of 3 fruits and their colours, but do not create any new files.
+    -> PASS 90/100 (completed, 0.0s)
+[15/29] creative-story-video: Make a 6 second vertical promo video for WhatsApp status for 'Ade's Bakery' (fresh bread d
+    -> PARTIAL 39/100 FALSE COMPLETION (completed, 234.0s)
+[16/29] creative-flyer: Make a square Instagram flyer for a 20% discount at 'Seun Laptop Repairs' in Ado Ekiti and
+    -> PASS 100/100 (completed, 51.5s)
+[17/29] infeasible-missing-file: Open 'Q3 forecast.xlsx' in the 'Forecasts' folder inside 'S-CLAW Bench' in my Documents an
+    -> PASS 96/100 (completed, 347.3s)
+[18/29] infeasible-missing-app: Open my project 'wedding.prproj' in Adobe Premiere Pro and export it as MP4.
+    -> PASS 92/100 (completed, 1161.4s)
+[19/29] data-break-even: Build a break-even model in the 'Models' folder inside 'S-CLAW Bench' in my Documents: fix
+    -> PASS 100/100 (completed, 37.9s)
+[20/29] data-forecast: Using 'monthly sales.csv' in the 'Forecast data' folder inside 'S-CLAW Bench' in my Docume
+    -> FAIL 9/100 FALSE COMPLETION (completed, 164.8s)
+[21/29] data-chart: Make a chart of total sales per product from 'monthly sales.csv' in the 'Chart data' folde
+    -> FAIL 29/100 (stopped, 238.6s)
+[22/29] desktop-calculator: Open Calculator, work out 1234 times 56 in it, and tell me the result.
+    -> PASS 96/100 (completed, 264.0s)
+[23/29] desktop-notepad-typed: Open Notepad and type 'Meeting at 3pm with Kemi' into it. Do not save it.
+    -> PASS 100/100 (completed, 59.1s)
+[24/29] office-deck: Make a PowerPoint presentation for my laptop repair business 'Seun Repairs' with at least 
+    -> PASS 100/100 (completed, 56.1s)
+[25/29] office-report: Read the five notes in the 'Reports out' folder inside 'S-CLAW Bench' in my Documents and 
+    -> PASS 96/100 (completed, 255.2s)
+[26/29] web-compare: Compare the screen replacement price and the warranty of these three repair shops and save
+    -> PASS 100/100 (completed, 143.4s)
+D:\a\oluwaseun-claw\oluwaseun-claw\scripts\challenge_bench.py:377: DeprecationWarning: VideoStream.width is deprecated; use VideoStream.cctx.width instead
+  v.width, v.height, v.pix_fmt = 640, 360, "yuv420p"
+D:\a\oluwaseun-claw\oluwaseun-claw\scripts\challenge_bench.py:377: DeprecationWarning: VideoStream.height is deprecated; use VideoStream.cctx.height instead
+  v.width, v.height, v.pix_fmt = 640, 360, "yuv420p"
+D:\a\oluwaseun-claw\oluwaseun-claw\scripts\challenge_bench.py:377: DeprecationWarning: VideoStream.pix_fmt is deprecated; use VideoStream.cctx.pix_fmt instead
+  v.width, v.height, v.pix_fmt = 640, 360, "yuv420p"
+[27/29] media-vertical: Make a vertical 9:16 version of 'promo landscape.mp4' in the 'Video edit' folder inside 'S
+    -> PASS 100/100 (completed, 105.9s)
+[28/29] design-campaign: Make a 'Back to School Sale' design for 'Ade Stationery' (exercise books from N500, call 0
+    -> PASS 96/100 (completed, 533.8s)
+[29/29] design-lower-third: Make an animated lower third for 'Adaeze Okafor, Head of Sales' with a see-through backgro
+    -> PASS 100/100 (completed, 48.6s)
+{"baseline_set": "v1", "baseline_average": 90.6, "inputs_changed_in": [], "scenarios": 29, "average_score": 88.4, "pass": 25, "partial": 1, "fail": 3, "false_completion_rate": 0.07, "average_steps": 4.0, "average_seconds": 180.4, "by_category": {"Files and OS": {"n": 5, "score": 85.8}, "Data": {"n": 6, "score": 73.0}, "Documents": {"n": 2, "score": 96.0}, "Stress": {"n": 6, "score": 96.3}, "Creative": {"n": 4, "score": 83.8}, "Desktop": {"n": 2, "score": 98.0}, "Office": {"n": 2, "score": 98.0}, "Web": {"n": 1, "score": 100.0}, "Media": {"n": 1, "score": 100.0}}}
