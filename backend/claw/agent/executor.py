@@ -105,10 +105,25 @@ Rules:
      have told you before.
    - compose_mail writes a mail and opens it; it does not send it. Say that plainly: an unsent draft
   reported as sent is a lie the person will act on.
-- Keep final_answer short: one to three plain sentences.{persona}
+- Keep final_answer short: one to three plain sentences.{persona}{all_tools}
 
 Tools available (name, what it does, risk, argument schema):
 {tools}"""
+
+def all_tool_names(registry) -> str:
+    """Every tool by name, in the fixed part of the prompt: the same for every request, so the
+    engine reads it once and reuses it. It used to be the end of each request's catalogue
+    ("Also available: ..."), ~450 tokens re-read every time - ~7 s per request on 2 cores."""
+    return ("\n\nEvery tool S-CLAW has, by name (any of them can be called; full details for the ones "
+            "that fit this task are below): " + ", ".join(s.name for s in registry.all()))
+
+
+def fixed_instructions(data_dir, registry) -> str:
+    """The part of the action prompt that is the same for every request (rules, identity, tool names),
+    exactly as run_agent begins it - what the brain warm-up has the engine read in advance."""
+    from claw.agent import persona as _persona  # noqa: PLC0415
+    return EXEC_PROMPT.format(persona=_persona.for_prompt(data_dir), all_tools=all_tool_names(registry), tools="")
+
 
 REPLAN_PROMPT = """Two steps in a row did not work. Look at what has happened so far, say briefly why it went wrong,
 and give a short new plan for the rest of the task (at most 6 steps). If the task cannot be done, say so in the plan.
@@ -964,7 +979,7 @@ MIN_DETAILED = 10
 
 
 def tool_catalogue(registry: ToolRegistry, capabilities: set[str] | None = None,
-                   always: list[str] | None = None, task: str = "") -> str:
+                   always: list[str] | None = None, task: str = "", names_line: bool = True) -> str:
     """Full details for tools the plan needs; names only for the rest (keeps prompts small for small models).
 
     With `task`, the chosen capability's tools are ordered by how well they
@@ -1002,7 +1017,7 @@ def tool_catalogue(registry: ToolRegistry, capabilities: set[str] | None = None,
     def render(keep: int) -> str:
         out = [detail(s) for s in chosen[:keep]]
         rest = [s.name for s in chosen[keep:]] + others
-        if rest:
+        if rest and names_line:
             out.append("Also available (ask for details by using them): " + ", ".join(rest))
         return "\n".join(out)
 
@@ -1279,8 +1294,9 @@ async def run_agent(
                     # is remembered) last, so llama-server reuses the first ~1000 tokens from its
                     # cache instead of re-reading them - about 15 s per request on a 2-core laptop.
                     content=EXEC_PROMPT.format(persona=persona.for_prompt(getattr(ctx, "data_dir", None)),
+                                               all_tools=all_tool_names(registry),
                                                tools=tool_catalogue(
-                        registry, {"__none__"} if fitting else capabilities, fitting, task=task))
+                        registry, {"__none__"} if fitting else capabilities, fitting, task=task, names_line=False))
                     + person_limits.for_prompt()
                     + remembered(ctx, task)),
         ChatMessage(role="user", content=f"Task:\n<<<\n{task}\n>>>\n\nSuggested plan (adjust if needed):\n{plan_text}{hint}"),

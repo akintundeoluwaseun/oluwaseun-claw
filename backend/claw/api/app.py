@@ -254,6 +254,13 @@ def create_app(data_dir: Path, token: str) -> FastAPI:
             started = time.perf_counter()
             await state.brain.engine.ensure(model.id, model.model_path, model.mmproj_path)
             log_event(log, "brain warm", model=model.id, seconds=round(time.perf_counter() - started, 1))
+            # Then have it read the instructions every request starts with, while nobody waits:
+            # on a 2-core laptop that is ~15 s the first task no longer spends (docs/SPEED.md).
+            from claw.agent.executor import fixed_instructions  # noqa: PLC0415
+            adapter = await state.think_adapter()
+            if hasattr(adapter, "prime") and not state.runner.busy:
+                await adapter.prime(fixed_instructions(state.data_dir, state.registry))
+                log_event(log, "brain primed", seconds=round(time.perf_counter() - started, 1))
         except Exception:  # noqa: BLE001 - never let a warm-up stop the app starting
             log.info("brain warm-up did not run", exc_info=True)
 

@@ -20,7 +20,7 @@ LOOKS_LIKE_A_TOOL = re.compile(r"\b([a-z][a-z0-9]+(?:_[a-z0-9]+)+)\b")
 # Words with underscores that are not tools: argument names, JSON keys, risk levels.
 NOT_TOOLS = {
     "final_answer", "expected_result", "read_only", "local_write", "new_plan",
-    "system_prompt", "exec_prompt", "task_id", "json_schema",
+    "system_prompt", "exec_prompt", "task_id", "json_schema", "all_tools",  # all_tools: a template slot
 }
 
 

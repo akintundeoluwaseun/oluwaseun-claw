@@ -115,6 +115,14 @@ class OpenAICompatAdapter(ModelAdapter):
             raise ModelResponseError("The model server returned non-text content.")
         return content
 
+    async def prime(self, system: str) -> None:
+        """Have the engine read S-CLAW's fixed instructions now, while nobody is waiting, so the
+        first real request finds them in llama-server's prompt cache. One token is written."""
+        body = {"model": self.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": "ok"}],
+                "temperature": 0, "max_tokens": 1, "stream": False}
+        data = await self._request("POST", route(self.base_url, "chat/completions"), json=body, timeout=self.timeout_s)
+        _log_timings(data)
+
     async def see(self, png: bytes, question: str) -> str:
         """Ask about a screenshot (needs a model loaded with its vision file)."""
         import base64
