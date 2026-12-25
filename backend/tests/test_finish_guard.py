@@ -368,6 +368,9 @@ async def test_the_folder_named_in_the_request_is_used(tool_ctx):
     kept = spec.parse_args({"title": "x", "slides": [{"title": "y"}], "folder": "Elsewhere"})
     assert with_task_folder(t, "make_presentation", kept, tool_ctx).folder == "Elsewhere"
     assert with_task_folder("Make a deck about cats.", "make_presentation", args, tool_ctx).folder is None
+    # Benchmark build 58: the brain gave the folder ABOVE the one asked for; the asked one wins.
+    above = spec.parse_args({"title": "x", "slides": [{"title": "y"}], "folder": "S-CLAW Bench"})
+    assert with_task_folder(t, "make_presentation", above, tool_ctx).folder == str(d)
 
 
 def test_worded_sums_are_checked():

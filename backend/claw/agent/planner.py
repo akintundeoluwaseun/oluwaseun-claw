@@ -177,6 +177,18 @@ _SENDS = re.compile(r"\b(?:send|e-?mail|whatsapp|telegram|message|post|tweet|rep
 _RISK_ORDER = [RiskLevel.READ_ONLY, RiskLevel.LOCAL_WRITE, RiskLevel.EXTERNAL, RiskLevel.DESTRUCTIVE]
 
 
+#: A second job joined with "and": "read the invoices AND make a spreadsheet". "...and save it" and
+#: "...and tell me" belong to the one job. Benchmark build 58: those two-job requests, sent without a
+#: plan, failed - the brain guessed paths and claimed files it never made.
+_AND_JOB = re.compile(r"\band\s+(?!save\s+(?:it|them|this)\b|tell\s+me\b|list\s+(?:it|them)\b)(?:then\s+)?(?:make|create|write|read|save|send|copy|"
+                      r"move|put|list|open|e-?mail|compare|summari[sz]e|add|rename|export|print|share|upload|"
+                      r"download|organi[sz]e|sort|turn|convert|post)\b", re.I)
+#: The tools a plain one-job request may run without a plan: they make or find something by
+#: themselves. Anything that drives another app (launch_app...) or the web still gets planned -
+#: build 58, "open X in Premiere" without a plan went searching the web for Premiere.
+_PLANLESS_OK = {"find_files", "list_folder"}
+
+
 def quick_plan(task: str, tools: list[str], registry, policy: PermissionPolicy) -> Plan | None:
     """A plan without asking the brain, when the request is one plain job and the tools for it are known.
 
@@ -187,7 +199,11 @@ def quick_plan(task: str, tools: list[str], registry, policy: PermissionPolicy) 
     deletes still goes to the planner.
     """
     first = task.strip().split("\n\nEarlier in this conversation:")[0].strip()
-    if not tools or len(first) > 220 or _SEVERAL.search(first) or _SENDS.search(first) or first.count(".") > 1:
+    if not tools or len(first) > 220 or _SEVERAL.search(first) or _SENDS.search(first) or first.count(".") > 1 \
+            or _AND_JOB.search(first):
+        return None
+    from claw.tools.kinds import MAKES_FILES  # noqa: PLC0415
+    if not all(t in MAKES_FILES or t in _PLANLESS_OK for t in tools):
         return None
     specs = [registry.get(n) for n in tools]
     specs = [sp for sp in specs if sp is not None]

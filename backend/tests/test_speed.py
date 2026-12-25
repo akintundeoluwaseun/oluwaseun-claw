@@ -149,3 +149,26 @@ def test_a_long_page_keeps_the_parts_about_the_request():
     assert len(out) <= 2100
     assert out.startswith("Fix It Ado Ekiti") and "Screen replacement price: N25,000" in out
     assert focus("short text", "anything", 2000) == "short text"
+
+
+def test_benchmark_58_requests_are_planned_again():
+    """The speed shortcuts are only for plain one-job requests (benchmark build 58 regressions)."""
+    assert plan_for("Read the three invoices in the 'Invoices' folder and make a spreadsheet of supplier and total") is None
+    assert plan_for("Open my project 'wedding.prproj' in Adobe Premiere Pro and export it as MP4.") is None
+    assert plan_for("Find every PDF in my Documents folder and list them by date") is not None
+    assert plan_for("Read invoice.pdf in my Documents folder and tell me the total amount due") is None  # documents: planned
+    assert plan_for("Read the five notes in the 'Meeting notes' folder and save a report called 'action items'") is None
+    assert plan_for("Make a flyer for my shop and save it in Documents") is not None
+
+
+def test_by_type_is_not_typing():
+    t = "Organize the 'Downloads mess' folder: put the files into subfolders by type"
+    assert fitting_tools(t, REG) == ["sort_into_folders"]
+    assert "type_text" in fitting_tools("Open Notepad and type hello", REG)
+
+
+def test_found_nothing_is_left_to_the_brain():
+    from claw.agent.executor import claw_can_finish
+    rec = {"tool": "find_files", "outcome": "verified", "detail": "Found 0 file(s)."}
+    assert claw_can_finish("Which file is biggest in Old projects?", "find_files", rec, [rec], ["find_files"], True,
+                           {"files": []}) is None

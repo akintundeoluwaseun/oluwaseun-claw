@@ -114,8 +114,8 @@ def all_tool_names(registry) -> str:
     """Every tool by name, in the fixed part of the prompt: the same for every request, so the
     engine reads it once and reuses it. It used to be the end of each request's catalogue
     ("Also available: ..."), ~450 tokens re-read every time - ~7 s per request on 2 cores."""
-    return ("\n\nEvery tool S-CLAW has, by name (any of them can be called; full details for the ones "
-            "that fit this task are below): " + ", ".join(s.name for s in registry.all()))
+    return ("\n\nOther tools, by name only (ask for details by using them): "
+            + ", ".join(s.name for s in registry.all()))
 
 
 def fixed_instructions(data_dir, registry) -> str:
@@ -360,7 +360,7 @@ _FITTING: list[tuple[str, tuple[str, ...]]] = [
      r"|\b(?:find|list|show)\b.{0,30}\b(?:pdfs?|documents?|photos?|pictures?|videos?|images?|spreadsheets?|word files?)\b",
      ("find_files", "list_folder")),
     (r"\b(?:read|open|total|summari[sz]e)\b.*\.(?:pdf|docx?|xlsx)\b|\binvoice\b", ("read_document_pages", "summarize_document")),
-    (r"\bnotepad\b|\btype\b", ("launch_app", "type_text", "press_keys")),
+    (r"\bnotepad\b|(?<!\bby )(?<!\bfile )\btype\b(?!\s+(?:of|is)\b)", ("launch_app", "type_text", "press_keys")),
     (r"\bsave (?:it|this|that)?\s*as\b.*\.txt\b|\btext file\b", ("write_text_file", "check_file")),
     (r"\bverify\b|\bcheck (?:the|its) contents\b", ("check_file",)),
     (r"\bwhatsapp\b", ("check_whatsapp", "send_whatsapp_message")),
@@ -587,7 +587,9 @@ def claw_can_finish(task: str, tool: str, record: dict[str, Any], steps: list[di
                     fitting: list[str], single_job: bool, data: dict[str, Any] | None = None) -> str | None:
     """The final answer Claw can give itself, or None when the brain should look at the result."""
     if single_job and tool == "find_files" and record.get("outcome") == "verified" and len(steps) == 1:
-        return file_list_answer(str(record.get("detail") or ""), (data or {}).get("files"))
+        # Only when something was found: "found 0" usually means a filter was wrong, and the
+        # brain should get the chance to look again (benchmark build 58, files-largest).
+        return file_list_answer(str(record.get("detail") or ""), (data or {}).get("files")) if (data or {}).get("files") else None
     if not single_job or tool not in _SELF_REPORTING or record.get("outcome") != "verified":
         return None
     summary = str(record.get("detail") or "").strip()
@@ -731,17 +733,33 @@ def with_task_folder(task: str, tool: str, args, ctx):
     went to Documents, and the answer still said "saved in the Decks folder". A folder named in the
     request, that exists, is used for a making tool whose folder was left empty.
     """
-    if tool not in MAKES_FILES or "folder" not in type(args).model_fields or getattr(args, "folder", None):
+    if tool not in MAKES_FILES or "folder" not in type(args).model_fields:
         return args
     m = _TASK_FOLDER.search(task.split("\n")[0])
     if not m:
         return args
+    given = getattr(args, "folder", None)
+    named = m.group(1).strip()
+    if given and Path(str(given).replace("\\", "/")).name.lower() == named.lower():
+        return args
     from claw.tools.file_tools import folder_named  # noqa: PLC0415
     try:
-        found = folder_named(ctx, m.group(1))
+        found = folder_named(ctx, named)
     except Exception:  # noqa: BLE001 - two folders of that name: leave it to the brain
         return args
-    return args.model_copy(update={"folder": str(found)}) if found else args
+    if not found:
+        return args
+    if given:
+        # The brain named a folder ABOVE the one the person asked for ("S-CLAW Bench" for the
+        # 'Decks' folder inside it - benchmark build 58, twice): the person's folder wins.
+        try:
+            from claw.tools.file_tools import existing_folder  # noqa: PLC0415
+            parent = existing_folder(ctx, given)
+        except Exception:  # noqa: BLE001 - not a folder we can place: the brain's choice stands
+            return args
+        if parent not in Path(found).parents:
+            return args
+    return args.model_copy(update={"folder": str(found)})
 
 
 _NUM = r"\d[\d,]*(?:\.\d+)?"
@@ -1418,8 +1436,14 @@ async def run_agent(
         return None
 
     for step_no in range(1, limits.max_steps + 1):
-        must_act = (fitting and not steps and step_no == 1 and not person_limits.answer_only)
-        only = registry.get(fitting[0]) if must_act and len(fitting) == 1 else None
+        # Only for a plain one-job request (no planning call): with a plan, the fitting list can
+        # hold tools for other steps, and forcing one of them first sent "organise this folder
+        # by type" to launch_app (benchmark build 58).
+        must_act = (single_job and fitting and not steps and step_no == 1 and not person_limits.answer_only)
+        # The one-tool grammar (only that tool's arguments) was tried and taken out: benchmark
+        # build 58 showed the brain filling every optional field it was offered - four date
+        # filters on "which file is biggest" - so the general schema is used for all.
+        only = None
         if only is not None:
             action = await _next_action(adapter, messages, emit, step_no, window_tokens, one_tool_schema(only),
                                         implied={"action": "tool", "tool": only.name, "thought": ""},
