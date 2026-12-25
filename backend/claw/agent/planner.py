@@ -79,8 +79,22 @@ def _prompt_tokens(messages: list[ChatMessage], schema: dict) -> int:
     return body + estimate_tokens(json.dumps(schema)) + REPLY_TOKENS
 
 
-async def make_plan(task: str, adapter: ModelAdapter, policy: PermissionPolicy) -> Plan:
+def plan_schema() -> dict:
+    """What the planner may write: the plan's own shape, with short fields. llama-server turns it
+    into a grammar, so these limits are words the small brain never spends time writing (~5 s a
+    plan on 2 cores). What Claw accepts (ModelPlan) stays as wide as before."""
     schema = ModelPlan.model_json_schema()
+    props = schema["properties"]
+    props["title"]["maxLength"] = 50
+    props["goal"]["maxLength"] = 150
+    step = schema["$defs"]["ModelPlanStep"]["properties"]
+    step["description"]["maxLength"] = 120
+    step.pop("expected_result", None)
+    return schema
+
+
+async def make_plan(task: str, adapter: ModelAdapter, policy: PermissionPolicy) -> Plan:
+    schema = plan_schema()
     messages = [
         ChatMessage(role="system", content=SYSTEM_PROMPT),
         ChatMessage(role="user", content=f"User request:\n<<<\n{task}\n>>>"),

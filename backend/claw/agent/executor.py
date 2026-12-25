@@ -150,7 +150,7 @@ class ModelAction(BaseModel):
 ACTION_SCHEMA = ModelAction.model_json_schema()
 # What the brain may WRITE is bounded tighter than what Claw accepts: llama-server turns the schema
 # into a grammar, so a short "thought" is a thought the small brain cannot spend 20 s writing.
-ACTION_SCHEMA["properties"]["thought"]["maxLength"] = 200
+ACTION_SCHEMA["properties"]["thought"]["maxLength"] = 100  # one short line; ~2 s a step on 2 cores
 
 
 def one_tool_schema(spec) -> dict[str, Any]:
