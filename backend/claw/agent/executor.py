@@ -322,7 +322,8 @@ _FITTING: list[tuple[str, tuple[str, ...]]] = [
     (r"\b3d\b|\bblender\b|\bturntable\b|\brotating\b.{0,20}\b360|\b360\b.{0,20}\b(?:spin|rotat|turn)", ("make_3d_render",)),
     # Office: decks and PDFs.
     (r"\b(?:presentation|powerpoint|slides?|slide deck|deck|pptx)\b", ("make_presentation",)),
-    (r"\b(?:export|save|convert)\b.{0,40}\b(?:as |to |into )?(?:a )?pdf\b", ("export_pdf",)),
+    (r"\b(?:export|save|convert)\b.{0,40}\b(?:as |to |into )?(?:a )?pdf\b"
+     r"|\b(?:make|create|turn)\b.{0,10}\ba pdf (?:of|from|copy of)\b", ("export_pdf",)),
     # The computer: startup programs, memory, shortcuts, renaming many files, archives.
     (r"\b(?:start(?:s|ing)? (?:up |automatically)|startup|at start-?up|launch(?:es)? (?:at|on) (?:start|boot|sign))", ("list_startup_apps",)),
     (r"\b(?:memory|ram)\b.{0,40}\b(?:using|eating|consum|hog|most)|\b(?:using|eating|consuming)\b.{0,30}\b(?:memory|ram)\b", ("top_memory",)),
@@ -338,7 +339,7 @@ _FITTING: list[tuple[str, tuple[str, ...]]] = [
     # Tables: several files into one, duplicates, totals, charts.
     (r"\b(?:combine|merge|join)\b.{0,60}\b(?:csv|spreadsheets?|excel|sheets?|files)\b", ("combine_tables",)),
     (r"\bduplicate\w*\b.{0,60}\b(?:customers?|records?|rows?|contacts?|csv|spreadsheet)\b|\bdedup", ("remove_duplicates",)),
-    (r"\b(?:total|sum|add up)\b.{0,80}\b(?:csv|spreadsheets?|excel|sales|files)\b", ("table_totals",)),
+    (r"\b(?:total|sum|add up)\b.{0,80}\b(?:csv|xlsx|xls|columns?|spreadsheets?|excel|sales|files)\b", ("table_totals",)),
     (r"\bcharts?\b|\bgraphs?\b|\bdashboard\b", ("add_chart",)),
     (r"\bbreak[- ]?even\b|\bforecast\w*\b|\bproject(?:ion|ed)\b.{0,30}\b(?:sales|revenue)\b", ("build_model",)),
     # A video comes first: "a promotional video" is not a flyer.
@@ -351,7 +352,11 @@ _FITTING: list[tuple[str, tuple[str, ...]]] = [
     (r"\b(?:several|multiple|many|different|all (?:the )?)\s*(?:social[- ]media )?sizes\b|\bcampaign\b|\bresize(?:d)? for\b",
      ("make_campaign",)),
     (r"\bflyers?\b|\bposters?\b|\bbanners?\b|\badverts?\b|promotional", ("make_flyer",)),
-    (r"\bspreadsheets?\b|\bexcel\b|\.xlsx\b|\btable of\b", ("create_spreadsheet",)),
+    # Making a NEW sheet. A sheet that is named by its file ("in repairs.xlsx") is one to read or
+    # change, not to make (real Windows trial 19: "Add up the Price column in repairs.xlsx" was
+    # offered create_spreadsheet, and the brain answered that the file did not exist).
+    (r"\b(?:create|make|build|start|new|save|put|write)\b.{0,60}\b(?:spreadsheets?|excel(?! file\b)|sheet)\b|\btable of\b"
+     r"|\bspreadsheet (?:of|with|listing)\b|\bsave (?:it|them|this) as .{0,30}\.xlsx\b", ("create_spreadsheet",)),
     (r"\bcopy\b|\bback ?up\b", ("copy_files", "create_folder")),
     (r"\bnew folder\b|\bcreate (?:a )?folder\b", ("create_folder",)),
     (r"\bmove\b", ("move_file",)),
@@ -583,6 +588,29 @@ def _too_few_rows(task: str, steps: list[dict[str, Any]]) -> str | None:
 _SELF_REPORTING = MAKES_FILES - {"run_script", "create_folder", "download_file", "edit_text_file"}
 
 
+_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
+
+
+def section_shortfall(task: str, tool: str, detail: str) -> str:
+    """A report with fewer sections than were asked for (real Windows trial 19: "two sections,
+    Sales and Repairs" was saved with one, and reported as done)."""
+    if tool not in ("save_report", "make_document", "make_presentation"):
+        return ""
+    first = task.split("\n")[0]
+    m = re.search(r"\b(\d+|one|two|three|four|five|six|seven|eight)\s+(sections?|slides?|parts?)\b", first, re.I)
+    got = re.search(r"with (\d+) (?:section|slide)", detail)
+    if not m or not got:
+        return ""
+    want = int(m.group(1)) if m.group(1).isdigit() else _NUMBER_WORDS[m.group(1).lower()]
+    have = int(got.group(1))
+    if "slide" in m.group(2).lower() and "title slide included" in detail:
+        have -= 1
+    if have >= want:
+        return ""
+    return (f"You were asked for {want} {m.group(2)} and saved {have}. Save it again with all {want}, "
+            "each with its own heading and real content.")
+
+
 def claw_can_finish(task: str, tool: str, record: dict[str, Any], steps: list[dict[str, Any]],
                     fitting: list[str], single_job: bool, data: dict[str, Any] | None = None) -> str | None:
     """The final answer Claw can give itself, or None when the brain should look at the result."""
@@ -591,6 +619,8 @@ def claw_can_finish(task: str, tool: str, record: dict[str, Any], steps: list[di
         # brain should get the chance to look again (benchmark build 58, files-largest).
         return file_list_answer(str(record.get("detail") or ""), (data or {}).get("files")) if (data or {}).get("files") else None
     if not single_job or tool not in _SELF_REPORTING or record.get("outcome") != "verified":
+        return None
+    if section_shortfall(task, tool, str(record.get("detail") or "")):
         return None
     summary = str(record.get("detail") or "").strip()
     if not summary or len(steps) != sum(1 for s in steps if s.get("outcome") == "verified"):
@@ -727,15 +757,21 @@ def with_asked_sizes(task: str, tool: str, args):
     return args.model_copy(update={"sizes": asked})
 
 
+_SQUARE = re.compile(r"\bsquare\b|\binstagram post\b|\b1:1\b", re.I)
+
+
 def with_asked_shape(task: str, args):
     """A vertical video or story asked for, made square: benchmark build 59, "a 6 second vertical promo
     video for WhatsApp status" came out 1080x1080 because the brain chose size=square."""
-    if "size" not in type(args).model_fields or getattr(args, "size", None) == "story":
+    if "size" not in type(args).model_fields:
         return args
-    if not _VERTICAL.search(task.split("\n")[0]):
+    first = task.split("\n")[0]
+    # Real Windows trial 19: "a square flyer" came out A5 (1748x2480) because no size was sent.
+    want = "story" if _VERTICAL.search(first) else "square" if _SQUARE.search(first) else None
+    if want is None or getattr(args, "size", None) == want:
         return args
     try:
-        return args.model_copy(update={"size": type(args).model_validate({**args.model_dump(), "size": "story"}).size})
+        return args.model_copy(update={"size": type(args).model_validate({**args.model_dump(), "size": want}).size})
     except Exception:  # noqa: BLE001 - this tool has no story size
         return args
 
@@ -1723,6 +1759,9 @@ async def run_agent(
                 return stop
         else:
             consecutive_failures = 0
+            short = section_shortfall(task, spec.name, str(record.get("detail") or ""))
+            if short:
+                messages.append(ChatMessage(role="user", content=short))
             done = claw_can_finish(task, spec.name, record, steps, fitting, single_job,
                                    result.data if result is not None else None)
             if done:

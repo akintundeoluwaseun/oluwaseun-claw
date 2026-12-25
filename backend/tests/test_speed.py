@@ -236,3 +236,13 @@ def test_adverts_are_not_search_results():
     from claw.browser import extract
     src = open(extract.__file__).read()
     assert "y\\.js" in src and "aclick" in src
+
+
+def test_trial_19_square_and_sections():
+    from claw.agent.executor import section_shortfall, with_asked_shape
+    a = REG.get("make_flyer").parse_args({"title": "Seun Laptop Repairs"})
+    assert with_asked_shape("Make a square flyer for 'Seun Laptop Repairs'", a).size == "square"
+    t = "Write a short Word report called 'Weekly summary' with two sections, Sales and Repairs, and save it in Documents."
+    assert "asked for 2 sections" in section_shortfall(t, "save_report", "Saved the report 'Weekly summary' with 1 section(s)")
+    assert section_shortfall(t, "save_report", "Saved the report with 2 section(s)") == ""
+    assert section_shortfall("Make a 3-slide deck", "make_presentation", "Saved x.pptx with 4 slides (title slide included)") == ""
