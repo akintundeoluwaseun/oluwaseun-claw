@@ -2,6 +2,14 @@
 
 const q = window.quick;
 const $ = (id) => document.getElementById(id);
+
+// Light motion on a weaker computer (4 or fewer processor threads). The orb's shape-changing
+// animation repainted the window 60 times a second: measured, 28% of one core with nothing
+// happening, and more while the brain works - the brain on a 2-core laptop needs that core.
+// Here the orb keeps turning, in small steps, and does not change shape: about 5%.
+try {
+  if ((navigator.hardwareConcurrency || 8) <= 4) document.documentElement.dataset.lightMotion = 'true';
+} catch { /* full motion */ }
 let phase = 'idle';
 let shortcut = 'Ctrl+Shift+Space';
 let stopKeys = 'Ctrl+Alt+X';

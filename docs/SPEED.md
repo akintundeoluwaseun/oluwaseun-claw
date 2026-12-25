@@ -47,6 +47,19 @@ Other measurements:
 
 Speed numbers in this workspace vary by up to ±40% from run to run: llama-bench itself gave 51 ± 22 tokens/s for reading on a later run. So compare stages run close together, not runs hours apart.
 
+## The window itself
+
+These were measured in the real app (Electron on a virtual screen, no graphics card), as total processor time of its processes:
+
+| State | Before | After |
+|---|---|---|
+| Home screen, nothing happening | 28% of one core | 6% |
+| Claw working, home screen | 58% | 8% |
+| Claw working, task screen | — | 12% |
+
+- **The message box no longer "breathes" while Claw works.** Its animated border colour, under a large shadow, repainted the box 60 times a second, which cost about 40% of a core. It now keeps a steady brass edge while working.
+- **Light motion on weaker computers** (4 or fewer processor threads): the orb turns in steps and keeps its shape (no blob morphing), and the progress bar has no sweeping shine. Stronger computers keep the full animation.
+
 ## Not changed, measured
 
 - **Flash attention.** On this CPU, turning it off writes 23% faster but reads 12% slower. That nets out to almost nothing, and it is needed for the compact cache, so it stays on.

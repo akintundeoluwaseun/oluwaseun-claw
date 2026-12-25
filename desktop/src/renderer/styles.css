@@ -1091,7 +1091,11 @@ body[data-view="task"] .stage { padding-bottom: 0; }
 .btn-send:disabled { background: var(--surface-3); border-color: var(--surface-3); color: var(--ink-3); }
 
 /* While Claw works, the box's edge breathes in the accent colour. */
-body[data-working="true"] .reply, body[data-working="true"] .composer { animation: breathe 2.4s var(--ease) infinite; }
+/* While Claw works the box holds a steady brass edge. It used to "breathe" (an animated border
+   colour under a large shadow): measured, that repainted the box sixty times a second and took
+   about 40% of one processor core - the core the brain needs on a 2-core laptop. The moving dots
+   and the orb already show that work is going on. */
+body[data-working="true"] .reply, body[data-working="true"] .composer { border-color: var(--brass-line); }
 @keyframes breathe { 0%, 100% { border-color: var(--line-2); } 50% { border-color: var(--brass-line); } }
 @media (prefers-reduced-motion: reduce) {
   body[data-working="true"] .reply, body[data-working="true"] .composer { animation: none; border-color: var(--brass-line); }

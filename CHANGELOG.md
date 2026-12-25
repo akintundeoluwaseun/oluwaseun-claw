@@ -26,6 +26,10 @@
 - **Talk replies stream** into the window as they are written.
 - **Screenshots** are capped at 512 image tokens without a graphics card: 153 s → 25 s to read one on 2 cores.
 - **Two-core laptops are offered the Light brain.**
+- **The window takes less processor time:**
+  - The message box no longer animates while Claw works. That animation cost about 40% of a core.
+  - Weaker computers get light motion (an orb that turns in steps).
+  - Measured: idle 28% → 6% of one core, working 58% → 8%.
 - **Every brain call logs its timings** in claw.log. scripts/speed_trial.py measures where the time goes.
 
 ## Unreleased — Talk / Task switch

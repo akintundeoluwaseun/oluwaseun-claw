@@ -266,3 +266,12 @@ body[data-listening="yes"] .orb { --speed: 2; --c3: #7cf0c8; }
 @media (prefers-reduced-motion: reduce) {
   .orb > i, .orb-mark { animation-duration: 40s, 20s !important; }
 }
+
+/* Light motion (weaker computers, set by the window's script): the orb turns in steps and keeps
+   its shape, so the window is repainted a few times a second instead of sixty (docs/SPEED.md). */
+html[data-light-motion="true"] .orb > i { animation-name: orb-spin; animation-timing-function: steps(48); }
+html[data-light-motion="true"] .orb-mark { animation-timing-function: steps(48); }
+html[data-light-motion="true"] .mk-blades, html[data-light-motion="true"] .mk-bloom,
+html[data-light-motion="true"] .mk-ring { animation-timing-function: steps(24) !important; }
+/* The sweeping shine on the progress bar repainted it every frame (~6% of a core): a plain bar here. */
+html[data-light-motion="true"] .live-bar[data-active="true"] span { animation: none; }
