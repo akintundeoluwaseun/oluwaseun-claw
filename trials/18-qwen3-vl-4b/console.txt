@@ -1,0 +1,20 @@
+[1/10] Open Chrome and go to wikipedia.org.
+    -> completed in 150.6s; steps: launch_app=verified, open_url=failed, wait_for_window=verified, list_tabs=verified, new_tab=verified
+[2/10] Open Chrome and search for 'laptop repair Ado Ekiti'.
+    -> completed in 250.2s; steps: web_search=verified, open_search_result=failed, open_search_result=failed, web_search=verified, open_search_result=failed, open_search_result=failed, open_search_result=verified, save_links=verified
+[3/10] Open Edge and go to bbc.com.
+    -> completed in 107.0s; steps: launch_app=rejected, launch_app=failed, open_url=verified
+[4/10] Search the web for the price of a Dell Latitude 7490 in Nigeria and tell me what you find.
+    -> completed in 304.5s; steps: web_search=verified, open_search_result=failed, open_search_result=failed, open_search_result=failed, open_search_result=failed, web_search=verified, open_search_result=verified, read_page=done_unverified, web_search=verified, open_search_result=failed, open_search_result=failed
+[5/10] Search the web for free video editing software and save the top 3 links in Documents.
+    -> failed in 280.5s; steps: ; error: The model server returned an error (400): {"error":{"code":400,"message":"request (8543 tokens) exceeds the available context size (8192 tokens), try increasing it","type":"exceed_context_size_error","n_prompt_tokens":8543,"n_ctx":8192}}
+[6/10] Open Chrome, go to github.com, and tell me the page title.
+    -> timed_out_by_trial in 900.3s; steps: ; error: Stopped by you.
+[7/10] Open Chrome and open a new tab.
+    -> completed in 120.5s; steps: new_tab=verified
+[8/10] What is today's date and time?
+    -> completed in 3.1s; steps: 
+[9/10] How much free space is on my C drive?
+    -> completed in 75.6s; steps: disk_space=failed, disk_space=failed, disk_space=verified
+[10/10] Is Chrome running right now?
+    -> completed in 33.2s; steps: is_program_running=verified
