@@ -123,3 +123,17 @@ def test_a_two_core_laptop_is_offered_the_light_brain():
     quad = Hardware(total_ram_gb=8, available_ram_gb=6, cpu_cores=8, gpu_name=None, gpu_vram_gb=None, physical_cores=4)
     assert recommended(weak).id == "qwen3-vl-2b" and recommended(ht).id == "qwen3-vl-2b"
     assert recommended(quad).id == "qwen3-vl-4b"
+
+
+def test_the_read_instructions_are_kept_per_brain_on_disk():
+    from claw.runtime.engine import LlamaServer
+    e = LlamaServer(binary=None)
+    assert e.cache_file("local-s-claw-brain-light-2b") == "local-s-claw-brain-light-2b-prefix.bin"
+    assert "/" not in e.cache_file("../evil/name") and "\\\\" not in e.cache_file("a\\\\b")
+
+
+def test_a_brain_gets_a_cache_folder(tmp_path):
+    from claw.runtime.brain import Brain
+    from claw.runtime.store import ModelStore
+    b = Brain(ModelStore(tmp_path))
+    assert b.engine.cache_dir == tmp_path / "models" / "engine-cache" and b.engine.cache_dir.is_dir()

@@ -46,6 +46,14 @@ class Brain:
     _dl_task: asyncio.Task | None = None
     _dl_cancel: asyncio.Event = field(default_factory=asyncio.Event)
 
+    def __post_init__(self):
+        if self.engine.cache_dir is None:
+            self.engine.cache_dir = self.store.root / "engine-cache"
+            try:
+                self.engine.cache_dir.mkdir(parents=True, exist_ok=True)
+            except OSError:
+                self.engine.cache_dir = None
+
     # ---------- choosing ----------
     def active_model(self, selected: str | None) -> InstalledModel | None:
         installed = [m for m in self.store.list() if m.present()]
@@ -110,6 +118,11 @@ class Brain:
             await self.engine.ensure(m.id, m.model_path, m.mmproj_path)
         except EngineError as exc:
             raise ModelNotFound(exc.message, exc.hint) from exc
+        if self.engine.restored_at != self.engine.status.started_at:
+            # A fresh engine (first start, or back after an idle unload): give it back the
+            # instructions it read last time instead of letting the request re-read them.
+            self.engine.restored_at = self.engine.status.started_at
+            await self.engine.slot("restore", m.id)
         a = OpenAICompatAdapter(self.engine.base_url, m.id, timeout_s=timeout_s, temperature=temperature)
         a.api_key = self.engine.api_key
         a.vision = m.vision

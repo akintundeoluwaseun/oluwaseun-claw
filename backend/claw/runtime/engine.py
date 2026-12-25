@@ -145,6 +145,32 @@ class LlamaServer:
     #: 448 MB less memory for the Light brain (more for the bigger ones) - on an 8 GB laptop the
     #: difference between running and swapping. Turned off by itself if the engine refuses it.
     small_kv: bool = True
+    #: Where the engine may save and restore what it has already read (llama-server
+    #: --slot-save-path). S-CLAW's fixed instructions, read once (~21 s on 2 cores), are saved
+    #: there and restored in 0.03 s whenever the engine starts again - after an idle unload too.
+    cache_dir: Path | None = None
+    restored_at: float | None = None
+
+    def cache_file(self, model_id: str) -> str:
+        """The saved-instructions file for one brain (llama-server takes a bare file name)."""
+        return re.sub(r"[^A-Za-z0-9_.-]", "_", model_id)[:80] + "-prefix.bin"
+
+    async def slot(self, action: str, model_id: str) -> bool:
+        """Save or restore the engine's prompt cache for this brain; False if it could not."""
+        if not self.cache_dir or not self.running() or self.status.state != "ready":
+            return False
+        name = self.cache_file(model_id)
+        if action == "restore" and not (self.cache_dir / name).is_file():
+            return False
+        try:
+            async with httpx.AsyncClient(timeout=60, trust_env=False) as client:
+                r = await client.post(f"{self.base_url}/slots/0", params={"action": action}, json={"filename": name},
+                                      headers={"Authorization": f"Bearer {self.api_key}"})
+            ok = r.status_code == 200
+        except httpx.HTTPError:
+            ok = False
+        log_event(log, f"engine cache {action}", ok=ok, model=model_id)
+        return ok
 
     @property
     def base_url(self) -> str:
@@ -201,6 +227,7 @@ class LlamaServer:
             "--host", "127.0.0.1", "--port", str(self.port), "--api-key", self.api_key,
             "-c", str(self.ctx_size), *engine_speed_args(hw),
             *(["-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0"] if self.small_kv else []),
+            *(["--slot-save-path", str(self.cache_dir)] if self.cache_dir else []),
             "--jinja", "--no-webui", "--parallel", "1",
         ]
         if mmproj_path:

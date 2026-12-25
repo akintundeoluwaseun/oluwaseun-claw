@@ -6,6 +6,7 @@
   - The brain uses one thread per real core. A 2-core laptop got one thread before, which halved the speed.
   - It runs at below-normal priority, so the window stays smooth.
   - The prompt cache is bounded, and the working memory is compact (8-bit) with a fallback.
+- **Restored after a restart:** what the engine has read is saved to disk and restored in 0.03 s (instead of about 21 s), including after an idle unload.
 - **What the brain re-reads:**
   - The fixed instructions, identity and tool names come first in every request, so the engine reuses them.
   - The engine reads them (and the planning prompt) at start-up.
