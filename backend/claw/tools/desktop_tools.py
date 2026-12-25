@@ -45,7 +45,7 @@ def _real_new(windows, before) -> list:
             and (w.title or "").strip().lower() not in _SHELL_TITLES]
 
 
-VISIBLE_LAUNCH_S = 8.0  # how long the Start-menu way gets before Claw opens the app directly
+VISIBLE_LAUNCH_S = 15.0  # how long the Start-menu way gets before Claw opens the app directly (Chrome's first start is slow)
 LAUNCH_TIMEOUT_S = 15.0
 
 BLOCKED_COMBOS = [{"ctrl", "alt", "delete"}, {"alt", "tab"}, {"ctrl", "escape"}, {"ctrl", "shift", "escape"}]
@@ -385,6 +385,15 @@ async def launch_app(args: LaunchArgs, ctx: ToolContext) -> ToolResult:
         await asyncio.sleep(0.5)
         new = _real_new(await _d(ctx, "list_windows"), before)
     if not new:
+        # Chrome and others reuse the window they already have instead of opening another (real
+        # Windows trial 14: the second "open Chrome" waited for a new window that never came).
+        already = await _running_window(ctx, args.name) or await _running_window(ctx, app.name)
+        if already is not None:
+            await _d(ctx, "focus_window", already.handle)
+            await asyncio.sleep(SETTLE_S)
+            _use(ctx, already)
+            return ToolResult(True, f"{app.name} was already open: switched to '{already.title}'.",
+                              {"app": app.name, "title": already.title, "was_running": True}, True)
         return ToolResult(False, f"Started {app.name}, but no new window appeared within {LAUNCH_TIMEOUT_S:.0f} seconds.",
                           {"app": app.name}, False)
     win = new[0]

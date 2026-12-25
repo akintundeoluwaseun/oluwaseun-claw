@@ -358,3 +358,13 @@ async def test_an_address_goes_into_the_persons_own_browser():
     assert ("keys", ["ctrl", "l"]) in hands.done and ("type", "https://wikipedia.org") in hands.done
     desk.last_process = "notepad.exe"
     assert await _in_persons_browser("https://wikipedia.org", SimpleNamespace(desktop=desk)) is None
+
+
+async def test_an_app_that_reuses_its_window_counts_as_opened(desk_ctx, monkeypatch):
+    """Real Windows trial 14: Chrome already open, "open Chrome" waited for a new window that never came."""
+    from claw.tools import desktop_tools
+    monkeypatch.setattr(desktop_tools, "LAUNCH_TIMEOUT_S", 1.0)
+    await call(desk_ctx, "launch_app", name="Notepad")
+    monkeypatch.setattr(desk_ctx.fake, "launch", lambda target: None)   # a second start opens nothing new
+    r = await call(desk_ctx, "launch_app", name="Notepad")
+    assert r.ok and r.data["was_running"] and "already open" in r.summary
