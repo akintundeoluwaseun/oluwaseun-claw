@@ -1,0 +1,12 @@
+[
+ "Open Notepad and type 'Shopping list: rice, beans, oil'.",
+ "Open Notepad, type 'Meeting at 3pm', and save it as meeting.txt in Documents.",
+ "Make a text file called todo.txt in Documents with three lines: call Tunde, buy airtime, fix laptop.",
+ "Read todo.txt in my Documents and tell me the second line.",
+ "Open Notepad, type 'hello world', then select all the text and copy it.",
+ "Create a folder called Receipts in Documents.",
+ "Copy todo.txt from Documents into the Receipts folder.",
+ "Rename todo.txt in the Receipts folder to tasks.txt.",
+ "How many files are in my Documents folder?",
+ "Find the newest file in my Documents folder."
+]
