@@ -398,3 +398,11 @@ def test_control_is_another_word_for_the_box_name():
     from claw.tools.registry import build_registry
     a = build_registry().get("type_into").parse_args({"control": "address bar", "text": "google.com"})
     assert a.name == "address bar"
+
+
+def test_open_a_browser_and_search_goes_to_the_search_page_in_it():
+    from claw.agent.executor import obvious_first_step
+    t = "Open Chrome and search for 'laptop repair Ado Ekiti'."
+    assert obvious_first_step(t, [], []).tool == "launch_app"
+    b = obvious_first_step(t, [], [{"tool": "launch_app", "outcome": "verified"}])
+    assert b.tool == "open_url" and b.args["url"] == "https://www.google.com/search?q=laptop+repair+Ado+Ekiti"

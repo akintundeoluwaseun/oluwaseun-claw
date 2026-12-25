@@ -939,6 +939,12 @@ def obvious_first_step(task: str, fitting: list[str], steps: list[dict[str, Any]
     first = task.strip().split("\n")[0]
     web = re.search(r"\bopen\s+(?:google\s+)?(chrome|edge|microsoft edge|firefox)\b.*?\b(?:go to|open|visit|load)\s+"
                     r"((?:https?://)?[\w-]+(?:\.[\w-]+)+(?:/\S*)?)", first, re.I)
+    if not web:
+        find = re.search(r"\bopen\s+(?:google\s+)?(chrome|edge|microsoft edge|firefox)\b.*?\bsearch\s+(?:for\s+)?"
+                         r"['\"\u2018\u201c]?(.+?)['\"\u2019\u201d]?[.!]?\s*$", first, re.I)
+        if find:
+            from urllib.parse import quote_plus  # noqa: PLC0415
+            web = re.match(r"(.*)\x00(.*)", f"{find.group(1)}\x00https://www.google.com/search?q={quote_plus(find.group(2))}")
     if web:
         # "Open Chrome and go to google.com": the browser on screen, then the address in its bar
         # (real Windows trial 16: the brain tried to type into a control it could not name).
