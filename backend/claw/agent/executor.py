@@ -164,7 +164,7 @@ def first_step_schema(tools: list[str]) -> dict[str, Any]:
     return {
         "type": "object",
         "properties": {
-            "thought": {"type": "string", "maxLength": 200},
+            "thought": {"type": "string", "maxLength": 80},  # one short line: it is shown, not used
             "action": {"type": "string", "enum": ["tool"]},
             "tool": {"type": "string", "enum": list(tools)},
             "args": {"type": "object", "additionalProperties": True},
@@ -571,8 +571,10 @@ _SELF_REPORTING = MAKES_FILES - {"run_script", "create_folder", "download_file",
 
 
 def claw_can_finish(task: str, tool: str, record: dict[str, Any], steps: list[dict[str, Any]],
-                    fitting: list[str], single_job: bool) -> str | None:
+                    fitting: list[str], single_job: bool, data: dict[str, Any] | None = None) -> str | None:
     """The final answer Claw can give itself, or None when the brain should look at the result."""
+    if single_job and tool == "find_files" and record.get("outcome") == "verified" and len(steps) == 1:
+        return file_list_answer(str(record.get("detail") or ""), (data or {}).get("files"))
     if not single_job or tool not in _SELF_REPORTING or record.get("outcome") != "verified":
         return None
     summary = str(record.get("detail") or "").strip()
@@ -582,6 +584,21 @@ def claw_can_finish(task: str, tool: str, record: dict[str, Any], steps: list[di
     if premature_finish(summary, steps, fitting, wants_save=wants_save, task=task) or _unfinished_recipe(task, steps):
         return None
     return summary
+
+
+def file_list_answer(summary: str, files: Any) -> str | None:
+    """"Find every PDF and list them by date": the list itself, from what find_files returned.
+
+    Written by Claw rather than retold by the brain: the retelling was a whole extra turn
+    (~19 s on 2 cores) and is where a file can go missing or a date get changed."""
+    if not isinstance(files, list):
+        return None
+    if not files:
+        return summary
+    lines = [f"- {Path(str(f.get('path', ''))).name} ({f.get('modified', '')}) in {Path(str(f.get('path', ''))).parent}"
+             for f in files[:25] if isinstance(f, dict)]
+    more = f"\n…and {len(files) - 25} more." if len(files) > 25 else ""
+    return summary + "\n" + "\n".join(lines) + more
 
 
 def premature_finish(final: str, steps: list[dict[str, Any]], fitting: list[str], example: str = "",
@@ -1539,7 +1556,8 @@ async def run_agent(
                 return stop
         else:
             consecutive_failures = 0
-            done = claw_can_finish(task, spec.name, record, steps, fitting, single_job)
+            done = claw_can_finish(task, spec.name, record, steps, fitting, single_job,
+                                   result.data if result is not None else None)
             if done:
                 # One plain job, made and checked: the tool's own checked report is the answer.
                 # Asking the brain to retell it cost a whole turn (15-20 s on 2 cores) and the

@@ -105,6 +105,15 @@ class FakeModelServer:
                 reply = server.replies.popleft() if server.replies else server.default_reply
                 if self.path == "/api/chat":
                     self._send(200, {"model": body["model"], "message": {"role": "assistant", "content": reply}, "done": True})
+                elif self.path == "/v1/chat/completions" and body.get("stream"):
+                    # Server-sent events, word by word, as llama-server streams.
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.end_headers()
+                    for word in reply.split(" "):
+                        piece = {"choices": [{"index": 0, "delta": {"content": word + " "}}]}
+                        self.wfile.write(b"data: " + json.dumps(piece).encode() + b"\n\n")
+                    self.wfile.write(b"data: [DONE]\n\n")
                 elif self.path == "/v1/chat/completions":
                     self._send(200, {"choices": [{"index": 0, "message": {"role": "assistant", "content": reply}}]})
                 else:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 import uuid
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
@@ -168,12 +169,24 @@ class TaskRunner:
                 adapter = await state.think_adapter()
                 emit("model_call", {"provider": adapter.provider, "model": adapter.model, "purpose": "chat"})
                 name = persona.identity(state.data_dir).get("name", "S-CLAW")
-                reply = (await adapter.chat([
+                talk = [
                     ChatMessage(role="system", content=(conversation.TALK_SYSTEM if mode == "talk"
                                                         else conversation.CHAT_SYSTEM).format(name=name)),
                     *([ChatMessage(role="user", content=context)] if context else []),
                     ChatMessage(role="user", content=task_text),
-                ])).strip()
+                ]
+                if hasattr(adapter, "chat_stream"):
+                    # Shown as it is written (docs/SPEED.md): at most two updates a second.
+                    last = [0.0]
+
+                    def partial(text: str) -> None:
+                        now = time.monotonic()
+                        if now - last[0] >= 0.5:
+                            last[0] = now
+                            emit("reply_partial", {"text": text[-4000:]})
+                    reply = (await adapter.chat_stream(talk, partial)).strip()
+                else:
+                    reply = (await adapter.chat(talk)).strip()
             except Exception as exc:  # noqa: BLE001 - a chat reply must never fail the task
                 log_event(log, "chat reply failed", error=str(exc))
                 reply = ""

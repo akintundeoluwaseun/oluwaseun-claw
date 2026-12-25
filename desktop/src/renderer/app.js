@@ -630,7 +630,7 @@ function brainLabel(id) {
 
 function renderAudit(events) {
   $('plan-events').replaceChildren(
-    ...events.map((e) => {
+    ...events.filter((e) => e.kind !== 'reply_partial').map((e) => {
       const time = new Date(e.ts).toLocaleTimeString();
       const d = e.data || {};
       const extra = d.message || d.detail || d.tool || (d.model ? brainLabel(d.model) : '') || (d.steps !== undefined ? `${d.steps} steps` : '');
@@ -843,9 +843,15 @@ function renderRun(body) {
   } else {
     card.hidden = true;
     $('claw-working').hidden = !ACTIVE.has(run.status);
-    $('claw-working-text').textContent = run.status === 'planning' || run.status === 'created'
-      ? 'Thinking about how to do this…'
-      : 'Working on it. Each step appears on the right as it happens.';
+    // A Talk reply is shown as the brain writes it: on a slow laptop the first words arrive
+    // in about a second, the whole answer in ten or twenty.
+    const partial = [...run.events].reverse().find((e) => e.kind === 'reply_partial');
+    $('claw-working').dataset.streaming = String(Boolean(partial && ACTIVE.has(run.status)));
+    $('claw-working-text').textContent = partial && ACTIVE.has(run.status)
+      ? partial.data.text
+      : run.status === 'planning' || run.status === 'created'
+        ? 'Thinking about how to do this…'
+        : 'Working on it. Each step appears on the right as it happens.';
   }
 
   if (body.plan) {

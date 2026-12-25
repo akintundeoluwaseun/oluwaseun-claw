@@ -115,6 +115,46 @@ class OpenAICompatAdapter(ModelAdapter):
             raise ModelResponseError("The model server returned non-text content.")
         return content
 
+    async def chat_stream(self, messages: list[ChatMessage], on_text) -> str:
+        """A plain reply, word by word: `on_text(text_so_far)` is called as it grows.
+
+        For Talk replies. On a 2-core laptop the Light brain writes about ten words a second, so a
+        full answer takes 10-20 s; shown as it is written, the first words appear in about one."""
+        self.require_model()
+        body = {"model": self.model, "messages": [m.model_dump() for m in messages],
+                "temperature": self.temperature, "stream": True, "max_tokens": self.max_tokens}
+        url = f"{api_root(self.base_url)}{route(self.base_url, 'chat/completions')}"
+        headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
+        text = ""
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout_s, trust_env=False) as client:
+                async with client.stream("POST", url, json=body, headers=headers) as resp:
+                    if resp.status_code >= 400:
+                        await resp.aread()
+                        raise ModelError(f"The model server returned an error ({resp.status_code}): {resp.text[:300]}")
+                    async for line in resp.aiter_lines():
+                        if not line.startswith("data:"):
+                            continue
+                        chunk = line[5:].strip()
+                        if chunk == "[DONE]":
+                            break
+                        try:
+                            import json as _json  # noqa: PLC0415
+                            data = _json.loads(chunk)
+                        except ValueError:
+                            continue
+                        _log_timings(data)
+                        for choice in data.get("choices") or []:
+                            piece = (choice.get("delta") or {}).get("content")
+                            if isinstance(piece, str) and piece:
+                                text += piece
+                                on_text(text)
+        except httpx.HTTPError as exc:
+            if text:
+                return text  # keep what was said before the line dropped
+            raise ModelServerUnavailable(f"Network error talking to the model server: {exc}") from exc
+        return text
+
     async def prime(self, system: str) -> None:
         """Have the engine read S-CLAW's fixed instructions now, while nobody is waiting, so the
         first real request finds them in llama-server's prompt cache. One token is written."""

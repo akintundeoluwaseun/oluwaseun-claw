@@ -1361,3 +1361,7 @@ body[data-view="task"] .stage { padding-bottom: var(--s4); }
 .mode-switch-compact .mode-opt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 body[data-mode="talk"] #plan-btn { display: none; }
 @media (prefers-reduced-motion: reduce) { .mode-opt { transition: none; } }
+
+/* A Talk reply being written: the text itself, as a paragraph, not a status line. */
+.claw-working[data-streaming="true"] { align-items: flex-start; color: var(--ink); font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
+.claw-working[data-streaming="true"] .working-dots { margin-top: 9px; }

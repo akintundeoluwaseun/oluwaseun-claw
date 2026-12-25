@@ -28,3 +28,8 @@ test('the choice is remembered, and Task is the default', () => {
   assert.match(js, /localStorage\.setItem\('claw\.mode'/);
   assert.match(js, /saved = 'task'/);
 });
+
+test('a Talk reply is shown while it is written, and kept out of the audit list', () => {
+  assert.match(js, /e\.kind === 'reply_partial'/);
+  assert.match(js, /filter\(\(e\) => e\.kind !== 'reply_partial'\)/);
+});

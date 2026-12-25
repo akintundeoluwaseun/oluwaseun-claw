@@ -88,3 +88,28 @@ def test_an_empty_unknown_argument_does_not_fail_the_step():
     from claw.tools.base import ToolError
     with pytest.raises(ToolError):
         spec.parse_args({"title": "Sale", "colour_scheme": "blue"})
+
+
+def test_claw_lists_the_files_it_found():
+    from claw.agent.executor import claw_can_finish
+    rec = {"tool": "find_files", "outcome": "verified", "detail": "Found 2 file(s) under /root/Documents."}
+    files = [{"path": "/root/Documents/notes.pdf", "modified": "2026-12-23 06:05"},
+             {"path": "/root/Documents/a/invoice.pdf", "modified": "2026-12-19 06:05"}]
+    ans = claw_can_finish("Find every PDF in my Documents", "find_files", rec, [rec], ["find_files"], True, {"files": files})
+    assert ans.splitlines() == ["Found 2 file(s) under /root/Documents.",
+                                "- notes.pdf (2026-12-23 06:05) in /root/Documents",
+                                "- invoice.pdf (2026-12-19 06:05) in /root/Documents/a"]
+    assert claw_can_finish("Find every PDF", "find_files", rec, [rec], ["find_files"], False, {"files": files}) is None
+
+
+def test_a_talk_reply_streams_word_by_word(fake_server):
+    import asyncio
+    from claw.models.base import ChatMessage
+    from claw.models.openai_compat import OpenAICompatAdapter
+    fake_server.replies.clear()
+    fake_server.replies.append("RAM is short-term memory and storage keeps files")
+    a = OpenAICompatAdapter(fake_server.base_url, fake_server.models[0], 30, 0.2)
+    seen = []
+    text = asyncio.run(a.chat_stream([ChatMessage(role="user", content="hi")], seen.append))
+    assert text.strip() == "RAM is short-term memory and storage keeps files"
+    assert len(seen) == 8 and seen[0] == "RAM "  # one call per word
