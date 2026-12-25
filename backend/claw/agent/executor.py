@@ -1768,6 +1768,18 @@ async def _next_action(adapter: ModelAdapter, messages: list[ChatMessage], emit:
             emit("model_reply_rejected", {"step": step_no, "problem": exc.message})
             continue
         except ModelError as exc:
+            over = re.search(r"request \((\d+) tokens\) exceeds the available context size \((\d+) tokens\)", exc.message)
+            if over and attempt == 1:
+                # Real Windows trial 18: the estimate said it fit, the engine counted 8,543 of 8,192
+                # (page addresses and JSON cost more tokens than plain words). Trim by what the engine
+                # actually counted, with room to spare, and ask again.
+                excess = int(over.group(1)) - int(over.group(2))
+                window_tokens = max(2048, window_tokens - excess - 600)
+                fitted = fit_context(messages, window_tokens)
+                sent = fitted.messages
+                emit("context_trimmed", {"step": step_no, "dropped": fitted.dropped, "window_tokens": window_tokens,
+                                         "engine_counted": int(over.group(1))})
+                continue
             if implied is None or "(400)" not in exc.message:
                 raise
             # The engine could not turn this tool's argument shape into a grammar: ask the

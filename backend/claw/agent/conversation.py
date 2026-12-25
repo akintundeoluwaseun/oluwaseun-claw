@@ -253,6 +253,10 @@ def quick_reply(text: str, name: str = "S-CLAW", standalone: bool = True) -> str
     return None
 
 
+_CLOCK = re.compile(r"^\s*(?:what(?:'s| is)|tell me)\s+(?:the\s+|today's\s+)?(?:date|time|day)(?:\s+(?:and|&)\s+(?:the\s+)?(?:date|time|day))?"
+                    r"(?:\s+(?:today|now|right now|is it))?\s*\??\s*$|^\s*what day is (?:it|today)\s*\??\s*$|^\s*what time is it\s*\??\s*$", re.I)
+
+
 def _canned(t: str, name: str, standalone: bool) -> str | None:
     """The table itself, run against a whole message or against what follows a greeting."""
     if _GREETING.match(t):
@@ -265,6 +269,12 @@ def _canned(t: str, name: str, standalone: bool) -> str | None:
         return "Running, and ready. What's the job?"
     if standalone and _OK.match(t):
         return "Right."
+    if _CLOCK.match(t):
+        # Real Windows trial 18: the brain answered "Today is [current date], at [current time]".
+        # The computer's clock knows; the brain does not.
+        import datetime as _dt  # noqa: PLC0415
+        now = _dt.datetime.now()
+        return f"It is {now.strftime('%A')}, {now.day} {now.strftime('%B %Y')}, and the time is {now.strftime('%H:%M')}."
     if _CAPABILITY.match(t):
         return (f"{name} works your computer for you: files and folders, PDFs and scans, spreadsheets and "
                 "documents, the browser, and apps like Notepad and Calculator. Describe the result you want "

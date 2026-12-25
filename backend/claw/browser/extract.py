@@ -6,6 +6,7 @@ to the model only as quoted data.
 
 from __future__ import annotations
 
+import re
 from urllib.parse import parse_qs, unquote, urlparse
 
 from claw.browser import search
@@ -169,6 +170,10 @@ async def search_results(page, engine: str) -> list[dict]:
     for r in results:
         url = unwrap_redirect(r["url"])
         if url in seen or not url.startswith(("http://", "https://")):
+            continue
+        # Paid adverts are not results (real Windows trial 18: DuckDuckGo's y.js ad links,
+        # hundreds of characters long, were opened and failed four times in a row).
+        if re.search(r"duckduckgo\.com/y\.js|bing\.com/aclick|googleadservices\.com|/aclk\?|[?&]ad_domain=", url):
             continue
         seen.add(url)
         cleaned.append({"title": r["title"][:200], "url": url, "snippet": r.get("snippet", "")[:300]})

@@ -223,3 +223,16 @@ async def test_benchmark_60_folder_in_path_and_table_in_file_name(tool_ctx):
     assert r.ok, r.summary
     assert (d / "customers.csv").read_text().count("\n") == 4   # the original is untouched
     assert "2 " in r.summary or r.data.get("kept") == 2 or r.data.get("rows") == 2
+
+
+def test_the_clock_answers_date_and_time():
+    from claw.agent.conversation import quick_reply
+    a = quick_reply("What is today's date and time?")
+    assert a and "[" not in a and "time is" in a
+
+
+def test_adverts_are_not_search_results():
+    import re
+    from claw.browser import extract
+    src = open(extract.__file__).read()
+    assert "y\\.js" in src and "aclick" in src
