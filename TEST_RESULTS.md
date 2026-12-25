@@ -10,6 +10,12 @@ Evidence: ci-evidence:trials/13-qwen3-vl-4b. GitHub's Windows machine, real apps
   - "Open Chrome" named the Start-search box as the new window. Windows' own Start and search windows are now ignored.
   - "go to wikipedia.org" loaded the page in S-CLAW's hidden browser, not the Chrome window on screen. It now types the address into that window's address bar.
   - Calculator: "25*4=" was called a typing failure because the display shows the result. The display is now read as the answer.
+- **Trials 14 and 15, after those fixes:**
+  - Notepad and Paint opened through the Start menu every time. Notepad's typing was read back and matched.
+  - Chrome opened directly after the Start-menu attempt gave no window in time.
+  - "open Chrome" when it was already open: since trial 15, Claw switches to the open window.
+  - Calculator: trial 14 answered 100 correctly. In trial 15 the typing was repeated, because only the label "Result" was read. Its "Display is …" value is now read instead.
+  - The Wikipedia address was typed into the real Chrome address bar. The window title stayed 'Google Chrome', so the step was honestly marked as not confirmed. Why it did not change is not known.
 - **Not checkable on that machine:** that the mouse movement looks smooth. It has no one watching the screen.
 
 ## Challenge benchmarks for the speed work, Standard brain, 25 Dec 2026

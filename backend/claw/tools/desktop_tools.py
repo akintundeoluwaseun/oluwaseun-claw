@@ -504,8 +504,23 @@ async def type_text(args: TypeArgs, ctx: ToolContext) -> ToolResult:
     if "calculator" in (ctx.desktop.last_title or "").lower() or "calculator" in (ctx.desktop.last_process or "").lower():
         # Calculator shows the RESULT, not what was typed (real Windows trial: "25*4=" was called
         # a typing failure because the display said "Result..."). Its display is the answer.
-        return ToolResult(True, f"Typed {len(args.text)} characters into Calculator. Its display now reads: "
-                                f"\"{norm(back)[-80:]}\".", {"chars": len(args.text), "display": norm(back)[-80:]}, verified=True)
+        # The focused element is a label ("Result"); the number is in the control named
+        # "Display is 100" (real Windows trial 15).
+        shown = ""
+        try:
+            await asyncio.sleep(0.4)
+            for c in await _d(ctx, "controls", ctx.desktop.last_window, 120):
+                m = re.match(r"\s*Display is\s+(.+)", c.name or "", re.I)
+                if m:
+                    shown = m.group(1).strip()
+                    break
+        except Exception:  # noqa: BLE001
+            shown = ""
+        if shown:
+            return ToolResult(True, f"Typed {args.text!r} into Calculator. The display shows {shown}.",
+                              {"chars": len(args.text), "display": shown}, verified=True)
+        return ToolResult(True, f"Typed {len(args.text)} characters into Calculator, but its display could not be read: "
+                                "use look_at_window to see the result.", {"chars": len(args.text)}, verified=False)
     if norm(args.text) in norm(back):
         return ToolResult(True, f"Typed {len(args.text)} characters and read them back from the window: they match.",
                           {"chars": len(args.text)}, verified=True)

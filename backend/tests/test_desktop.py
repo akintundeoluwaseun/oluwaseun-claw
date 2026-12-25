@@ -368,3 +368,18 @@ async def test_an_app_that_reuses_its_window_counts_as_opened(desk_ctx, monkeypa
     monkeypatch.setattr(desk_ctx.fake, "launch", lambda target: None)   # a second start opens nothing new
     r = await call(desk_ctx, "launch_app", name="Notepad")
     assert r.ok and r.data["was_running"] and "already open" in r.summary
+
+
+async def test_calculator_answers_from_its_display(desk_ctx, monkeypatch):
+    """Real Windows trial 15: the focused label said "Result"; the number lives in "Display is 100"."""
+    from claw.computer.driver import ControlInfo
+    fake = desk_ctx.fake
+    h = fake.next_handle
+    fake.windows[h] = {"title": "Calculator", "process": "CalculatorApp.exe", "controls": []}
+    fake.active = h
+    desk_ctx.desktop.last_window, desk_ctx.desktop.last_title, desk_ctx.desktop.last_process = h, "Calculator", "calculatorapp.exe"
+    monkeypatch.setattr(fake, "type_keys", lambda text: None)
+    monkeypatch.setattr(fake, "focused_text", lambda: "Result", raising=False)
+    monkeypatch.setattr(fake, "controls", lambda handle, limit: [ControlInfo(0, "Text", "Display is 100")])
+    r = await call(desk_ctx, "type_text", text="25*4=")
+    assert r.ok and r.verified and r.data["display"] == "100" and "shows 100" in r.summary
