@@ -83,8 +83,11 @@ def test_a_path_that_does_not_exist_says_so_plainly(folder):
     assert "There is nothing at" in said and "paste it again" in said
 
 
-def test_a_folder_claw_may_not_open_is_refused_with_the_remedy(folder):
-    said = describe_folder("/etc", [str(folder)])
+def test_a_folder_claw_may_not_open_is_refused_with_the_remedy(folder, tmp_path_factory):
+    # A real folder outside the allowed one. "/etc" was used, which on Windows is not a
+    # folder at all, so Windows answered "there is nothing at \\etc" instead.
+    elsewhere = tmp_path_factory.mktemp("elsewhere")
+    said = describe_folder(str(elsewhere), [str(folder)])
     assert "not a folder Claw may open" in said and "Settings > Folders" in said
 
 
@@ -143,5 +146,6 @@ def test_the_next_message_still_knows_which_folder(make_client, fake_server, tmp
     wait_done(c, second)
 
     asked = json.dumps(fake_server.requests)
-    assert str(here) in asked, "the planner was not told which folder"
+    # As JSON, a Windows path's backslashes are doubled; compare like with like.
+    assert json.dumps(str(here))[1:-1] in asked, "the planner was not told which folder"
     assert "one.jpg" in asked or "2 files" in asked, "what is in the folder was not carried over"

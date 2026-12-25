@@ -93,12 +93,14 @@ def test_an_empty_unknown_argument_does_not_fail_the_step():
 def test_claw_lists_the_files_it_found():
     from claw.agent.executor import claw_can_finish
     rec = {"tool": "find_files", "outcome": "verified", "detail": "Found 2 file(s) under /root/Documents."}
-    files = [{"path": "/root/Documents/notes.pdf", "modified": "2026-12-23 06:05"},
-             {"path": "/root/Documents/a/invoice.pdf", "modified": "2026-12-19 06:05"}]
+    from pathlib import Path
+    docs = Path("/root/Documents")
+    files = [{"path": str(docs / "notes.pdf"), "modified": "2026-12-23 06:05"},
+             {"path": str(docs / "a" / "invoice.pdf"), "modified": "2026-12-19 06:05"}]
     ans = claw_can_finish("Find every PDF in my Documents", "find_files", rec, [rec], ["find_files"], True, {"files": files})
     assert ans.splitlines() == ["Found 2 file(s) under /root/Documents.",
-                                "- notes.pdf (2026-12-23 06:05) in /root/Documents",
-                                "- invoice.pdf (2026-12-19 06:05) in /root/Documents/a"]
+                                f"- notes.pdf (2026-12-23 06:05) in {docs}",
+                                f"- invoice.pdf (2026-12-19 06:05) in {docs / 'a'}"]
     assert claw_can_finish("Find every PDF", "find_files", rec, [rec], ["find_files"], False, {"files": files}) is None
 
 
