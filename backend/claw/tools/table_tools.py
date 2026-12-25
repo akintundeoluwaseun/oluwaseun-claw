@@ -142,6 +142,13 @@ def find_table(ctx: ToolContext, raw: str, near: str | None = None) -> Path:
     if len(hits) == 1:
         return _authorized(ctx, str(hits[0]))
     if len(hits) > 1:
+        # "Chart data/monthly sales.csv" when two folders hold a monthly sales.csv: the folder in
+        # the name tells them apart (benchmark build 59, data-chart).
+        tail = [part.lower() for part in Path(raw.replace("\\", "/")).parts[-3:]]
+        if len(tail) > 1:
+            fit = [h for h in hits if [x.lower() for x in h.parts[-len(tail):]] == tail]
+            if len(fit) == 1:
+                return _authorized(ctx, str(fit[0]))
         raise ToolError(f"There are {len(hits)} files called '{name}': " + "; ".join(str(h) for h in hits[:5]) + ". Give the full path or the folder.")
     raise ToolError(f"There is no file '{raw}' in the authorized folders.")
 

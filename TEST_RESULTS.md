@@ -1,5 +1,23 @@
 # Test results
 
+## Challenge benchmarks for the speed work, Standard brain, 25 Dec 2026
+
+All 29 challenges, Windows runner. Evidence is on ci-evidence: benchmarks/v0.5.0-build.55-Standard-10, -58-Standard-9 and -59-Standard-11.
+
+| Build | What it has | Score | PASS / PARTIAL / FAIL | False completions | Avg time per challenge |
+|---|---|---|---|---|---|
+| 55 (the download today) | work from other sessions after build 46, none of the speed work | 75.3 | 20 / 3 / 6 | 24% | 87 s |
+| 58 | the speed work as first written | 64.1 | 15 / 4 / 10 | 28% | 120 s |
+| 59 | the speed work with the risky shortcuts taken back | **88.4** | **25 / 1 / 3** | **7%** | 180 s |
+
+- Build 59 is the best of the three.
+- It fixes 5 of build 55's failures: docs-invoices-table, docs-five-files, stress-wrong-path, office-deck and design-lower-third.
+- Its 3 FAILs were files-largest, data-forecast and data-chart. They are fixed since:
+  - a file type or name filter the request never asked for is dropped;
+  - a folder the brain made up gives way to the folder named in the request;
+  - "Chart data/monthly sales.csv" picks the right one of two files with that name.
+- **Time per challenge on the Windows runner is not comparable between these runs.** The same engine settings wrote 5.8 tokens/s in run 58 and 3.8 tokens/s in run 59, and run 59 shared its time with the run of build 55. The speed figures that count are the controlled ones in docs/SPEED.md.
+
 ## Speed trial on a 2-core, no-GPU machine, Light brain, 25 Dec 2026
 
 The full table and method are in docs/SPEED.md. Every request ran through S-CLAW's own API with the real brain (llama.cpp CPU build), and the brain's timings are taken from claw.log.

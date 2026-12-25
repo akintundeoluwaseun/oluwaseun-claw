@@ -365,8 +365,12 @@ async def test_the_folder_named_in_the_request_is_used(tool_ctx):
     args = spec.parse_args({"title": "Seun Repairs", "slides": [{"title": "Services"}]})
     t = "Make a PowerPoint for 'Seun Repairs' and save it in the 'Decks' folder inside 'S-CLAW Bench' in my Documents."
     assert with_task_folder(t, "make_presentation", args, tool_ctx).folder == str(d)
+    # A real folder the brain chose on purpose stands; one that does not exist gives way (build 59).
+    (Path(tool_ctx.settings.permissions.authorized_folders[0]) / "Elsewhere").mkdir()
     kept = spec.parse_args({"title": "x", "slides": [{"title": "y"}], "folder": "Elsewhere"})
     assert with_task_folder(t, "make_presentation", kept, tool_ctx).folder == "Elsewhere"
+    made_up = spec.parse_args({"title": "x", "slides": [{"title": "y"}], "folder": "Decks Results"})
+    assert with_task_folder(t, "make_presentation", made_up, tool_ctx).folder == str(d)
     assert with_task_folder("Make a deck about cats.", "make_presentation", args, tool_ctx).folder is None
     # Benchmark build 58: the brain gave the folder ABOVE the one asked for; the asked one wins.
     above = spec.parse_args({"title": "x", "slides": [{"title": "y"}], "folder": "S-CLAW Bench"})

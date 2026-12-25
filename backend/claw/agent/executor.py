@@ -707,6 +707,22 @@ _TIME_FILTERS = ("modified_in_days", "not_modified_in_days", "modified_from", "m
 _NAME_FILTERS = ("name_contains",)
 
 
+_VERTICAL = re.compile(r"\b(?:vertical|portrait video|9:16|whatsapp status|status video|stor(?:y|ies)|reels?|tiktok|shorts)\b", re.I)
+
+
+def with_asked_shape(task: str, args):
+    """A vertical video or story asked for, made square: benchmark build 59, "a 6 second vertical promo
+    video for WhatsApp status" came out 1080x1080 because the brain chose size=square."""
+    if "size" not in type(args).model_fields or getattr(args, "size", None) == "story":
+        return args
+    if not _VERTICAL.search(task.split("\n")[0]):
+        return args
+    try:
+        return args.model_copy(update={"size": type(args).model_validate({**args.model_dump(), "size": "story"}).size})
+    except Exception:  # noqa: BLE001 - this tool has no story size
+        return args
+
+
 def without_unasked_filters(task: str, args):
     """Drop a date filter, or a name filter that only repeats the file type, the person never asked for.
 
@@ -721,8 +737,20 @@ def without_unasked_filters(task: str, args):
         changes.update({f: None for f in _TIME_FILTERS if f in fields and getattr(args, f, None) is not None})
     ext = (getattr(args, "extension", None) or "").lstrip(".").lower()
     name = (getattr(args, "name_contains", None) or "").strip().lower().lstrip(".")
+    low = first.lower()
     if ext and name == ext:
         changes["name_contains"] = ""
+    # Benchmark build 59, "which file is biggest in the 'Old projects' folder": the brain searched
+    # for files NAMED "Old projects" with the extension .pdf, found none, and gave up. A name that
+    # is the folder's own name, or a file type the request never mentions, is not a filter.
+    folders = [f.lower() for f in re.findall(r"['\"\u2018\u201c]([^'\"\u2019\u201d]{1,60})['\"\u2019\u201d]\s+folder", first)]
+    if name and name in folders:
+        changes["name_contains"] = ""
+    kinds = {"pdf": ("pdf",), "docx": ("word", "docx", "doc"), "doc": ("word", "doc"), "xlsx": ("excel", "xlsx", "spreadsheet"),
+             "csv": ("csv",), "jpg": ("photo", "picture", "image", "jpg", "jpeg"), "png": ("png", "image", "picture"),
+             "mp4": ("video", "mp4"), "txt": ("text", "txt", "note")}
+    if ext and "extension" in fields and not any(w in low for w in kinds.get(ext, (ext,))):
+        changes["extension"] = None
     return args.model_copy(update=changes) if changes else args
 
 
@@ -755,9 +783,11 @@ def with_task_folder(task: str, tool: str, args, ctx):
         try:
             from claw.tools.file_tools import existing_folder  # noqa: PLC0415
             parent = existing_folder(ctx, given)
-        except Exception:  # noqa: BLE001 - not a folder we can place: the brain's choice stands
-            return args
-        if parent not in Path(found).parents:
+        except Exception:  # noqa: BLE001 - the brain's folder does not exist: the named one is used
+            # Benchmark build 59: "the 'Forecast data' folder" became a new 'Forecast Results'
+            # folder, and the workbook was not where the person asked for it.
+            parent = None
+        if parent is not None and parent not in Path(found).parents:
             return args
     return args.model_copy(update={"folder": str(found)})
 
@@ -1565,6 +1595,7 @@ async def run_agent(
 
         args = with_task_folder(task, spec.name, args, ctx)
         args = without_unasked_filters(task, args)
+        args = with_asked_shape(task, args)
         fake = invents_named_file(task, spec.name, args.model_dump(mode="json")) or constraints.breaks(person_limits, spec.name)
         if fake:
             record.update(outcome="rejected", detail=fake)

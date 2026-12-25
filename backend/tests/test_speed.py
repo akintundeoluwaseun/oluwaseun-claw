@@ -172,3 +172,33 @@ def test_found_nothing_is_left_to_the_brain():
     rec = {"tool": "find_files", "outcome": "verified", "detail": "Found 0 file(s)."}
     assert claw_can_finish("Which file is biggest in Old projects?", "find_files", rec, [rec], ["find_files"], True,
                            {"files": []}) is None
+
+
+def test_benchmark_59_filters_the_person_never_asked_for():
+    from claw.agent.executor import without_unasked_filters
+    a = REG.get("find_files").parse_args({"name_contains": "Old projects", "extension": ".pdf",
+                                          "folder": "Documents/S-CLAW Bench/Old projects", "largest_first": True})
+    t = "Which file is taking the most space in the 'Old projects' folder inside 'S-CLAW Bench' in my Documents, and how big is it?"
+    out = without_unasked_filters(t, a)
+    assert out.name_contains == "" and out.extension is None and out.largest_first
+    kept = without_unasked_filters("Find every PDF in Documents", a)
+    assert kept.extension == ".pdf"
+
+
+def test_a_relative_path_picks_between_two_files_of_the_same_name(tool_ctx):
+    from pathlib import Path
+    from claw.tools.table_tools import find_table
+    root = Path(tool_ctx.settings.permissions.authorized_folders[0]) / "S-CLAW Bench"
+    for sub in ("Chart data", "Forecast data"):
+        (root / sub).mkdir(parents=True)
+        (root / sub / "monthly sales.csv").write_text("a,b\n1,2\n")
+    assert find_table(tool_ctx, "Chart data/monthly sales.csv") == root / "Chart data" / "monthly sales.csv"
+
+
+def test_a_vertical_video_asked_for_is_made_vertical():
+    from claw.agent.executor import with_asked_shape
+    spec = REG.get("make_motion_video")
+    a = spec.parse_args({"title": "Ade's Bakery", "size": "square"})
+    t = "Make a 6 second vertical promo video for WhatsApp status for 'Ade's Bakery'"
+    assert with_asked_shape(t, a).size == "story"
+    assert with_asked_shape("Make a square promo video", a).size == "square"
