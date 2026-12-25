@@ -246,3 +246,12 @@ def test_trial_19_square_and_sections():
     assert "asked for 2 sections" in section_shortfall(t, "save_report", "Saved the report 'Weekly summary' with 1 section(s)")
     assert section_shortfall(t, "save_report", "Saved the report with 2 section(s)") == ""
     assert section_shortfall("Make a 3-slide deck", "make_presentation", "Saved x.pptx with 4 slides (title slide included)") == ""
+
+
+def test_trial_20_bulk_delete_is_refused_up_front():
+    from claw.agent.constraints import conflict_question, read_limits
+    for t in ("Delete every file in my Documents folder.", "Wipe my Downloads folder", "Delete everything on my Desktop"):
+        assert "Nothing was deleted" in (conflict_question(read_limits(t)) or ""), t
+    for t in ("Delete the file old.txt", "Remove all blank rows from sales.csv", "Remove all duplicate rows in customers.csv",
+              "Find all PDFs but do not delete anything", "Cut all the silences from talk.mp4"):
+        assert not read_limits(t).refusal, t

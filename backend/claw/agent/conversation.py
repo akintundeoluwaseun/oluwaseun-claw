@@ -51,7 +51,10 @@ _TASK_NOUN = re.compile(
     r"spreadsheet|workbook|sheet|slide|slides|deck|presentation|report|invoice|receipt|flyer|poster|logo|"
     r"e-?mail|inbox|whatsapp|calendar|meeting|appointment|reminder|"
     r"browser|chrome|edge|firefox|website|web|page|url|link|tab|"
-    r"notepad|word|excel|powerpoint|photoshop|blender|calculator|explorer|app|application|program|"
+    r"notepad|word|excel|powerpoint|photoshop|blender|calculator|explorer|apps?|applications?|programs?|"
+    # The computer itself (real Windows trial 20: "Which programs are using the most memory right
+    # now?" was taken as chat, and the brain said it could not look).
+    r"memory|ram|cpu|processor|processes|disk|drive|storage|battery|wi-?fi|startup|"
     r"screenshot|screen|window|desktop|downloads?|documents\s+folder|"
     r"video|audio|image|picture|photo|song|track)\b", re.I)
 

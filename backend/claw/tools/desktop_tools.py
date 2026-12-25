@@ -306,6 +306,9 @@ def check_launch(args: LaunchArgs, ctx: ToolContext) -> None:
     # backend forever - the 20-minute hangs in benchmark runs 3 and 5, both launching a missing app.
 
 
+_BROWSER_PROCESSES = {"chrome", "msedge", "firefox", "opera", "brave", "vivaldi", "iexplore", "browser"}
+
+
 async def _running_window(ctx: ToolContext, name: str) -> WindowInfo | None:
     """An open window of that app, for the many apps with no Start-menu shortcut.
 
@@ -326,7 +329,13 @@ async def _running_window(ctx: ToolContext, name: str) -> WindowInfo | None:
     for window in windows:
         title = (window.title or "").lower()
         process = (window.process or "").lower()
-        if needle in title or needle == process or needle + ".exe" == process:
+        if needle == process or needle + ".exe" == process:
+            return window
+        # A browser tab about the app is not the app: real Windows trial 20 "switched to" Photoshop,
+        # which was an Edge tab of a web search for "Adobe Photoshop installed on Windows".
+        if process.removesuffix(".exe") in _BROWSER_PROCESSES:
+            continue
+        if needle in title:
             return window
     return None
 
@@ -595,6 +604,7 @@ async def read_control(args: ControlArgs, ctx: ToolContext) -> ToolResult:
 # ---------- screenshots ----------
 class ShotArgs(ToolArgs):
     title: str | None = Field(default=None, max_length=200, description="Part of a window title; default is the whole screen")
+    folder: str | None = Field(default=None, max_length=500, description="A folder to save a copy in, when the person names one")
 
 
 async def _shot(ctx: ToolContext, title: str | None) -> tuple[bytes, Path]:
@@ -611,7 +621,18 @@ async def _shot(ctx: ToolContext, title: str | None) -> tuple[bytes, Path]:
 
 
 async def take_screenshot(args: ShotArgs, ctx: ToolContext) -> ToolResult:
-    png, path = await _shot(ctx, args.title)
+    title = args.title
+    if title and re.fullmatch(r"(?:a\s+)?(?:screenshot|picture|image)?(?:\s+of)?\s*(?:the\s+|my\s+)?(?:whole\s+|entire\s+|full\s+)?"
+                              r"(?:screen|desktop|display)", title.strip(), re.I):
+        title = None              # "Screenshot of Screen" is the whole screen, not a window (real Windows trial 20)
+    png, path = await _shot(ctx, title)
+    if args.folder:
+        # "Take a screenshot and save it in Documents" saved it only in S-CLAW's own folder (trial 20).
+        from claw.tools.file_tools import resolve_folder, unique_path
+        out = unique_path(resolve_folder(ctx, args.folder) / time.strftime("Screenshot %Y-%m-%d %H%M%S.png"))
+        out.write_bytes(png)
+        return ToolResult(True, f"Saved a screenshot ({len(png) // 1024} KB) as {out}.", {"path": str(out)},
+                          verified=out.exists() and out.stat().st_size > 100)
     return ToolResult(True, f"Saved a screenshot ({len(png) // 1024} KB).", {"path": str(path)}, verified=len(png) > 100)
 
 

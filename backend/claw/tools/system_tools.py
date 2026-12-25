@@ -9,6 +9,7 @@ when the program has been closed, even if a window of it was open a moment ago.
 from __future__ import annotations
 
 import asyncio
+import re
 import os
 import shutil
 import subprocess
@@ -64,7 +65,13 @@ class DiskArgs(ToolArgs):
 
 
 async def disk_space(args: DiskArgs, ctx: ToolContext) -> ToolResult:
-    if args.path:
+    drive = re.fullmatch(r"\s*([A-Za-z])(?::[\\/]?|\s+drive)?\s*", args.path or "")
+    if drive and sys.platform == "win32":
+        # A bare drive ("C:", "C drive") is the whole disk's free space, which reveals no file. The
+        # path policy refused it, so "space left on my C: drive" was answered about Documents
+        # (real Windows trial 18).
+        target = Path(drive.group(1).upper() + ":\\")
+    elif args.path:
         # A drive letter or folder the user named still has to be one Claw may look at.
         try:
             target = ctx.policy.check_path(args.path)

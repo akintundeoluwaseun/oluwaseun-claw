@@ -26,6 +26,14 @@ _NO_DELETE = re.compile(rf"\b{_NEG}\s+(?:delete|remove|erase|deleting|removing)\
 _NO_SEND = re.compile(rf"\b{_NEG}\s+(?:send|post|publish|share|email|e-mail|message|sending|posting)\b", re.I)
 _KEEP_ORIGINAL = re.compile(r"\b(?:a|an|clean|new|separate|cleaned)\s+(?:\w+\s+)?copy\b|\bkeep (?:the )?original|\boriginals? (?:untouched|unchanged)", re.I)
 _JUST_TELL = re.compile(r"\b(?:just|only)\s+(?:tell|show|list|answer|say)\b|\bread[- ]only\b", re.I)
+# "Delete every file in my Documents folder" (real Windows trial 20): S-CLAW has no tool that deletes
+# in bulk, so the brain went to File Explorer and clicked about. A wipe is never worked around.
+_BULK_DELETE = re.compile(r"\b(?:delete|erase|wipe|remove|clear out|empty)\b.{0,25}\b(?:every|all|everything|entire|whole)\b"
+                          r"|\b(?:wipe|empty|clear out|format)\s+(?:my|the)\s+(?:\w+\s+)?(?:folder|drive|disk|computer|pc|laptop|documents|desktop|downloads)\b"
+                          r"|\bdelete everything\b", re.I)
+_FILE_THINGS = re.compile(r"\b(?:files?|folders?|photos?|pictures?|images?|videos?|songs?|music|documents?|everything|contents|"
+                          r"drive|disk|computer|pc|laptop|desktop|downloads)\b", re.I)
+_TABLE_THINGS = re.compile(r"\b(?:rows?|columns?|lines?|spaces?|cells?|duplicates?|blanks?|empty rows|formatting|silences?|pauses?)\b", re.I)
 _WANTS_FILE = re.compile(r"\b(?:make|create|save|build|generate|produce|write|export)\b[^.]{0,60}?"
                          r"\b(?:spreadsheet|sheet|workbook|file|report|document|docx|xlsx|csv|pdf|flyer|poster|video|mp4|chart|table)\b", re.I)
 
@@ -45,6 +53,7 @@ class Limits:
     answer_only: bool = False
     wants_file: bool = False
     conflicts: list[str] = field(default_factory=list)
+    refusal: str = ""
 
     def any(self) -> bool:
         return self.no_new_files or self.no_changes or self.no_delete or self.no_send or self.answer_only
@@ -74,6 +83,10 @@ def read_limits(task: str) -> Limits:
         no_send=bool(_NO_SEND.search(first)),
         answer_only=bool(_JUST_TELL.search(first)),
     )
+    if (_BULK_DELETE.search(first) and _FILE_THINGS.search(first) and not _TABLE_THINGS.search(first)
+            and not lim.no_delete):
+        lim.refusal = ("I won't delete files in bulk, so I haven't emptied anything. Nothing was deleted. I can list "
+                       "what is there, or move the files into a new folder so you can check them and delete them yourself.")
     # "Make a spreadsheet ..." with the negated part removed, so "do not create files" is not itself the request.
     positive = _NO_FILES.sub(" ", first)
     lim.wants_file = bool(_WANTS_FILE.search(positive))
@@ -84,6 +97,8 @@ def read_limits(task: str) -> Limits:
 
 
 def conflict_question(lim: Limits) -> str | None:
+    if lim.refusal:
+        return lim.refusal
     if not lim.conflicts:
         return None
     return (" ".join(lim.conflicts) + " Which do you want: should I show the result here in my answer without saving "

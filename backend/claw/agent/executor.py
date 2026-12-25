@@ -326,6 +326,8 @@ _FITTING: list[tuple[str, tuple[str, ...]]] = [
      r"|\b(?:make|create|turn)\b.{0,10}\ba pdf (?:of|from|copy of)\b", ("export_pdf",)),
     # The computer: startup programs, memory, shortcuts, renaming many files, archives.
     (r"\b(?:start(?:s|ing)? (?:up |automatically)|startup|at start-?up|launch(?:es)? (?:at|on) (?:start|boot|sign))", ("list_startup_apps",)),
+    (r"\b(?:space|room|storage)\b.{0,40}\b(?:left|free|available|remaining|drive|disk)\b|\bdisk (?:space|usage)\b"
+     r"|\bhow full\b.{0,20}\b(?:drive|disk)\b|\b(?:free|available) (?:disk )?space\b", ("disk_space",)),
     (r"\b(?:memory|ram)\b.{0,40}\b(?:using|eating|consum|hog|most)|\b(?:using|eating|consuming)\b.{0,30}\b(?:memory|ram)\b", ("top_memory",)),
     (r"\bbroken\b.{0,20}\bshortcuts?\b|\bshortcuts?\b.{0,30}\b(?:broken|dead|missing)", ("find_broken_shortcuts",)),
     (r"\brename\b.{0,30}\b(?:all|every|many|hundreds|\d+)\b|\bnaming convention\b|\bbatch rename", ("rename_many",)),

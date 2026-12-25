@@ -406,3 +406,18 @@ def test_open_a_browser_and_search_goes_to_the_search_page_in_it():
     assert obvious_first_step(t, [], []).tool == "launch_app"
     b = obvious_first_step(t, [], [{"tool": "launch_app", "outcome": "verified"}])
     assert b.tool == "open_url" and b.args["url"] == "https://www.google.com/search?q=laptop+repair+Ado+Ekiti"
+
+
+async def test_trial_20_screenshot_into_a_named_folder_and_whole_screen_title(desk_ctx):
+    folder = desk_ctx.settings.permissions.authorized_folders[0]
+    r = await call(desk_ctx, "take_screenshot", title="Screenshot of Screen", folder=str(folder))
+    assert r.ok and str(folder) in r.data["path"] and r.data["path"].endswith(".png")
+    assert os.path.exists(r.data["path"])
+
+
+async def test_trial_20_a_browser_tab_is_not_the_app(desk_ctx):
+    from claw.tools.desktop_tools import _running_window
+    fake = desk_ctx.fake
+    h = fake.next_handle
+    fake.windows[h] = {"title": "Adobe Photoshop installed on Windows at DuckDuckGo - Microsoft Edge", "process": "msedge.exe", "controls": []}
+    assert await _running_window(desk_ctx, "Adobe Photoshop") is None
