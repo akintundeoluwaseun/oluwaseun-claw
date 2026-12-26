@@ -246,10 +246,22 @@ async def export_pdf(args: PdfArgs, ctx: ToolContext) -> ToolResult:
     if src.suffix.lower() not in (".docx", ".pptx", ".xlsx", ".odt", ".odp", ".ods", ".doc", ".ppt", ".xls", ".rtf"):
         raise ToolError("Only office documents can be exported to PDF this way.")
     ctx.policy.check_path(src.with_suffix(".pdf"), write=True)
-    pdf = await asyncio.to_thread(to_pdf, src)
+    try:
+        pdf = await asyncio.to_thread(to_pdf, src)
+        how = "made by LibreOffice"
+    except ToolError:
+        if src.suffix.lower() != ".docx":
+            raise
+        # No LibreOffice (most budget laptops): the words go into a plain PDF instead (real Windows trial 22).
+        from claw.tools.file_tools import unique_path  # noqa: PLC0415
+        from claw.tools.plain_pdf import write_plain_pdf  # noqa: PLC0415
+        pdf = unique_path(src.with_suffix(".pdf"))
+        await asyncio.to_thread(write_plain_pdf, src, pdf)
+        how = ("as a plain PDF: LibreOffice is not installed, so the words, headings and table rows are kept "
+               "but not the pictures or exact layout")
     n = await asyncio.to_thread(pdf_pages, pdf)
     ctx.memory.outputs.append({"path": str(pdf), "kind": "pdf", "verified": n > 0, "note": ""})
-    return ToolResult(n > 0, f"Saved {pdf.name} ({n} page(s)) next to {src.name}, made by LibreOffice. The original is untouched.",
+    return ToolResult(n > 0, f"Saved {pdf.name} ({n} page(s)) next to {src.name}, {how}. The original is untouched.",
                       {"path": str(pdf), "pages": n}, verified=n > 0)
 
 
