@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — everyday tasks on real Windows
+
+- "Delete every file in …", "wipe my Downloads": refused before anything runs. Nothing is deleted; Claw offers to list or move the files instead.
+- Open Chrome / Edge and go to an address or search: Claw takes those steps itself, in your browser. If the page does not load, Enter is pressed once more. A page that opened in S-CLAW's own browser says so.
+- "Open Chrome" with Chrome already open switches to it. A browser tab that mentions an app is never taken for the app.
+- Screenshots can be saved into a folder you name.
+- Questions about memory, disk space, startup apps are treated as jobs; "C:" works for free space.
+- "Add up the Price column in repairs.xlsx" totals the sheet. "Make a PDF of …" exports it, and without LibreOffice a Word file becomes a plain, searchable PDF (words, headings, table rows; no pictures or exact layout).
+- A square flyer is square. A report with named sections has all of them.
+
 ## Unreleased — visible hands
 
 - Claw now works where you can see it (Windows; on by default, `desktop.visible_control`):
