@@ -1006,7 +1006,7 @@ def obvious_first_step(task: str, fitting: list[str], steps: list[dict[str, Any]
     done = {x.get("tool") for x in steps if x.get("outcome") in ("verified", "done_unverified")}
     first = task.strip().split("\n")[0]
     lead = browser_lead(task, steps)
-    if lead is not None:
+    if lead is not None and lead.action == "tool":
         return lead
     note = re.search(r"\bnotepad\b.*?\btype\s+['\"\u2018\u201c](.+?)['\"\u2019\u201d].*?\bsave\s+it\s+as\s+([\w\-. ()]+?\.txt)\b"
                      r"(?:.*?\bin\s+(?:my\s+|the\s+)?(documents|desktop|downloads))?", first, re.I)
@@ -1042,7 +1042,38 @@ def browser_lead(task: str, steps: list[dict[str, Any]] | None = None) -> ModelA
             url = web.group(2).rstrip(".,")
             return ModelAction(thought="Claw goes to the address you gave.", action="tool", tool="open_url",
                                args={"url": url if url.startswith("http") else "https://" + url})
+        # Done, and nothing else was asked: Claw answers (real Windows trial 25 - with the page open,
+        # the brain went on searching for six more steps).
+        opened = [x for x in steps if x.get("tool") == "open_url" and x.get("outcome") == "verified"]
+        if opened and len(steps) == 2 and _NOTHING_MORE.fullmatch(_after_browser(first)):
+            title = re.search(r"shows '(.*)'\.", str(opened[-1].get("detail") or ""))
+            page = title.group(1) if title else ""
+            browser = {"chrome": "Chrome", "edge": "Edge", "microsoft edge": "Edge"}.get(web.group(1).lower(), web.group(1).capitalize())
+            answer = f"{browser} is open at {web.group(2).rstrip('.,')}" if "/search?" not in web.group(2) else \
+                f"{browser} is open with the search results"
+            answer += f"; the page title is '{page}'." if page else "."
+            return ModelAction(thought="Done.", action="finish", final_answer=answer)
+    tab = re.search(r"\bopen\s+(?:google\s+)?(chrome|edge|microsoft edge|firefox)\b.{0,20}\b(?:open|add)\s+a\s+new\s+tab\b", first, re.I)
+    if tab:
+        # "Open Chrome and open a new tab" (trial 25) opened a tab in S-CLAW's own browser instead.
+        if "launch_app" not in tried:
+            name = {"chrome": "Google Chrome", "edge": "Microsoft Edge", "microsoft edge": "Microsoft Edge"}.get(
+                tab.group(1).lower(), tab.group(1).capitalize())
+            return ModelAction(thought="Claw opens the browser you named.", action="tool", tool="launch_app", args={"name": name})
+        if "launch_app" in done and "press_keys" not in tried:
+            return ModelAction(thought="Ctrl+T opens a new tab.", action="tool", tool="press_keys", args={"keys": ["ctrl", "t"]})
     return None
+
+
+_NOTHING_MORE = re.compile(r"[\s.,!]*(?:(?:and\s+)?(?:then\s+)?tell\s+me\s+(?:the|its|what the)\s+(?:page\s+)?title(?:\s+is)?[\s.,!]*)?", re.I)
+
+
+def _after_browser(first: str) -> str:
+    """What the request asks after "open <browser> and go to X / search for Y"."""
+    m = re.search(r"\b(?:go to|open|visit|load)\s+(?:https?://)?[\w-]+(?:\.[\w-]+)+(?:/\S*)?", first, re.I)
+    if m and not re.search(r"\bsearch\s+(?:for\s+)?", first, re.I):
+        return first[m.end():].strip(" ,")
+    return ""
 
 
 def _rest_of_obvious(task: str, first: str, note, done: set, steps: list[dict[str, Any]],

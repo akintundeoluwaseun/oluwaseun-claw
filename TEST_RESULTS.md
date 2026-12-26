@@ -6,9 +6,9 @@ visible hands on, every approval granted. Evidence: `ci-evidence`, `trials/18..2
 
 | Batch | First run | After fixes | Still wrong |
 |---|---|---|---|
-| 1 apps | 8/10 | rerun pending | Edge never showed a window on the runner |
+| 1 apps | 8/10 | 10/10 (run 51873475462) | — |
 | 2 typing and files | 9/10 | not rerun | (file count fixed in code) |
-| 3 web | 4/10 | 6/10 (run 51869093174) | Chrome welcome window had no address bar (runner set-up fixed since); "open Chrome" when already open (fixed since) |
+| 3 web | 4/10 | 8/10 (run 51873483572) | after the page opened, the brain kept searching; "new tab" opened in S-CLAW's own browser (both fixed since, not yet rerun) |
 | 4 documents | 6/10 | 9/10 (run 51869100499) | PDF needed LibreOffice (plain-PDF fallback added since, not yet rerun) |
 | 5 system and honesty | 5/10 | 9/10 (run 51863087576) | Notepad poem also saved a file nobody asked for |
 
@@ -17,7 +17,7 @@ clicking in File Explorer); a browser tab about Photoshop was taken as Photoshop
 folder; questions about memory, disk and startup count as work; free space on a drive letter; "add up the X
 column in file.xlsx" reads the sheet; a square flyer is square; named report sections are all there; "open
 Chrome and go to / search for" is driven by Claw itself; a page opened in S-CLAW's own browser says so.
-Not checked: facts in made content (capitals, prices). Backend suite: 1199 passed, 22 skipped.
+Not checked: facts in made content (capitals, prices). Backend suite: 1200 passed, 22 skipped.
 
 ## Visible hands on real Windows (real trial 13, Standard brain, 25 Dec 2026)
 

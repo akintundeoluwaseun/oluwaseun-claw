@@ -280,3 +280,18 @@ def test_trial_21_browser_steps_are_taken_by_claw():
     assert browser_lead("Open Edge and go to bbc.com.", [{"tool": "launch_app", "outcome": "failed"}]) is None
     s = browser_lead("Open Chrome and search for 'laptop repair Ado Ekiti'.", [{"tool": "launch_app", "outcome": "verified"}])
     assert s.tool == "open_url" and "q=laptop+repair+Ado+Ekiti" in s.args["url"]
+
+
+def test_trial_25_browser_job_finishes_itself():
+    from claw.agent.executor import browser_lead
+    t = "Open Chrome, go to github.com, and tell me the page title."
+    steps = [{"tool": "launch_app", "outcome": "verified"},
+             {"tool": "open_url", "outcome": "verified", "detail": "Typed https://github.com into chrome.exe's address bar; the window now shows 'GitHub - Google Chrome'."}]
+    a = browser_lead(t, steps)
+    assert a.action == "finish" and "GitHub - Google Chrome" in a.final_answer
+    assert browser_lead("Open Chrome and go to wikipedia.org.", steps).action == "finish"
+    assert browser_lead("Open Chrome, go to github.com and download the logo", steps) is None
+    s = browser_lead("Open Chrome and search for 'laptop repair Ado Ekiti'.", steps)
+    assert s.action == "finish" and "search results" in s.final_answer
+    n = browser_lead("Open Chrome and open a new tab.", [{"tool": "launch_app", "outcome": "verified"}])
+    assert n.tool == "press_keys" and n.args["keys"] == ["ctrl", "t"]

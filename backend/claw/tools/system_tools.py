@@ -146,7 +146,7 @@ async def is_program_running(args: ProgramArgs, ctx: ToolContext) -> ToolResult:
     running = bool(matches)
     return ToolResult(
         True,
-        f"{args.program} is running ({', '.join(matches)}; {len(names)} processes checked)." if running
+        f"Yes, {args.program} is running ({', '.join(matches)})." if running
         else f"{args.program} is not running. {len(names)} running processes were checked.",
         {"program": args.program, "looked_for": exe, "running": running,
          "matches": matches, "processes_checked": len(names)},
