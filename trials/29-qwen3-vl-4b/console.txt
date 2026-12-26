@@ -1,0 +1,20 @@
+[1/10] Create a spreadsheet of five Nigerian states and their capitals and save it in Documents.
+    -> completed in 39.4s; steps: create_spreadsheet=verified
+[2/10] Make a spreadsheet of 4 laptop repairs with columns Customer, Fault, Price and save it as repairs in Documents.
+    -> completed in 21.3s; steps: create_spreadsheet=verified
+[3/10] Write a short Word report called 'Weekly summary' with two sections, Sales and Repairs, and save it in Documents.
+    -> completed in 18.2s; steps: save_report=verified
+[4/10] Make a 3-slide presentation about my laptop repair shop and save it in Documents.
+    -> completed in 19.7s; steps: make_presentation=verified
+[5/10] Make a square flyer for 'Seun Laptop Repairs', 20% off this week, and save it in Documents.
+    -> completed in 27.2s; steps: make_flyer=verified
+[6/10] Make a PDF of the 'Weekly summary' report in Documents.
+    -> completed in 10.6s; steps: export_pdf=verified
+[7/10] Make a 6 second vertical promo video for 'Seun Laptop Repairs' and save it in Documents.
+    -> completed in 36.3s; steps: make_motion_video=verified
+[8/10] Make a chart of the prices in repairs.xlsx in Documents.
+    -> completed in 49.9s; steps: add_chart=failed, add_chart=verified
+[9/10] Add up the Price column in repairs.xlsx in my Documents.
+    -> completed in 24.2s; steps: table_totals=verified
+[10/10] List every PDF in my Documents folder by date.
+    -> completed in 12.4s; steps: find_files=verified
