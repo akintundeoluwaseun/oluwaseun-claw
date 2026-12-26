@@ -8,8 +8,8 @@ visible hands on, every approval granted. Evidence: `ci-evidence`, `trials/18..2
 |---|---|---|---|
 | 1 apps | 8/10 | 10/10 (run 51873475462) | — |
 | 2 typing and files | 9/10 | not rerun | (file count fixed in code) |
-| 3 web | 4/10 | 8/10 (run 51873483572) | after the page opened, the brain kept searching; "new tab" opened in S-CLAW's own browser (both fixed since, not yet rerun) |
-| 4 documents | 6/10 | 9/10 (run 51869100499) | PDF needed LibreOffice (plain-PDF fallback added since, not yet rerun) |
+| 3 web | 4/10 | 10/10 (run 51878350535) | — |
+| 4 documents | 6/10 | 10/10 (run 51878357424) | — |
 | 5 system and honesty | 5/10 | 9/10 (run 51863087576) | Notepad poem also saved a file nobody asked for |
 
 Fixed from these runs: bulk delete refused before anything runs ("Delete every file in Documents" had gone
