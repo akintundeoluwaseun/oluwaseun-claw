@@ -104,13 +104,19 @@ async def _in_persons_browser(target: str, ctx: ToolContext) -> ToolResult | Non
         await desk.call(desk.driver.send_keys, ["ctrl", "l"])
         await _a.sleep(0.3)
         await desk.call(desk.driver.type_keys, target)
-        await desk.call(desk.driver.send_keys, ["enter"])
+        await _a.sleep(0.3)          # let the suggestion list settle, or Enter can be swallowed
         before = desk.last_title or ""
         title = before
-        for _ in range(16):          # up to 8 s for the page's title to show in the window title
-            await _a.sleep(0.5)
-            w = await desk.call(desk.driver.active_window)
-            title = (w.title if w else "") or ""
+        # Real Windows trial 21: the first Enter did nothing in a freshly opened Chrome; a second one
+        # (pressed later by the brain) loaded the page. So Enter is pressed again once if nothing moved.
+        for attempt in range(2):
+            await desk.call(desk.driver.send_keys, ["enter"])
+            for _ in range(12 if attempt == 0 else 16):   # up to 6 s, then 8 s, for the page's title
+                await _a.sleep(0.5)
+                w = await desk.call(desk.driver.active_window)
+                title = (w.title if w else "") or ""
+                if title and title != before and "new tab" not in title.lower():
+                    break
             if title and title != before and "new tab" not in title.lower():
                 break
         desk.last_title = title
@@ -124,6 +130,11 @@ async def _in_persons_browser(target: str, ctx: ToolContext) -> ToolResult | Non
                       verified=ok and (host in title.lower() if host else True))
 
 
+def _hands_visible(ctx: ToolContext) -> bool:
+    desk = getattr(ctx, "desktop", None)
+    return bool(desk is not None and getattr(getattr(desk, "driver", None), "visible", False))
+
+
 async def open_url(args: OpenUrlArgs, ctx: ToolContext) -> ToolResult:
     target = validate_web_url(args.url)
     mine = await _in_persons_browser(target, ctx)
@@ -134,7 +145,10 @@ async def open_url(args: OpenUrlArgs, ctx: ToolContext) -> ToolResult:
     ok_status = info["status"] is None or info["status"] < 400
     return ToolResult(
         ok_status,
-        f"Opened {info['title'] or info['url']}" + ("" if ok_status else f" (server answered {info['status']})"),
+        f"Opened {info['title'] or info['url']}" + ("" if ok_status else f" (server answered {info['status']})")
+        # Real Windows trial 21: Edge never opened, the page loaded here, and the answer said "Edge
+        # was opened and navigated to bbc.com". Where it opened is said plainly.
+        + (" in S-CLAW's own browser (not Chrome, Edge or Firefox)" if _hands_visible(ctx) else ""),
         info,
         verified=ok_status and info["url"].startswith(("http://", "https://")),
     )

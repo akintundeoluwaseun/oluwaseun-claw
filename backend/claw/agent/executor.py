@@ -1005,6 +1005,24 @@ def obvious_first_step(task: str, fitting: list[str], steps: list[dict[str, Any]
     steps = steps or []
     done = {x.get("tool") for x in steps if x.get("outcome") in ("verified", "done_unverified")}
     first = task.strip().split("\n")[0]
+    lead = browser_lead(task, steps)
+    if lead is not None:
+        return lead
+    note = re.search(r"\bnotepad\b.*?\btype\s+['\"\u2018\u201c](.+?)['\"\u2019\u201d].*?\bsave\s+it\s+as\s+([\w\-. ()]+?\.txt)\b"
+                     r"(?:.*?\bin\s+(?:my\s+|the\s+)?(documents|desktop|downloads))?", first, re.I)
+    return _rest_of_obvious(task, first, note, done, steps, fitting)
+
+
+def browser_lead(task: str, steps: list[dict[str, Any]] | None = None) -> ModelAction | None:
+    """"Open Chrome and go to X" / "... search for X": Claw takes these two steps itself, every time.
+
+    Real Windows trial 21: left to the brain, "Open Chrome and search for ..." went to S-CLAW's own
+    browser and hit bot checks for 400 s, and "Open Chrome, go to github.com" timed out at 900 s.
+    """
+    steps = steps or []
+    tried = {x.get("tool") for x in steps}
+    done = {x.get("tool") for x in steps if x.get("outcome") in ("verified", "done_unverified")}
+    first = task.strip().split("\n")[0]
     web = re.search(r"\bopen\s+(?:google\s+)?(chrome|edge|microsoft edge|firefox)\b.*?\b(?:go to|open|visit|load)\s+"
                     r"((?:https?://)?[\w-]+(?:\.[\w-]+)+(?:/\S*)?)", first, re.I)
     if not web:
@@ -1016,17 +1034,19 @@ def obvious_first_step(task: str, fitting: list[str], steps: list[dict[str, Any]
     if web:
         # "Open Chrome and go to google.com": the browser on screen, then the address in its bar
         # (real Windows trial 16: the brain tried to type into a control it could not name).
-        if "launch_app" not in done:
+        if "launch_app" not in tried:
             name = {"chrome": "Google Chrome", "edge": "Microsoft Edge", "microsoft edge": "Microsoft Edge"}.get(
                 web.group(1).lower(), web.group(1).capitalize())
             return ModelAction(thought="Claw opens the browser you named.", action="tool", tool="launch_app", args={"name": name})
-        if "open_url" not in done and "type_into" not in done:
+        if "launch_app" in done and not tried & {"open_url", "type_into"}:
             url = web.group(2).rstrip(".,")
             return ModelAction(thought="Claw goes to the address you gave.", action="tool", tool="open_url",
                                args={"url": url if url.startswith("http") else "https://" + url})
-        return None
-    note = re.search(r"\bnotepad\b.*?\btype\s+['\"\u2018\u201c](.+?)['\"\u2019\u201d].*?\bsave\s+it\s+as\s+([\w\-. ()]+?\.txt)\b"
-                     r"(?:.*?\bin\s+(?:my\s+|the\s+)?(documents|desktop|downloads))?", first, re.I)
+    return None
+
+
+def _rest_of_obvious(task: str, first: str, note, done: set, steps: list[dict[str, Any]],
+                     fitting: list[str]) -> ModelAction | None:
     if note:
         # A Notepad job spelled out in full (ninth trial: the brain opened Notepad and then
         # only said "I will now type..."). Claw takes the next missing step; each still goes
@@ -1583,6 +1603,9 @@ async def run_agent(
             action = await _next_action(adapter, messages, emit, step_no, window_tokens, one_tool_schema(only),
                                         implied={"action": "tool", "tool": only.name, "thought": ""},
                                         fallback=first_step_schema(fitting))
+        elif (lead := browser_lead(task, steps)) is not None:
+            action = lead                       # no brain turn: the step is plain
+            emit("claw_stepped_in", {"step": step_no, "tool": lead.tool})
         else:
             action = await _next_action(adapter, messages, emit, step_no, window_tokens,
                                         first_step_schema(fitting) if must_act else None)

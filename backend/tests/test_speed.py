@@ -266,3 +266,17 @@ def test_trial_22_named_sections_are_all_there():
     assert out.sections[0].body == "Sales were steady."
     b = REG.get("save_report").parse_args({"title": "Rain notes", "sections": [{"title": "Intro", "content": "y"}]})
     assert with_asked_sections("Write a report about rain", "save_report", b) is b
+
+
+def test_trial_21_browser_steps_are_taken_by_claw():
+    from claw.agent.executor import browser_lead
+    t = "Open Chrome, go to github.com, and tell me the page title."
+    a = browser_lead(t, [])
+    assert a.tool == "launch_app" and a.args["name"] == "Google Chrome"
+    b = browser_lead(t, [{"tool": "launch_app", "outcome": "verified"}])
+    assert b.tool == "open_url" and b.args["url"] == "https://github.com"
+    assert browser_lead(t, [{"tool": "launch_app", "outcome": "verified"}, {"tool": "open_url", "outcome": "failed"}]) is None
+    # a launch that failed is not retried, and nothing is loaded "in Edge" that never opened
+    assert browser_lead("Open Edge and go to bbc.com.", [{"tool": "launch_app", "outcome": "failed"}]) is None
+    s = browser_lead("Open Chrome and search for 'laptop repair Ado Ekiti'.", [{"tool": "launch_app", "outcome": "verified"}])
+    assert s.tool == "open_url" and "q=laptop+repair+Ado+Ekiti" in s.args["url"]
