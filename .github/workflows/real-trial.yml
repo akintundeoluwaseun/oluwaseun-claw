@@ -51,6 +51,23 @@ jobs:
           Copy-Item docs\try-it\invoice.pdf, docs\try-it\sales.csv $docs
           Get-ChildItem $docs | Format-Table Name, Length
 
+      - name: Browsers set up like a person's (past their first-run welcome screens)
+        # A fresh runner's Chrome opens a welcome window with no address bar (trials 21 and 24:
+        # the address was typed and nothing loaded), and Edge's first-run screen kept it from
+        # showing a window at all. A person's own browsers are long past these.
+        run: |
+          $u = "$env:LOCALAPPDATA\Google\Chrome\User Data"
+          New-Item -ItemType Directory -Force $u | Out-Null
+          New-Item -ItemType File -Force "$u\First Run" | Out-Null
+          foreach ($k in "HKLM:\SOFTWARE\Policies\Google\Chrome", "HKLM:\SOFTWARE\Policies\Microsoft\Edge") {
+            New-Item -Force $k | Out-Null
+          }
+          Set-ItemProperty "HKLM:\SOFTWARE\Policies\Google\Chrome" PromotionalTabsEnabled 0 -Type DWord
+          Set-ItemProperty "HKLM:\SOFTWARE\Policies\Google\Chrome" BrowserSignin 0 -Type DWord
+          Set-ItemProperty "HKLM:\SOFTWARE\Policies\Google\Chrome" DefaultBrowserSettingEnabled 0 -Type DWord
+          Set-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Edge" HideFirstRunExperience 1 -Type DWord
+          Set-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Edge" StartupBoostEnabled 0 -Type DWord
+
       - name: Start S-CLAW's backend (fresh install settings) and run the everyday tasks with the real brain
         # One step: GitHub stops background programs when the step that started them ends.
         run: |

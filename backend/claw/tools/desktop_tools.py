@@ -333,7 +333,13 @@ async def _running_window(ctx: ToolContext, name: str) -> WindowInfo | None:
             return window
         # A browser tab about the app is not the app: real Windows trial 20 "switched to" Photoshop,
         # which was an Edge tab of a web search for "Adobe Photoshop installed on Windows".
-        if process.removesuffix(".exe") in _BROWSER_PROCESSES:
+        base = process.removesuffix(".exe")
+        if base in _BROWSER_PROCESSES:
+            # ...but Chrome's own window is Chrome: "open Chrome" with Chrome already open must
+            # switch to it (real Windows trial 24: three "no new window" failures in a row).
+            names_it = base in needle or ("edge" in needle and base == "msedge")
+            if names_it:
+                return window
             continue
         if needle in title:
             return window

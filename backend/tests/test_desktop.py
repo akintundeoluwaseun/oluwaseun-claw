@@ -421,3 +421,13 @@ async def test_trial_20_a_browser_tab_is_not_the_app(desk_ctx):
     h = fake.next_handle
     fake.windows[h] = {"title": "Adobe Photoshop installed on Windows at DuckDuckGo - Microsoft Edge", "process": "msedge.exe", "controls": []}
     assert await _running_window(desk_ctx, "Adobe Photoshop") is None
+
+
+async def test_trial_24_open_chrome_finds_chrome_already_open(desk_ctx):
+    from claw.tools.desktop_tools import _running_window
+    fake = desk_ctx.fake
+    h = fake.next_handle
+    fake.windows[h] = {"title": "Wikipedia - Google Chrome", "process": "chrome.exe", "controls": []}
+    w = await _running_window(desk_ctx, "Google Chrome")
+    assert w is not None and w.title.endswith("Google Chrome")
+    assert await _running_window(desk_ctx, "Microsoft Word") is None
