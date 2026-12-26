@@ -1,0 +1,179 @@
+{"ts": "2026-12-26T00:14:01.918+00:00", "level": "INFO", "logger": "claw.main", "msg": "backend starting", "fields": {"version": "0.5.0", "port": 18765, "data_dir": "D:\\a\\oluwaseun-claw\\oluwaseun-claw\\trial-data", "log_file": "D:\\a\\oluwaseun-claw\\oluwaseun-claw\\trial-data\\logs\\claw.log"}}
+{"ts": "2026-12-26T00:14:01.993+00:00", "level": "INFO", "logger": "claw.api", "msg": "starter folders added", "fields": {"count": 3}}
+{"ts": "2026-12-26T00:14:02.057+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Started server process [892]"}
+{"ts": "2026-12-26T00:14:02.057+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Waiting for application startup."}
+{"ts": "2026-12-26T00:14:02.059+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Application startup complete."}
+{"ts": "2026-12-26T00:14:02.061+00:00", "level": "INFO", "logger": "uvicorn.error", "msg": "Uvicorn running on http://127.0.0.1:18765 (Press CTRL+C to quit)"}
+{"ts": "2026-12-26T00:14:02.627+00:00", "level": "INFO", "logger": "claw.runtime", "msg": "engine starting", "fields": {"model": "qwen3-vl-4b", "port": 58521, "need_gb": 4.2}}
+{"ts": "2026-12-26T00:14:02.842+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:03.147+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:03.459+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:03.775+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:04.093+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:04.407+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:04.725+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:05.028+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:05.343+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:05.643+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:05.960+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:06.280+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 503 Service Unavailable\""}
+{"ts": "2026-12-26T00:14:06.609+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/health \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:14:06.611+00:00", "level": "INFO", "logger": "claw.runtime", "msg": "engine ready", "fields": {"model": "qwen3-vl-4b", "seconds": 4.0}}
+{"ts": "2026-12-26T00:14:06.781+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:14:44.120+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:14:44.122+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 663, "cached_tokens": 0, "prompt_s": 25.4, "reply_tokens": 84, "reply_s": 11.77}}
+{"ts": "2026-12-26T00:14:44.122+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 323}}
+{"ts": "2026-12-26T00:14:44.291+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+D:\a\oluwaseun-claw\oluwaseun-claw\backend\.venv\Lib\site-packages\pywinauto\__init__.py:71: UserWarning: Apply externally defined coinit_flags: 2
+  warnings.warn("Apply externally defined coinit_flags: {0}"
+{"ts": "2026-12-26T00:15:12.688+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "launch_app", "outcome": "verified", "detail": "Opened Google Chrome: window 'Google Chrome'."}}
+{"ts": "2026-12-26T00:15:28.582+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "open_url", "outcome": "failed", "detail": "Typed https://wikipedia.org into chrome.exe's address bar; the window now shows 'Google Chrome'. The page title did not change, so the page may not have opened."}}
+{"ts": "2026-12-26T00:17:48.782+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:17:48.785+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 2982, "cached_tokens": 6, "prompt_s": 133.77, "reply_tokens": 25, "reply_s": 6.25}}
+{"ts": "2026-12-26T00:17:49.891+00:00", "level": "INFO", "logger": "claw.browser", "msg": "browser started", "fields": {"channel": "msedge", "headless": false, "override": false}}
+{"ts": "2026-12-26T00:17:50.885+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'wikipedia.org' on DuckDuckGo (2094 ms)."}}
+{"ts": "2026-12-26T00:18:39.911+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:18:39.915+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 744, "cached_tokens": 2989, "prompt_s": 41.84, "reply_tokens": 24, "reply_s": 6.98}}
+{"ts": "2026-12-26T00:18:41.410+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "click_link", "outcome": "verified", "detail": "Followed 'Wikipedia' to Wikipedia"}}
+{"ts": "2026-12-26T00:18:57.546+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:18:57.551+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 48, "cached_tokens": 3734, "prompt_s": 10.04, "reply_tokens": 20, "reply_s": 5.91}}
+{"ts": "2026-12-26T00:18:57.553+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "cb2236960a544f32924af7dec9db4181", "status": "completed", "steps": 4}}
+{"ts": "2026-12-26T00:18:58.134+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:19:13.156+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:19:13.159+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 18, "cached_tokens": 652, "prompt_s": 1.26, "reply_tokens": 98, "reply_s": 13.47}}
+{"ts": "2026-12-26T00:19:13.159+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 356}}
+{"ts": "2026-12-26T00:19:13.332+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:19:48.685+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "launch_app", "outcome": "failed", "detail": "Started Google Chrome, but no new window appeared within 15 seconds."}}
+{"ts": "2026-12-26T00:21:12.971+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:21:12.973+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 1310, "cached_tokens": 1334, "prompt_s": 75.68, "reply_tokens": 30, "reply_s": 8.38}}
+{"ts": "2026-12-26T00:21:13.653+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'laptop repair Ado Ekiti' on DuckDuckGo (672 ms)."}}
+{"ts": "2026-12-26T00:22:16.224+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:22:16.228+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 1009, "cached_tokens": 2645, "prompt_s": 55.2, "reply_tokens": 24, "reply_s": 7.17}}
+{"ts": "2026-12-26T00:22:16.989+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "open_search_result", "outcome": "failed", "detail": "Opened result 1: Security Verification"}}
+{"ts": "2026-12-26T00:22:34.902+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:22:34.904+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 49, "cached_tokens": 3655, "prompt_s": 10.67, "reply_tokens": 24, "reply_s": 7.03}}
+{"ts": "2026-12-26T00:22:36.129+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "open_search_result", "outcome": "verified", "detail": "Opened result 2: List of Computer Sales And Services in Ado Ekiti"}}
+{"ts": "2026-12-26T00:23:16.860+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:23:16.863+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 59, "cached_tokens": 3705, "prompt_s": 14.37, "reply_tokens": 77, "reply_s": 26.05}}
+{"ts": "2026-12-26T00:23:17.359+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "save_links", "outcome": "verified", "detail": "Saved 1 link(s) to C:\\Users\\runneradmin\\Documents\\laptop_repair_adoe_kiti.md"}}
+{"ts": "2026-12-26T00:23:45.686+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:23:45.688+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 115, "cached_tokens": 3765, "prompt_s": 8.21, "reply_tokens": 58, "reply_s": 19.94}}
+{"ts": "2026-12-26T00:23:45.691+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "549f0804598149e1b00ccfee42aec34c", "status": "completed", "steps": 5}}
+{"ts": "2026-12-26T00:23:46.338+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:24:01.213+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:24:01.215+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 13, "cached_tokens": 650, "prompt_s": 1.1, "reply_tokens": 90, "reply_s": 13.44}}
+{"ts": "2026-12-26T00:24:01.216+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 342}}
+{"ts": "2026-12-26T00:24:01.397+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:24:37.717+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "launch_app", "outcome": "failed", "detail": "Started Microsoft Edge, but no new window appeared within 15 seconds."}}
+{"ts": "2026-12-26T00:25:49.451+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:25:49.453+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 1191, "cached_tokens": 1334, "prompt_s": 65.02, "reply_tokens": 26, "reply_s": 6.47}}
+{"ts": "2026-12-26T00:25:50.383+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "open_url", "outcome": "verified", "detail": "Opened BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio in S-CLAW's own browser (not Chrome,"}}
+{"ts": "2026-12-26T00:26:06.392+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:26:06.395+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 87, "cached_tokens": 2526, "prompt_s": 7.48, "reply_tokens": 32, "reply_s": 8.24}}
+{"ts": "2026-12-26T00:26:06.397+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "24b3738641324999b7f2e4565914d349", "status": "completed", "steps": 2}}
+{"ts": "2026-12-26T00:26:07.103+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:26:20.617+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:26:20.620+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 30, "cached_tokens": 649, "prompt_s": 2.24, "reply_tokens": 72, "reply_s": 10.99}}
+{"ts": "2026-12-26T00:26:20.620+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 251}}
+{"ts": "2026-12-26T00:26:20.811+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:26:40.552+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:26:40.555+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 271, "cached_tokens": 1333, "prompt_s": 13.09, "reply_tokens": 33, "reply_s": 6.43}}
+{"ts": "2026-12-26T00:26:41.450+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'Dell Latitude 7490 price in Nigeria' on DuckDuckGo (890 ms)."}}
+{"ts": "2026-12-26T00:27:51.278+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:27:51.281+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 1250, "cached_tokens": 1605, "prompt_s": 63.36, "reply_tokens": 24, "reply_s": 6.28}}
+{"ts": "2026-12-26T00:27:52.146+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "open_search_result", "outcome": "failed", "detail": "Opened result 1: Just a moment..."}}
+{"ts": "2026-12-26T00:28:09.474+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:28:09.477+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 51, "cached_tokens": 2856, "prompt_s": 10.66, "reply_tokens": 24, "reply_s": 6.44}}
+{"ts": "2026-12-26T00:28:10.530+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 3, "tool": "open_search_result", "outcome": "failed", "detail": "Opened result 2: Just a moment..."}}
+{"ts": "2026-12-26T00:28:47.452+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:28:47.454+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 131, "cached_tokens": 2908, "prompt_s": 9.81, "reply_tokens": 94, "reply_s": 26.84}}
+{"ts": "2026-12-26T00:29:02.789+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:29:02.792+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 73, "cached_tokens": 2959, "prompt_s": 4.96, "reply_tokens": 36, "reply_s": 10.19}}
+{"ts": "2026-12-26T00:29:03.563+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 4, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'Dell Latitude 7490 price in Nigeria Jiji.ng' on DuckDuckGo (765 ms)."}}
+{"ts": "2026-12-26T00:30:11.316+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:30:11.319+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 1013, "cached_tokens": 3033, "prompt_s": 59.87, "reply_tokens": 24, "reply_s": 7.7}}
+{"ts": "2026-12-26T00:30:13.780+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 5, "tool": "open_search_result", "outcome": "verified", "detail": "Opened result 5: Dell Latitude 7490 Price in Nigeria | Tech Faculty NG"}}
+{"ts": "2026-12-26T00:30:42.401+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:30:42.403+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 61, "cached_tokens": 4047, "prompt_s": 14.38, "reply_tokens": 41, "reply_s": 13.96}}
+{"ts": "2026-12-26T00:30:43.827+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 6, "tool": "read_page", "outcome": "verified", "detail": "Read 'Dell Latitude 7490 Price in Nigeria | Tech Faculty NG' — about 205 words."}}
+{"ts": "2026-12-26T00:32:02.888+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:32:02.891+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 515, "cached_tokens": 4109, "prompt_s": 34.66, "reply_tokens": 119, "reply_s": 44.17}}
+{"ts": "2026-12-26T00:33:09.542+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:33:09.544+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 213, "cached_tokens": 4625, "prompt_s": 14.41, "reply_tokens": 135, "reply_s": 52.05}}
+{"ts": "2026-12-26T00:34:19.407+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:34:19.410+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 302, "cached_tokens": 4839, "prompt_s": 21.31, "reply_tokens": 122, "reply_s": 48.36}}
+{"ts": "2026-12-26T00:35:37.973+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:35:37.975+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 91, "cached_tokens": 5061, "prompt_s": 6.94, "reply_tokens": 176, "reply_s": 71.42}}
+{"ts": "2026-12-26T00:37:02.024+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:37:02.026+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 241, "cached_tokens": 5153, "prompt_s": 17.56, "reply_tokens": 160, "reply_s": 66.29}}
+{"ts": "2026-12-26T00:37:02.183+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 10, "tool": "save_report", "outcome": "verified", "detail": "Saved the report 'Dell Latitude 7490 Price in Nigeria' as Dell_Latitude_7490_Price_Nigeria.md with 4 section(s) and 1 source(s)."}}
+{"ts": "2026-12-26T00:37:58.901+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:37:58.904+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 218, "cached_tokens": 5395, "prompt_s": 15.75, "reply_tokens": 96, "reply_s": 40.78}}
+{"ts": "2026-12-26T00:37:58.921+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "b1b6dd78108141c18d8bce01e3bf5936", "status": "completed", "steps": 10}}
+{"ts": "2026-12-26T00:37:59.535+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:38:20.098+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:38:20.100+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 20, "cached_tokens": 653, "prompt_s": 1.41, "reply_tokens": 129, "reply_s": 18.76}}
+{"ts": "2026-12-26T00:38:20.101+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 512}}
+{"ts": "2026-12-26T00:38:20.281+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:39:34.121+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:39:34.123+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 1660, "cached_tokens": 6, "prompt_s": 68.61, "reply_tokens": 26, "reply_s": 5.04}}
+{"ts": "2026-12-26T00:39:34.967+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "web_search", "outcome": "verified", "detail": "Found 10 result(s) for 'free video editing software' on DuckDuckGo (844 ms)."}}
+{"ts": "2026-12-26T00:40:49.563+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:40:49.566+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 780, "cached_tokens": 1667, "prompt_s": 38.96, "reply_tokens": 141, "reply_s": 35.43}}
+{"ts": "2026-12-26T00:40:51.063+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "save_links", "outcome": "verified", "detail": "Saved 3 link(s) to C:\\Users\\runneradmin\\Documents\\free_video_editing_software.md"}}
+{"ts": "2026-12-26T00:41:10.219+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:41:10.222+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 165, "cached_tokens": 2448, "prompt_s": 9.05, "reply_tokens": 39, "reply_s": 9.93}}
+{"ts": "2026-12-26T00:41:10.225+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "e63fa08c2d394281bbff829b1c500378", "status": "completed", "steps": 2}}
+{"ts": "2026-12-26T00:41:10.994+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:41:29.328+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:41:29.330+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 21, "cached_tokens": 649, "prompt_s": 1.56, "reply_tokens": 113, "reply_s": 16.49}}
+{"ts": "2026-12-26T00:41:29.331+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 437}}
+{"ts": "2026-12-26T00:41:29.512+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:42:05.349+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "launch_app", "outcome": "failed", "detail": "Started Google Chrome, but no new window appeared within 15 seconds."}}
+{"ts": "2026-12-26T00:42:31.681+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:42:31.684+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 457, "cached_tokens": 1333, "prompt_s": 21.38, "reply_tokens": 24, "reply_s": 4.74}}
+{"ts": "2026-12-26T00:43:06.021+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 2, "tool": "launch_app", "outcome": "failed", "detail": "Started Google Chrome, but no new window appeared within 15 seconds."}}
+{"ts": "2026-12-26T00:43:37.576+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:43:37.578+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 135, "cached_tokens": 1791, "prompt_s": 6.86, "reply_tokens": 114, "reply_s": 24.52}}
+{"ts": "2026-12-26T00:43:47.101+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:43:47.104+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 87, "cached_tokens": 1846, "prompt_s": 4.46, "reply_tokens": 24, "reply_s": 4.88}}
+{"ts": "2026-12-26T00:43:59.494+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:43:59.496+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 115, "cached_tokens": 1934, "prompt_s": 5.76, "reply_tokens": 30, "reply_s": 6.44}}
+{"ts": "2026-12-26T00:44:28.875+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:44:28.877+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 199, "cached_tokens": 2050, "prompt_s": 10.48, "reply_tokens": 81, "reply_s": 18.7}}
+{"ts": "2026-12-26T00:44:42.262+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:44:42.265+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 55, "cached_tokens": 2169, "prompt_s": 7.69, "reply_tokens": 24, "reply_s": 5.51}}
+{"ts": "2026-12-26T00:44:42.267+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "eda76bd9096e4939b746f635f709f8c5", "status": "stopped", "steps": 5}}
+{"ts": "2026-12-26T00:44:43.556+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:44:56.653+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:44:56.655+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 12, "cached_tokens": 651, "prompt_s": 0.96, "reply_tokens": 84, "reply_s": 11.88}}
+{"ts": "2026-12-26T00:44:56.656+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 308}}
+{"ts": "2026-12-26T00:44:56.831+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:45:57.698+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:45:57.701+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 1124, "cached_tokens": 1333, "prompt_s": 54.23, "reply_tokens": 27, "reply_s": 6.41}}
+{"ts": "2026-12-26T00:45:58.291+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "new_tab", "outcome": "verified", "detail": "Opened a new tab at https://www.google.com/."}}
+{"ts": "2026-12-26T00:46:13.222+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:46:13.225+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 55, "cached_tokens": 2458, "prompt_s": 9.09, "reply_tokens": 22, "reply_s": 5.53}}
+{"ts": "2026-12-26T00:46:13.227+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "855e2da1d0824b8381cfa8cf265dc6f8", "status": "completed", "steps": 1}}
+{"ts": "2026-12-26T00:46:14.289+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:46:24.282+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:46:24.285+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 16, "cached_tokens": 649, "prompt_s": 1.17, "reply_tokens": 59, "reply_s": 8.56}}
+{"ts": "2026-12-26T00:46:24.285+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 211}}
+{"ts": "2026-12-26T00:46:24.468+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:46:33.544+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:46:33.546+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 86, "cached_tokens": 1333, "prompt_s": 4.35, "reply_tokens": 24, "reply_s": 4.52}}
+{"ts": "2026-12-26T00:46:33.549+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "disk_space", "outcome": "verified", "detail": "27.1 GB free of 149.9 GB on C:\\ (18.1% free)."}}
+{"ts": "2026-12-26T00:46:45.764+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:46:45.766+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 66, "cached_tokens": 1420, "prompt_s": 3.55, "reply_tokens": 43, "reply_s": 8.48}}
+{"ts": "2026-12-26T00:46:45.769+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "7b646017409344f98faae9b0757964e9", "status": "completed", "steps": 1}}
+{"ts": "2026-12-26T00:46:46.095+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:46:56.214+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:46:56.216+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 12, "cached_tokens": 649, "prompt_s": 0.97, "reply_tokens": 61, "reply_s": 8.92}}
+{"ts": "2026-12-26T00:46:56.217+00:00", "level": "INFO", "logger": "claw.planner", "msg": "model replied", "fields": {"attempt": 1, "chars": 226}}
+{"ts": "2026-12-26T00:46:56.392+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://127.0.0.1:58521/props \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:47:43.401+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:47:43.403+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 808, "cached_tokens": 1333, "prompt_s": 41.1, "reply_tokens": 25, "reply_s": 5.69}}
+{"ts": "2026-12-26T00:47:43.908+00:00", "level": "INFO", "logger": "claw.executor", "msg": "step", "fields": {"step": 1, "tool": "is_program_running", "outcome": "verified", "detail": "chrome.exe is running (chrome.exe; 176 processes checked)."}}
+{"ts": "2026-12-26T00:47:57.232+00:00", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://127.0.0.1:58521/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-26T00:47:57.234+00:00", "level": "INFO", "logger": "claw.model", "msg": "model timings", "fields": {"prompt_tokens": 57, "cached_tokens": 2142, "prompt_s": 8.4, "reply_tokens": 21, "reply_s": 4.74}}
+{"ts": "2026-12-26T00:47:57.236+00:00", "level": "INFO", "logger": "claw.runner", "msg": "task ended", "fields": {"task_id": "e639b73f1210478e9e4f51b02e7f7097", "status": "completed", "steps": 1}}
